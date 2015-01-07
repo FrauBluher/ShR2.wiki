@@ -1,1 +1,0 @@
-This is the equivalent of my engineering notebook.  In the interest of accessibility, I've elected to put my notes on this page, week by week for others in the group to view.
