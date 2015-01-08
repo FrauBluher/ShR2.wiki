@@ -1,3 +1,30 @@
+# 1/8/15
+
+## ESP8266
+
+I installed the toolchain for the ESP8266 this morning by following the [Toolchain Wiki Tutorial](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain). After I did this, Henry pushed a script to the repository that essentially does the whole process automatically. My manual process seems to work the same, minus one change. We need to get the esptool program into the bin directory of the user so it can be executed from wherever:
+
+    sudo ln -s /opt/Espressif/esptool-py/esptool.py /usr/local/bin
+
+Henry found a [forum post](http://www.esp8266.com/viewtopic.php?f=6&t=376) today that looks to be a complex version of a web server that we could adapt to use with our application. It seems to become an access point if no network configuration is set, and a web server otherwise.
+
+A couple changes had to be made in order to get the cloned repository to work properly:
+
+1. "Heatshrink" had to be cloned to this "/opt/Esressif/source-code-examples/esphttpd/lib/heatshrink/"
+2. It seems as though the Makefile was using the syntax of an esptool that is deprecated. A few modifications had to be made to this file:
+
+Header changes:
+    ...
+    #Esptool.py path and port
+    ESPTOOL     ?= esptool.py
+    ...
+
+Code changes:
+    ...
+    
+
+---
+
 # 1/7/15
 
 ## Webserver
@@ -10,3 +37,7 @@ I followed the instructions on [This Page](http://www.xess.com/blog/esp8266-is-a
 ![Image](http://www.xess.com/static/media/uploads/blog/devbisme/2014-10-09/V080_V090.png)
 
 I dove into the [Forum](esp8266.com) to start looking at ways to get this thing to do what we want. I'll look into using the "official" GCC compiler in the image provided by [this post](http://www.esp8266.com/viewtopic.php?f=9&t=430) and see where that leads. The virtual machine is up and running, need to install 32 bit eclipse.
+
+(1/8/15)- lubuntu credentials (since I keep forgetting):
+* username: esp8266
+* password: espressif
