@@ -14,6 +14,7 @@ A couple changes had to be made in order to get the cloned repository to work pr
 2. It seems as though the Makefile was using the syntax of an esptool that is deprecated. A few modifications had to be made to this file:
 
 Header changes:
+
     ...
     #Esptool.py path and port
     ESPTOOL     ?= esptool.py
