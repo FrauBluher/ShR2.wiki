@@ -4,6 +4,8 @@ Many of the outputs of the MCP3912 are high-impedance when they aren't being use
 
 * The interboard connector should have two ground pins between each signal in the next pcb boardrun to reduce crosstalk.  In the short term, a weak pulldown can be added to DR, MISO does not have CN functionality and therefore doesn't have a built-in pull-down.  These correspond to pins 49 (RF4 -- DR) and 9 (RC4 -- MISO).  For now all of the crosstalk has a swing of +/- 20mV, which is perfectly acceptable at this point.  If data integrity becomes an issue after the addition of more ground isolation in the IBC, then I should revisit this.
 
+
+
 DMA's interrupt flag DMA_EV_BLOCK_DONE and the completion of the SPI transmission don't seem to coincide.  There are three clock edges that are missed as DMA_EV_BLOCK_DONE goes high when the SPI module is 3 bits away from completing the shift out onto MOSI.  The [errata](http://ww1.microchip.com/downloads/en/DeviceDoc/80000480N.pdfhttp://ww1.microchip.com/downloads/en/DeviceDoc/80000480N.pdf) doesn't seem to show anything regarding the DMA or the SPI which mentions this, so I may look to check for both DMA_EV_BLOCK_DONE and some sort of SPI transmit complete bit.
 
 `	while (!(DmaChnGetEvFlags(DMA_CHANNEL1) & DMA_EV_BLOCK_DONE)
