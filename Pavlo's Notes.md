@@ -22,6 +22,8 @@ In the MCP391x library I'm using settings which correspond to a sample rate whic
 
 * STATUS.WRITE sets up continuous writing settings.  Initially I'm just going to write one register at a time with a chip-select toggle between each one for debugging, but this should be changed such that on start-up the entire set of configuration data is written to the device.
 
+### SPI Stuff
+
 The MCP3912 works with SPI modes 0,0 and 1,1.  This means that on the pic, SPI mode 0,0 has CKP = 0 and CKE = 1.  SPI mode 1,1 has CKP = 1 and CKE = 0.  In more standard terms this is expressed as SCK's polarity and SCK's phase as both either being 0 or 1.
 
 In mode 0,0: 0 = Clock Idle low level, 0 = SDO transmit edge (*) active to idle 
@@ -29,3 +31,8 @@ In mode 1,1: 1 = Clock Idle high level, 1 = SDO transmit edge idle to active
 
 MISO data should be sampled on the rising edge of SCLK as SDO of the MCP3912 latches on the falling edge, this will give adequate time for ringing to settle.
 
+## PCB/Code Notes
+The multi-purpose connector has a whole bunch of peripherals broken out on it and I've elected to use some of the unused ones as digital IO for the MCP3912.  They are as follows:
+
+
+NOTE:  SIWUA pin on the ft2232 adapter is currently floating on DAQ board v2.0b, and should be connected to VCCIO as it is unused.  A pin next to it has 3.3v on it and should be shorted to the SIWUA pin in this revision if there are any data transmissions problems (they haven't shown up yet.)
