@@ -10,7 +10,7 @@ Henry found a [forum post](http://www.esp8266.com/viewtopic.php?f=6&t=376) today
 
 A couple changes had to be made in order to get the cloned repository to work properly:
 
-1. "Heatshrink" had to be cloned to this "/opt/Esressif/source-code-examples/esphttpd/lib/heatshrink/"
+1. "Heatshrink" had to be cloned to this `/opt/Esressif/source-code-examples/esphttpd/lib/heatshrink/`
 2. It seems as though the Makefile was using the syntax of an esptool that is deprecated. A few modifications had to be made to this file:
 
 Header changes:
