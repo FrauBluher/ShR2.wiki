@@ -1,1 +1,1 @@
-### ESP8266 Flashing and configuration for ad hoc network config.
+### ESP8266 Flashing and configuration for access point network config.
