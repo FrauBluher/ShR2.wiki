@@ -19,9 +19,23 @@ Header changes:
     ESPTOOL     ?= esptool.py
     ...
 
-Code changes:
+Changes to flash routine:
+
     ...
-    
+    flash: $(FW_FILE_1) $(FW_FILE_2)
+	    -$(ESPTOOL) --port $(ESPPORT) write_flash 0x00000 firmware/0x00000.bin 0x40000 firmware/0x40000.bin
+    ...
+
+Changes to htmlflash routine:
+
+    ...
+    htmlflash: webpages.espfs
+	    if [ $$(stat -c '%s' webpages.espfs) -gt $$(( 0x2E000 )) ]; then echo "webpages.espfs too big!"; false; fi
+	    $(ESPTOOL) --port $(ESPPORT) write_flash 0x12000 webpages.espfs
+    ...
+
+With these changes made, I can now follow the instructions in the tutorial to get the ESP8266 to run the web server code, which is the next step in the process.
+
 
 ---
 
