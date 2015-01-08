@@ -1,3 +1,10 @@
+# 1/8/2015
+
+Many of the outputs of the MCP3912 are high-impedance when they aren't being used.  Two in particular are the DR (data ready) pin and the SDO from the device when it isn't transmitting anything.  As a result, capacative and inductive reverse coupling are quite evident.
+
+* The interboard connector should have two ground pins between each signal in the next pcb boardrun to reduce crosstalk.  In the short term, a weak pulldown can be added to DR, MISO does not have CN functionality and therefore doesn't have a built-in pull-down.  These correspond to pins 49 (RF4 -- DR) and 9 (RC4 -- MISO).  For now all of the crosstalk has a swing of +/- 20mV, which is perfectly acceptable at this point.  If data integrity becomes an issue after the addition of more ground isolation in the IBC, then I should revisit this.
+
+
 # 1/7/2015
 
 ## MCP3912 Configuration
