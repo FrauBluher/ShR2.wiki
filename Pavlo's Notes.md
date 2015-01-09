@@ -1,6 +1,6 @@
 # 1/9/2015
 
-Both AVDD and DVDD to the AFE pants come up at the correct times, and all of the level sensitive inputs check out.  The startup delay is appropriate, and the spi data checks out with the logic analyzer.  The default device address bits are A<7:6> = 01 whereas in the control bit right now I'm using 00.  An '|= of 0x40' should fix this.
+Both AVDD and DVDD to the AFE pants come up at the correct times, and all of the level sensitive inputs check out.  The startup delay is appropriate, and the spi data checks out with the logic analyzer.  The default device address bits are A<7:6> = 01 whereas in the control bit right now I'm using 00.  An `|= of 0x40` should fix this.
 
 
 # 1/8/2015
