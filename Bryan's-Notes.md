@@ -10,6 +10,12 @@ Today the ticket was resolved. Turns out I had downloaded an older version of Zo
 
 After getting the Web Stack code pushed to our repository, I had to come up with a way to get it deployed to the webserver automatically. If I could accomplish this, then any changes to the repository would be automatically deployed to our server, meaning I did not have to log in to the web server to do anything.
 
+First thing that had to be done was get uWSGI redirected to point at the repository instead of the local code located at `/home/ubuntu/seads`. In the home directory, I created a new folder `seads-git` where I cloned the repository into. From here, I had to edit `/home/ubuntu/uwsgi.ini` and update the following line:
+
+    chdir=/home/ubuntu/seads-git/ShR2/Web Stack
+
+This will make our new web root here.
+
 There is extensive [documentation](https://developer.github.com/webhooks/) on Github's website that shows a way to send a POST command to an endpoint on a certain event. We can have the repository send a POST command to the server whenever someone pushes a change to the code.
 
 Some changes were made to the Django REST framework to create the endpoint we would need. In `seads/home/views.py`, a routine was added:
