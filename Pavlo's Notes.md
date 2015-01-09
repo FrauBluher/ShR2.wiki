@@ -7,6 +7,8 @@ When initially reading from the device we see that the configuration registers c
 ![MOSI](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/spisniff1.png)
 
 ![MOSI](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/spisniff2.png)
+
+These scope traces would suggest that the integrity of the MOSI line is not the problem.
  
 
 
