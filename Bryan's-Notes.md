@@ -1,3 +1,13 @@
+# 1/9/15
+
+## Webserver
+
+### Zoomcharts
+
+Today the ticket was resolved. Turns out I had downloaded an older version of Zoomcharts somehow when converting to a free license. I was able to download the newest version from their website. After testing it out, it seems to work even better than before.
+
+---
+
 # 1/8/15
 
 ## ESP8266
@@ -53,6 +63,8 @@ Connect to this network and go to [http://192.168.4.1](http://192.168.4.1) to pl
 # 1/7/15
 
 ## Webserver
+
+### Zoomcharts
 
 Today I got the [Zoomcharts](zoomcharts.com) license converted from trial to free, which brought up issues with how the chart now looks. I think it's a bug, so I've filed a [ticket](https://zoomcharts.freshdesk.com/support/tickets/107) with their system. Chart development is halted until this resolves. If it doesn't resolve in a reasonable amount of time, I'll have to decide on a new charting library.
 
