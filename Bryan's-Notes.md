@@ -37,6 +37,16 @@ Changes to htmlflash routine:
 
 With these changes made, I can now follow the instructions in the tutorial to get the ESP8266 to run the web server code, which is the next step in the process.
 
+I got the web server code to _seemingly_ work, I'll have to explore it more tomorrow. Here is the process to get the esphttpd code uploaded and configured:
+
+    sudo make flash
+    # reset ESP8266
+    sudo make htmlflash
+    # disconnect GPIO0 (floating)
+
+After doing the above, a new wireless network should form, "ESPxxxx"
+
+Connect to this network and go to [http://192.168.4.1](http://192.168.4.1) to play around with the web server.
 
 ---
 
