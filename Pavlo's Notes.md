@@ -1,8 +1,13 @@
+# 1/9/2015
+
+Both AVDD and DVDD to the AFE pants come up at the correct times, and all of the level sensitive inputs check out.  The startup delay is appropriate, and the spi data checks out with the logic analyzer.  The default device address bits are A<7:6> = 01 whereas in the control bit right now I'm using 00.  An '|= of 0x40' should fix this.
+
+
 # 1/8/2015
 
-Many of the outputs of the MCP3912 are high-impedance when they aren't being used.  Two in particular are the DR (data ready) pin and the SDO from the device when it isn't transmitting anything.  As a result, capacative and inductive reverse coupling are quite evident.
+Many of the outputs of the MCP3912 are high-impedance when they aren't being used.  Two in particular are the DR (data ready) pin and the SDO from the device when it isn't transmitting anything.  As a result, capacitive and inductive reverse coupling are quite evident.
 
-* The interboard connector should have two ground pins between each signal in the next pcb boardrun to reduce crosstalk.  In the short term, a weak pulldown can be added to DR, MISO does not have CN functionality and therefore doesn't have a built-in pull-down.  These correspond to pins 49 (RF4 -- DR) and 9 (RC4 -- MISO).  For now all of the crosstalk has a swing of +/- 20mV, which is perfectly acceptable at this point.  If data integrity becomes an issue after the addition of more ground isolation in the IBC, then I should revisit this.
+* The interboard connector should have two ground pins between each signal in the next pcb boardrun to reduce crosstalk.  In the short term, a weak pull-down can be added to DR, MISO does not have CN functionality and therefore doesn't have a built-in pull-down.  These correspond to pins 49 (RF4 -- DR) and 9 (RC4 -- MISO).  For now all of the crosstalk has a swing of +/- 20mV, which is perfectly acceptable at this point.  If data integrity becomes an issue after the addition of more ground isolation in the IBC, then I should revisit this.
 
 ![Analysis of SPI Crosstalk on DR and SDO when in Hi-Z State](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/spi.png)
 
@@ -16,7 +21,7 @@ That snippet solves the problem.
 
 After changing an LP2989 on the AFE pants board, the system now has both the analog and digital 3.3v supplies reaching the IC.  No response is being given from the device.  Things to check:
 
-* Adequate startup delay?
+* Adequate start-up delay?
 * Double check integrity/correctness of responses
 * Check that the external oscillator is in fact oscillating.
 
@@ -24,7 +29,7 @@ After changing an LP2989 on the AFE pants board, the system now has both the ana
 
 ## MCP3912 Configuration
 
-In the MCP391x library I'm using settings which correspond to a sample rate which is around 16kHz.  Most of the bitfields are well documented in the header, anything mentioned below is done so with the assumption that they may be sources of error during debugging.
+In the MCP391x library I'm using settings which correspond to a sample rate which is around 16kHz.  Most of the bit-fields are well documented in the header, anything mentioned below is done so with the assumption that they may be sources of error during debugging.
 
 * The boost bits in CONFIG 0 is set to 0b11 which corresponds to a current bias of 2x.  This supposedly affects the sample rate, but it is a little unclear as to how.  Table 5-2 in the MCP3912 datasheet has all pertinent information regarding that.
 
