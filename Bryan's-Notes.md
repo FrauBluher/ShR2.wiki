@@ -14,6 +14,8 @@ If you connect to this network, visiting `http://192.168.4.1/` will bring up a s
 
 The html directory can be modified to our heart's content. I'll experiment with adding a few "web" features such as jQuery and Bootstrap to see how much this device can handle. As for right now, it seems pretty functional as is.
 
+If changes are made to the html directory, restarting the device and running `make htmlflash` again should compile and upload the new content.
+
 ---
 
 # 1/8/15
