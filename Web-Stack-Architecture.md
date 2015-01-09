@@ -50,5 +50,5 @@ The webserver is set up to automatically pull from the [repository](https://gith
 
 However, if changes are made to the framework that require a reboot of uWSGI, then that command must be run manually. I'll look into automating that in the future.
 
-This is configured by setting up a webhook with GitHub that will send a POST request to an endpoint configured on our server, `/gitupdate/`. With this in place, a POST request will be sent whenever the repository gets a push. [Specific Information](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#githubs-webhook-service) as to how this is done is documented in Bryan's Notes.
+This is configured by setting up a webhook with GitHub that will send a POST request to an endpoint configured on our server, `/gitupdate/`. With this in place, a POST request will be sent whenever the repository gets a push. Specific information as to how this is done is documented in [Bryan's Notes](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#githubs-webhook-service).
 
