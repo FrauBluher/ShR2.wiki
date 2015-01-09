@@ -14,6 +14,12 @@ DMA's interrupt flag DMA_EV_BLOCK_DONE and the completion of the SPI transmissio
 
 That snippet solves the problem.
 
+After changing an LP2989 on the AFE pants board, the system now has both the analog and digital 3.3v supplies reaching the IC.  No response is being given from the device.  Things to check:
+
+* Adequate startup delay?
+* Double check integrity/correctness of responses
+* Check that the external oscillator is in fact oscillating.
+
 # 1/7/2015
 
 ## MCP3912 Configuration
