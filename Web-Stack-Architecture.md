@@ -44,3 +44,11 @@ One of the first addons I installed on our base Django installation was the [Dja
 
 Another addon being used is [Swagger UI](https://github.com/swagger-api/swagger-ui) which is a wrapper for the Django browsable API that gives better access and cleans up the interface. With this installed, end users can try out the API to see what kind of responses are generated and which endpoints should be used with what parameters.
 
+# Source Control
+
+The webserver is set up to automatically pull from the [repository](https://github.com/FrauBluher/ShR2) whenever code is pushed. This way the coding can be done from anywhere (including from the webserver) and changes will reflect instantly on the webserver.
+
+However, if changes are made to the framework that require a reboot of uWSGI, then that command must be run manually. I'll look into automating that in the future.
+
+This is configured by setting up a webhook with GitHub that will send a POST request to an endpoint configured on our server, `/gitupdate/`. With this in place, a POST request will be sent whenever the repository gets a push. [Specific Information](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#githubs-webhook-service) as to how this is done is documented in Bryan's Notes.
+
