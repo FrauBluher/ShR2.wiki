@@ -2,10 +2,6 @@ _Note: this page will be continuously changing as I discover new ways of doing t
 
 ### See my progress: [SEADS Website](http://seads.brabsmit.com)
 
-| [Architecture](https://github.com/FrauBluher/ShR2/wiki/Web-Stack#architecture) |
-|--------------|
-| [Framework](https://github.com/FrauBluher/ShR2/wiki/Web-Stack#framework)    |
-
 # Architecture
 
 ## Introduction
