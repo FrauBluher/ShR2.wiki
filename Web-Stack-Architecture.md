@@ -1,6 +1,6 @@
 _Note: this page will be continuously changing as I discover new ways of doing things. Check my [notes](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes) for a "changelog" on this page._
 
-See my progress: [SEADS Website](seads.brabsmit.com)
+### See my progress: [SEADS Website](seads.brabsmit.com)
 
 # Introduction
 
