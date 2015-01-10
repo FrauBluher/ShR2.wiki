@@ -1,5 +1,7 @@
 _Note: this page will be continuously changing as I discover new ways of doing things. Check my [notes](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes) for a "changelog" on this page._
 
+See my progress: (SEADS Website)[seads.brabsmit.com]
+
 # Introduction
 
 The goal of the web stack in this project is to be _better than SHEMP_. I learned a lot about what should be done and what should not be done from SHEMP. Specifically, I aimed to address several pitfalls from the beginning so they don't come back to hurt us later. I came up with a small list of specifications that should provide better expandability and less maintenance:
