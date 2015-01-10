@@ -8,10 +8,7 @@ When initially reading from the device we see that the configuration registers c
 
 ![MOSI](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/spisniff2.png)
 
-These scope traces would suggest that the integrity of the MOSI line is not the problem.
- 
-
-
+These scope traces would suggest that the integrity of the MOSI line is not the problem.  I'm going to attempt to bulk write and read from the configuration registers to see if the problem persists with that configuration.
 
 # 1/8/2015
 
