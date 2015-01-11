@@ -2,6 +2,8 @@
 
 I've tracked down the problem with SPI configuration down to endianess.  Rather than writing in a byte by byte endianess swapper in the configuration data code, I'm going to rewrite the typedefs which describe the bit-fields for the configuration registers.  Since not all configuration code is byte aligned this is one of the more straight-forward solutions.  NOTE: Fixed.
 
+With a clock pre-scaler of 1 and oversampling ratio of 32 (0b000), I've confirmed a sample rate of 125 kHz for four simultaneous channels.
+
 # 1/9/2015
 
 Both AVDD and DVDD to the AFE pants come up at the correct times, and all of the level sensitive inputs check out.  The startup delay is appropriate, and the spi data checks out with the logic analyzer.  The default device address bits are A<7:6> = 01 whereas in the control bit right now I'm using 00.  An `|= 0x40` with the control byte should fix this.  NOTE: It did fix it.
