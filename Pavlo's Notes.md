@@ -17,6 +17,13 @@ the DMA code:
 	DmaChnStartTxfer(DMA_CHANNEL1, DMA_WAIT_NOT, 0);`
 was placed inside of the SPI_Read_Result_Registers function to reduce the amount of cycles wasted on function calls.  With that change and some other code repositioning I was able to make timing, but I'm not sure that there's much more room to speed it up without destroying the modularity of the code.  At least with how it stands now we'll have plenty of overhead to do other operations at lower sample rates.
 
+![MCP3912 Speaking, bleep bloop!](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/working.png)
+
+The oscillator output to the MCP3912 after working a little magic with the capture settings on the DPO 3054.
+![Oscillator to the MCP3912](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/oscillator.png)
+
+The DMA RX channel is being set up to transfer data into an address and increment the memory pointer after every received byte from the mcp3912 up until it has filled up the entire 8192 bytes in the destination address.  Once the destination is full it will trigger an interrupt where I can then reconfigure the DMA RX channel to spit data into the second buffer while the data in buffer 1 gets sent over UART or eventually the USB FIFO.
+
 # 1/9/2015
 
 Both AVDD and DVDD to the AFE pants come up at the correct times, and all of the level sensitive inputs check out.  The startup delay is appropriate, and the spi data checks out with the logic analyzer.  The default device address bits are A<7:6> = 01 whereas in the control bit right now I'm using 00.  An `|= 0x40` with the control byte should fix this.  NOTE: It did fix it.
