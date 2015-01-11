@@ -1,4 +1,4 @@
-# 1/9/2015
+# 1/10/2015
 
 I've tracked down the problem with SPI configuration down to endianess.  Rather than writing in a byte by byte endianess swapper in the configuration data code, I'm going to rewrite the typedefs which describe the bit-fields for the configuration registers.  Since not all configuration code is byte aligned this is one of the more straight-forward solutions.  NOTE: Fixed.
 
