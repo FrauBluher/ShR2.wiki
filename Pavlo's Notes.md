@@ -9,6 +9,14 @@ The external crystal oscillator seems to be working and using it as the internal
 
 As the current configuration stands, there is a combined interrupt and system delay of 3uS between the DR pulse and the start of the SPI result transfer.  Every 16 bit value takes about 1uS to shift out of the AFE which means that at the maximum SPI frequency, the system can transfer all four channels to the pic in a span of 6-7uS.  That should tentatively put us in the ballpark of a maximum sample rate of 140~kHz, which is higher than the maximum rated speed of the analog front end.  (Using 1/f)
 
+Unfortunately it looks like we'll only be able to reliably sample the ADC at a rate of ~66 kHz as with DMA and some optimization, we're /just barely/ able to complete 4 transfers at the maximum sample rate of 4 MHz.
+the DMA code:
+`	DmaChnClrEvFlags(DMA_CHANNEL1, DMA_EV_BLOCK_DONE);
+	DmaChnSetTxfer(DMA_CHANNEL1, adcBuf, (void*) &SPI1BUF, 13, 1, 1);
+	DmaChnSetEvEnableFlags(DMA_CHANNEL1, DMA_EV_BLOCK_DONE);
+	DmaChnStartTxfer(DMA_CHANNEL1, DMA_WAIT_NOT, 0);`
+was placed inside of the SPI_Read_Result_Registers function to reduce the amount of cycles wasted on function calls.  With that change and some other code repositioning I was able to make timing, but I'm not sure that there's much more room to speed it up without destroying the modularity of the code.  At least with how it stands now we'll have plenty of overhead to do other operations at lower sample rates.
+
 # 1/9/2015
 
 Both AVDD and DVDD to the AFE pants come up at the correct times, and all of the level sensitive inputs check out.  The startup delay is appropriate, and the spi data checks out with the logic analyzer.  The default device address bits are A<7:6> = 01 whereas in the control bit right now I'm using 00.  An `|= 0x40` with the control byte should fix this.  NOTE: It did fix it.
