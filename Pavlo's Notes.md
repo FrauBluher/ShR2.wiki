@@ -28,7 +28,7 @@ The DMA RX channel is being set up to transfer data into an address and incremen
 
 Some Notes:
 * SPI1 and SPI1A **_are not_** the same.
-* Getting DMA to work with SPI RX is being a real pain.
+* Getting DMA to work with SPI RX is painful.
 
 # 1/9/2015
 
