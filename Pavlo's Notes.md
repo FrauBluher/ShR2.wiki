@@ -24,6 +24,9 @@ The oscillator output to the MCP3912 captured on the DPO 3054.  Apparently the p
 
 The DMA RX channel is being set up to transfer data into an address and increment the memory pointer after every received byte from the mcp3912 up until it has filled up the entire 8192 bytes in the destination address.  Once the destination is full it will trigger an interrupt where I can then reconfigure the DMA RX channel to spit data into the second buffer while the data in buffer 1 gets sent over UART or eventually the USB FIFO.
 
+Some Notes:
+* SPI1 and SPI1A **_are not_** the same.
+
 # 1/9/2015
 
 Both AVDD and DVDD to the AFE pants come up at the correct times, and all of the level sensitive inputs check out.  The startup delay is appropriate, and the spi data checks out with the logic analyzer.  The default device address bits are A<7:6> = 01 whereas in the control bit right now I'm using 00.  An `|= 0x40` with the control byte should fix this.  NOTE: It did fix it.
