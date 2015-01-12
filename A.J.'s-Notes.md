@@ -19,6 +19,9 @@ Installation attempted again and failed.
 The problem appears to be that the build scripts are broken and generate files instead of directories.
 One of the problems being in /lib/modules/3.8.13-bone69 with the folders kernel build and source
 
+Also of an annoyance the build script deleted most of the filesystem.
+Immediate TODO: reimage the Beaglebone. I hope everyone has anything they put on it backed up...
+
 ## 1/8/15
 ### Delphino UART/DMA
 I got the sample code for UART and DMA to work and tested doing both in a dual core setting.
