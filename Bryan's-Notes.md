@@ -1,4 +1,5 @@
 <!-- Begin Table of Contents -->
+
 Table of Contents
 * [1/9/15](#1/9/15)
   * [Webserver](#webserver)
@@ -11,6 +12,7 @@ Table of Contents
   * [Webserver](#webserver)
     * [Zoomcharts](#zoomcharts)
   * [ESP8266](#esp8266)
+
 <!-- End Table of Contents -->
 
 # 1/9/15
