@@ -22,6 +22,17 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 * Increase graph width on dashboard
 * Prettify homepage
+* Make better WiFi icons for esp8266
+
+# 1/12/15
+
+## ESP8266
+
+I was able to add the bootstrap css library to the esp webserver. After playing around with the flash memory, it seems there is somewhere between 300kb and 450kb of memory to work with. This means we shouldn't have any pictures on the esp, since we are already broaching 300kb with Bootstrap and jQuery alone.
+
+Due to the timing of the esp (aka how slow it is), javascript should be loaded in the head as opposed to the bottom of the document. This way we are sure it is loaded before the javascript/html want to run.
+
+Preliminary measurements put the esp power between 50 and 100 mA. Power is not a concern for us, but I thought it would be interesting to know.
 
 # 1/9/15
 
