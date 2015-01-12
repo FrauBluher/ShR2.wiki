@@ -2,21 +2,21 @@
 
 Table of Contents
 * [TODO](#todo)
-* [1/12/15](#1/12/15)
+* [1-12-15](#1-12-15)
   * [ESP8266](#esp8266)
-* [1/9/15](#1/9/15)
+* [1-9-15](#1-9-15)
   * [Webserver](#webserver)
     * [Zoomcharts](#zoomcharts)
     * [Github's Webhook Service](#github's-webhook-service)
   * [ESP8266](#esp8266)
-* [1/8/15](#1/8/15)
+* [1-8-15](#1-8-15)
   * [ESP8266](#esp8266)
-* [1/7/15](#1/7/15)
+* [1-7-15](#1-7-15)
   * [Webserver](#webserver)
     * [Zoomcharts](#zoomcharts)
   * [ESP8266](#esp8266)
 * [Weeklies](#weeklies)
-  * [1/4/15](#1/4/15)
+  * [1-4-15 to 1-10-15](#1-4-15-to-1-10-15)
 
 <!-- End Table of Contents -->
 
@@ -29,7 +29,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Make better WiFi icons for esp8266
 * Make uwsgi restart automatically after a git pull
 
-# 1/12/15
+# 1-12-15
 
 ## ESP8266
 
@@ -39,7 +39,7 @@ Due to the timing of the esp (aka how slow it is), javascript should be loaded i
 
 Preliminary measurements put the esp power between 50 and 100 mA. Power is not a concern for us, but I thought it would be interesting to know.
 
-# 1/9/15
+# 1-9-15
 
 ## Webserver
 
@@ -93,7 +93,7 @@ If changes are made to the html directory, restarting the device and running `ma
 
 ---
 
-# 1/8/15
+# 1-8-15
 
 ## ESP8266
 
@@ -145,7 +145,7 @@ Connect to this network and go to [http://192.168.4.1](http://192.168.4.1) to pl
 
 ---
 
-# 1/7/15
+# 1-7-15
 
 ## Webserver
 
@@ -160,13 +160,13 @@ I followed the instructions on [This Page](http://www.xess.com/blog/esp8266-is-a
 
 I dove into the [Forum](esp8266.com) to start looking at ways to get this thing to do what we want. I'll look into using the "official" GCC compiler in the image provided by [this post](http://www.esp8266.com/viewtopic.php?f=9&t=430) and see where that leads. The virtual machine is up and running, need to install 32 bit eclipse.
 
-(1/8/15)- lubuntu credentials (since I keep forgetting):
+(1-8-15)- lubuntu credentials (since I keep forgetting):
 * username: esp8266
 * password: espressif
 
 # Weeklies
 
-## 1/4/15
+## 1-4-15 to 1-10-15
 
 * ESP8266 (25 hours)
   * Began working with this WiFi module. I needed to download a lubuntu distribution and install the [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain) to get flashing.
