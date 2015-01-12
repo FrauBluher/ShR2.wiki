@@ -7,10 +7,9 @@ Notes:
 
 As of right now we have a system which samples data from the MCP3912 and transfers it over DMA to the PMP with minimal interaction from the CPU core.  Using a timer and a counter to measure idle clock cycles I've measured an overall CPU utilization with the current set-up as 5%, which is comprised of the code being run in the Change Notify interrupt, and the DMA2_CHANNEL buffer switching interrupt.
 
-![MCP3912 Speaking, bleep bloop!](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/seadsThink.JPG)
-
 ### 3D CAD/CAM
 Our partner in industry has requested a 3D representation of what I might think the end result would look like.  This has spurred me to make a quick render of our rough assembly sizing so that I can think about how I'm going to stack PCB's and fit the appropriate connectors / AC/DC conversion hardware.  Having a 3D CAD version of this to work with is going to allow me to better understand the constraints on the electrical design due to thermal resistance of the case, TDP of the components, and the limitations on volume.
+![MCP3912 Speaking, bleep bloop!](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/seadsThink.JPG)
 
 # 1/11/2015
 SPI RX with DMA is now working correctly and apparently always was.  The script I wrote in MPLAB to check the integrity of the data I was receiving didn't take into account the fact that the MCP3912 also sends out its configuration data during the initialization routine.  Now that this mystery is solved I can move forward.  I've added a function which enables the SPI RX separately from the SPI TX DMA channels and I am now initializing it after I finish and confirm the setup of the MCP3912.  
