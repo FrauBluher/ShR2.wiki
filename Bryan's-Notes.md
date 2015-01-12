@@ -16,7 +16,7 @@ Table of Contents
     * [Zoomcharts](#zoomcharts)
   * [ESP8266](#esp8266)
 * [Weeklies](#weeklies)
-  * [1/4/15 - 1/10/15](#1/4/15---1/10/15)
+  * [1/4/15](#1/4/15)
 
 <!-- End Table of Contents -->
 
@@ -166,7 +166,7 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 
 # Weeklies
 
-## 1/4/15 - 1/10/15
+## 1/4/15
 
 * ESP8266 (25 hours)
   * Began working with this WiFi module. I needed to download a lubuntu distribution and install the [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain) to get flashing.
