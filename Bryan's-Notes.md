@@ -1,6 +1,7 @@
 <!-- Begin Table of Contents -->
 
 Table of Contents
+* [TODO](#todo)
 * [1/9/15](#1/9/15)
   * [Webserver](#webserver)
     * [Zoomcharts](#zoomcharts)
@@ -14,6 +15,13 @@ Table of Contents
   * [ESP8266](#esp8266)
 
 <!-- End Table of Contents -->
+
+# TODO
+
+Catch-all for miscellaneous stuff I'd like to get done
+
+* Increase graph width on dashboard
+* Prettify homepage
 
 # 1/9/15
 
