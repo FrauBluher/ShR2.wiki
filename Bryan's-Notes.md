@@ -168,7 +168,7 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 
 ## 1-4-15 to 1-10-15
 
-* ESP8266 (25 hours)
+* **ESP8266 (25 hours)**
   * Began working with this WiFi module. I needed to download a lubuntu distribution and install the [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain) to get flashing.
   * Several [changes](#esp8266-1) had to be made to the toolchain to get it to work properly. The makefile commands needed to be updated and paths needed to be changed. These are changes to my specific build, Henry reportedly did not need to change his Makefile.
   * The process to flash the memory and upload the web pages are set forth as follows:
@@ -181,7 +181,7 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
     7. If broadcasting, done
     8. If not broadcasting, goto 5
   * The ESP is at a place right now where it can create an access point, scan for access points, and allow the user to specify which access point to connect to. After it's connected, we can ping it from the access point it connected to. Howerver, the ping latency is 500ms, which could be a problem later.
-* Webserver (15 hours)
+* **Webserver (15 hours)**
   * I experienced a bug with Zoomcharts (our charting library) and had to create a support ticket. Chart development was delayed 2 days due to this. The bug was fixed and everything is back on track.
   * GitHub integration - up to this point, the webserver code was modified locally with no version control. I took the time to upload the code to the team's repository and set up a home for it on the server. This involved changing the web's root directory through uwsgi.
   * GitHub's webhook service - I took the time to set up an API endpoint with the server that hooks into GitHub to pull the newest version of the repository whenever it changes. This allows developers to make changes to the web code on their local machine and see the changes reflected immediately after it is pushed so no one needs to log in to the webserver anymore. The only caveat is, at this point, if the code changes something that requires a uwsgi reboot, it must be done manually.
