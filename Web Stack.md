@@ -16,19 +16,25 @@ With these specifications, I narrowed down the remaining services to come up wit
 
 ![Imgur](http://i.imgur.com/INGJZa5.png?1)
 
+This stack relies heavily upon the tutorial by [Scott Rogowski](http://webcache.googleusercontent.com/search?q=cache:FJW4F-pvODwJ:scottrogowski.com/basic-nginx-django-server-setup/+&cd=1&hl=en&ct=clnk&gl=us).
+
 ## nginx
 
 Why nginx? Simply put, Nginx is faster, newer, and more stable than Apache. Nginx was chosen to take care of the web traffic because of its high concurrency, high performance, and low memory usage. In addition, Nginx has the ability to handle static files, load balancing, and uWSGI support. All of these strengths will be used to make our web server expandable in the future if need be.
 
 SHEMP settled on Apache to host its web server, which resulted in complications arising when only a couple users would want to connect at a time. With nginx, this issue is nonexistent.
 
+More information about nginx is found [here](https://anturis.com/blog/nginx-vs-apache/), where I was able to make the distinction between nginx and apache.
+
 ## uWSGI
 
 nginx requires a full stack hosting service. Two popular hosting services exist, gunicorn and uWSGI. I settled on uWSGI because it is faster than gunicorn, has immense configurations, and can communicate with nginx.
 
+The [website](https://uwsgi-docs.readthedocs.org/en/latest/) for uWSGI has stacks and stacks of information for the service.
+
 ## Django
 
-Everything up to this point has been pure web server configuration and architecture. Now that the groundwork has been laid, it's time to choose a web application framework. [Many frameworks exist,](http://en.wikipedia.org/wiki/Comparison_of_web_application_frameworks) however I chose to use Django because of its fast development cycle and personal language bias. What Django will allow is abstracted "apps" that are plug-and-play modules for a website.
+Everything up to this point has been pure web server configuration and architecture. Now that the groundwork has been laid, it's time to choose a web application framework. [Many frameworks exist,](http://en.wikipedia.org/wiki/Comparison_of_web_application_frameworks) however I chose to use [Django](https://www.djangoproject.com/) because of its fast development cycle and personal language bias. What Django will allow is abstracted "apps" that are plug-and-play modules for a website.
 
 ### What We Have Now
 
