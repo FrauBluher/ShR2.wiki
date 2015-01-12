@@ -13,6 +13,12 @@
 todo add links to sections  |
 -->
 
+## 1/9/15
+#Xenomai on the Beaglebone
+Installation attempted again and failed.
+The problem appears to be that the build scripts are broken and generate files instead of directories.
+One of the problems being in /lib/modules/3.8.13-bone69 with the folders kernel build and source
+
 ## 1/8/15
 ### Delphino UART/DMA
 I got the sample code for UART and DMA to work and tested doing both in a dual core setting.
@@ -23,7 +29,7 @@ For DMA everything worked great after the pins were discovered, have a look at T
 ## 1/7/15
 ### Beaglebone Kernel
 The current kernel on the Beaglebone, standard Linux, has latency issues and will not respond to interrupts fast enough. Two kernels were investigated linux-rt and Xenomai.
-Based on [this article](https://www.osadl.org/fileadmin/dam/rtlws/12/Brown.pdf) Xenomai meets our situation better. It additionally is easier to install since [there are instructions for installation](http://elinux.org/EBC_Xenomai) (also see (this link)[http://brunosmartins.info/xenomai-on-the-beaglebone-black-in-14-easy-steps/]).
+Based on [this article](https://www.osadl.org/fileadmin/dam/rtlws/12/Brown.pdf) Xenomai meets our situation better. It additionally is easier to install since [there are instructions for installation](http://elinux.org/EBC_Xenomai) (also see this link)[http://brunosmartins.info/xenomai-on-the-beaglebone-black-in-14-easy-steps/]).
 Note: I did not finish compiling the kernel and will have to resume this work later on.
 
 ## 1/6/15
