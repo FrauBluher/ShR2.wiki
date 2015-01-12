@@ -1,3 +1,6 @@
+# 1/11/2015
+SPI RX with DMA is now working correctly and apparently always was.  The script I wrote in MPLAB to check the integrity of the data I was receiving didn't take into account the fact that the MCP3912 also sends out its configuration data during the initialization routine.  Now that this mystery is solved I can move forward.  I've added a function which enables the SPI RX separately from the SPI TX DMA channels and I am now initializing it after I finish and confirm the setup of the MCP3912.
+
 # 1/10/2015
 
 I've tracked down the problem with SPI configuration down to endianess.  Rather than writing in a byte by byte endianess swapper in the configuration data code, I'm going to rewrite the typedefs which describe the bit-fields for the configuration registers.  Since not all configuration code is byte aligned this is one of the more straight-forward solutions.  NOTE: Fixed.
