@@ -43,6 +43,14 @@ Due to the timing of the esp (aka how slow it is), javascript should be loaded i
 
 Preliminary measurements put the esp power between 50 and 100 mA. Power is not a concern for us, but I thought it would be interesting to know.
 
+Since we like pictures:
+
+Obligatory "Hello world" from the ESP
+![Image](http://imgur.com/ExDV4ep)
+
+Functional interface to scan WiFi networks and configure the ESP to connect to one
+![Image](http://imgur.com/QAhj0iE)
+
 ## Webserver
 
 I tried grappling with more automation features with our webserver. I am at the point now where I can get git to send a POST command to an API endpoint `/gitupdate/` on the server that will run a small script to essentially call `git pull`. The end result is something close to full automation, but a problem still lies in the fact that some of the time, server code will change that causes the uWSGI service to require a reboot before changes take effect.
