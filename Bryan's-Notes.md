@@ -15,8 +15,10 @@ Table of Contents
   * [Webserver](#webserver)
     * [Zoomcharts](#zoomcharts)
   * [ESP8266](#esp8266)
-* [Weeklies](#weeklies)
+* [Weekly Reports](#weekly-reports)
   * [1-4-15 to 1-10-15](#1-4-15-to-1-10-15)
+* [Weekly Meeting Notes](#weekly-meeting-notes)
+  * [1-12-15](#1-12-15)
 
 <!-- End Table of Contents -->
 
@@ -28,6 +30,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Prettify homepage
 * Make better WiFi icons for esp8266
 * Make uwsgi restart automatically after a git pull
+* ESP pages load slowly
 
 # 1-12-15
 
@@ -164,7 +167,7 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 * username: esp8266
 * password: espressif
 
-# Weeklies
+# Weekly Reports
 
 ## 1-4-15 to 1-10-15
 
@@ -185,5 +188,18 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
   * I experienced a bug with Zoomcharts (our charting library) and had to create a support ticket. Chart development was delayed 2 days due to this. The bug was fixed and everything is back on track.
   * GitHub integration - up to this point, the webserver code was modified locally with no version control. I took the time to upload the code to the team's repository and set up a home for it on the server. This involved changing the web's root directory through uwsgi.
   * GitHub's webhook service - I took the time to set up an API endpoint with the server that hooks into GitHub to pull the newest version of the repository whenever it changes. This allows developers to make changes to the web code on their local machine and see the changes reflected immediately after it is pushed so no one needs to log in to the webserver anymore. The only caveat is, at this point, if the code changes something that requires a uwsgi reboot, it must be done manually.
+
+# Weekly Meeting Notes
+
+## 1-12-15
+
+* Administrative: weekly reports are due Sunday nights. They should cover what happened individually over the course of a week, what was completed on the gantt chart (if anything) along with hours worked.
+  * The GitHub Wiki is a great resource for documentation, but teaching staff recommends having an engineering notepad for more personal notes and/or calculations on the fly. Not sure how much mileage I would get out of one as I am mainly software.
+* Website: generally positive first glance, but most of it is still just a shell for what's to come. There was a lot of feedback on the charting utility, which is great, since it is still in its fledging stages and can be changed fairly easily.
+  * Charting: move away from the bar chart, preference is stacked area line chart. This gives the overall impression of disagregated data and how each appliance is independent of each other.
+  * Perhaps make the chart more customizable by having a couple different default layouts to choose from.
+  * We want to be able to take the stacked area and blow it up so that each device can be looked at separately.
+  * The idea about having an appliance be plucked out over a range and inspected is potentially a great feature. If I could develop statistical queries against a multitude of devices, this could be a money saving feature.
+* ESP8266: no feedback was given here, I think we are on the right track and should keep going the way we are.
 
 
