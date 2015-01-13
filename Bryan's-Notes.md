@@ -46,10 +46,10 @@ Preliminary measurements put the esp power between 50 and 100 mA. Power is not a
 Since we like pictures:
 
 Obligatory "Hello world" from the ESP
-![Image](http://imgur.com/ExDV4ep)
+![Image](http://i.imgur.com/ExDV4ep.png)
 
 Functional interface to scan WiFi networks and configure the ESP to connect to one
-![Image](http://imgur.com/QAhj0iE)
+![Image](http://i.imgur.com/QAhj0iE.png)
 
 ## Webserver
 
