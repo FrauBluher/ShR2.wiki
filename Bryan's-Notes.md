@@ -63,6 +63,8 @@ I started playing around with how we can speed up the responsiveness of the webp
 
 This will load the wifi page we use to scan and connect to a router. In the future, this function can be slimmed down to a `$.load` and it could be triggered by a button's click event.
 
+So the Ajax request goes through and it loads the new content, but for some reason the javascript that should accompany it is not functioning. I will look into this after class.
+
 ## Webserver
 
 I took care of some administrative items this morning with the webserver. In the footer, I added logos for UCSC, Baskin, and CITRIS. Two of these were not transparent so I added transparency. I also expanded the size of the graph in preparation for its transformation from bar graph to stacked line graph. Not too exciting.
