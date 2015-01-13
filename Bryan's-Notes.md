@@ -2,6 +2,9 @@
 
 Table of Contents
 * [TODO](#todo)
+* [1-13-15](#1-13-15)
+  * [ESP8266](#esp8266)
+  * [Webserver](#webserver)
 * [1-12-15](#1-12-15)
   * [ESP8266](#esp8266)
   * [Webserver](#webserver)
@@ -27,11 +30,28 @@ Table of Contents
 
 Catch-all for miscellaneous stuff I'd like to get done
 
-* Increase graph width on dashboard
-* Prettify homepage
+* Prettify homepage (at least get a SEADS logo)
 * Make better WiFi icons for esp8266
-* Make uwsgi restart automatically after a git pull
+* Make uwsgi restart automatically after a git pull?
 * ESP pages load slowly
+
+# 1-13-15
+
+## ESP8266
+
+The FTDI device that is the UART-USB bridge I am using to connect is still operational. I know this because I can connect to it via my machine and read its output. This means the problem lies somewhere in the device handoff for the virtual machine. Which is odd, because for the longest time, the device was able to connect seamlessly. I've reinstalled a fresh lubuntu distribution and am running Henry's toolchain builder on it to see if I can get anything from a fresh install.
+
+What I'd like to do when I can compile to the ESP:
+* Fix the signal strength glyph icons to show actual strength
+* Slim down the interface to exactly what we want
+* Add a custom cgi script to play with the functionality
+* Fill in the gaps on the website: add a tutorial
+
+I'd also like to talk with Henry about getting the ESP to start sending data once it's connected to an access point. I would feel much better if we actually had the ESP talking to the web server, since that is the ultimate goal. If we can get a primitive form of that, then everything else will come naturally.
+
+## Webserver
+
+I took care of some administrative items this morning with the webserver. In the footer, I added logos for UCSC, Baskin, and CITRIS. Two of these were not transparent so I added transparency. I also expanded the size of the graph in preparation for its transformation from bar graph to stacked line graph. Not too exciting.
 
 # 1-12-15
 
