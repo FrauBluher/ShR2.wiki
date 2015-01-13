@@ -51,6 +51,18 @@ I'd also like to talk with Henry about getting the ESP to start sending data onc
 
 Problem solved! I'm not _exactly_ sure what caused the virtual box to pick up the USB again, but it's working again. After reinstalling the toolchain and testing the make, it just so happened to connect to the FTDI and begin flashing out of the blue. Perhaps it was working all along on the new virtual machine, I had no way of knowing since screen was not installed, which I did not know until I tried to do a read of the USB.
 
+I started playing around with how we can speed up the responsiveness of the webpages served by the ESP. We should be able to use AJAX through jQuery to load new html content on one page. When we do this, it takes out the awkwardness of having to reload scripts and css such as big files like Bootstrap and jQuery when we load a new page. That way, our homepage acts as a "template" and will have a container that changes content based on user interaction:
+
+    <script>
+    function wifi() {
+        $.ajax({url:"/wifi",success:function(result) {
+            $("#container").html(result);
+            }})
+    }
+    </script>
+
+This will load the wifi page we use to scan and connect to a router.
+
 ## Webserver
 
 I took care of some administrative items this morning with the webserver. In the footer, I added logos for UCSC, Baskin, and CITRIS. Two of these were not transparent so I added transparency. I also expanded the size of the graph in preparation for its transformation from bar graph to stacked line graph. Not too exciting.
