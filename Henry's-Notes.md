@@ -1,9 +1,10 @@
 ##### Table of Contents
-[Esp8266 Flashing](#espflashing)  
-[Headers](#headers)
+* [TODO](#todo)
+* [Esp8266 Flashing](#espflashing)  
+* [Headers](#headers)
 
-<a name="headers"/>
-## Headers
+<a name="todo"/>
+## TODO
 
 <a name="espflashing"/>
 ## ESP8266 Flashing and config
