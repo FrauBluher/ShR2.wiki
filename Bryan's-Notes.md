@@ -49,6 +49,8 @@ What I'd like to do when I can compile to the ESP:
 
 I'd also like to talk with Henry about getting the ESP to start sending data once it's connected to an access point. I would feel much better if we actually had the ESP talking to the web server, since that is the ultimate goal. If we can get a primitive form of that, then everything else will come naturally.
 
+Problem solved! I'm not _exactly_ sure what caused the virtual box to pick up the USB again, but it's working again. After reinstalling the toolchain and testing the make, it just so happened to connect to the FTDI and begin flashing out of the blue. Perhaps it was working all along on the new virtual machine, I had no way of knowing since screen was not installed, which I did not know until I tried to do a read of the USB.
+
 ## Webserver
 
 I took care of some administrative items this morning with the webserver. In the footer, I added logos for UCSC, Baskin, and CITRIS. Two of these were not transparent so I added transparency. I also expanded the size of the graph in preparation for its transformation from bar graph to stacked line graph. Not too exciting.
