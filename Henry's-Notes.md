@@ -1,11 +1,13 @@
-##### Table of Contents  
+##### Table of Contents
+[Esp8266 Flashing](#espflashing)
 [Headers](#headers)  
 [Emphasis](#emphasis)  
-...snip...    
+
 <a name="headers"/>
 ## Headers
 
-### ESP8266 Flashing and configuration for access point network config.
+<a name="espflashing"/>
+## ESP8266 Flashing and config
 
 Set up the ESP8266 toolchain with instructions and help from [their wiki](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
 
