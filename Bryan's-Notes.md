@@ -4,6 +4,7 @@ Table of Contents
 * [TODO](#todo)
 * [1-12-15](#1-12-15)
   * [ESP8266](#esp8266)
+  * [Webserver](#webserver)
 * [1-9-15](#1-9-15)
   * [Webserver](#webserver)
     * [Zoomcharts](#zoomcharts)
@@ -41,6 +42,16 @@ I was able to add the bootstrap css library to the esp webserver. After playing 
 Due to the timing of the esp (aka how slow it is), javascript should be loaded in the head as opposed to the bottom of the document. This way we are sure it is loaded before the javascript/html want to run.
 
 Preliminary measurements put the esp power between 50 and 100 mA. Power is not a concern for us, but I thought it would be interesting to know.
+
+## Webserver
+
+I tried grappling with more automation features with our webserver. I am at the point now where I can get git to send a POST command to an API endpoint `/gitupdate/` on the server that will run a small script to essentially call `git pull`. The end result is something close to full automation, but a problem still lies in the fact that some of the time, server code will change that causes the uWSGI service to require a reboot before changes take effect.
+
+This is different than just calling `git pull`. That command works so easily because I set up permissions on the web root for `www-data`, our nginx user for the web server. To restart uWSGI, the following command must be run:
+
+    sudo service uwsgi restart
+
+The problem lies in that this command requires `sudo`. Right off the bat, a couple concerns arise. Do I want a command that requires superuser priviledges to run from an API endpoint? Is it even possible to automate a `sudo` command? These questions I'll try to answer tomorrow.
 
 # 1-9-15
 
