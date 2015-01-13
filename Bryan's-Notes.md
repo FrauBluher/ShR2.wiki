@@ -51,6 +51,8 @@ Obligatory "Hello world" from the ESP
 Functional interface to scan WiFi networks and configure the ESP to connect to one
 ![Image](http://i.imgur.com/QAhj0iE.png)
 
+For tomorrow: Henry is bringing in new (FCC certified) ESP8266-03 chips that we will start to develop primarily for. This will change the game slightly, but we should be able to use our already existing source and cross compile fairly easily.
+
 ## Webserver
 
 I tried grappling with more automation features with our webserver. I am at the point now where I can get git to send a POST command to an API endpoint `/gitupdate/` on the server that will run a small script to essentially call `git pull`. The end result is something close to full automation, but a problem still lies in the fact that some of the time, server code will change that causes the uWSGI service to require a reboot before changes take effect.
