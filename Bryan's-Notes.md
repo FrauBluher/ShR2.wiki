@@ -61,7 +61,7 @@ I started playing around with how we can speed up the responsiveness of the webp
     }
     </script>
 
-This will load the wifi page we use to scan and connect to a router.
+This will load the wifi page we use to scan and connect to a router. In the future, this function can be slimmed down to a `$.load` and it could be triggered by a button's click event.
 
 ## Webserver
 
