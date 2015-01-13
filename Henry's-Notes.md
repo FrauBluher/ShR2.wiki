@@ -11,3 +11,6 @@
 Set up the ESP8266 toolchain with instructions and help from [their wiki](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
 
 TODO: Make an auto setup toolchain and example programs from wiki
+
+## AT Flashing Notes
+sudo esptool.py write_flash 0x00000 boot_v1.1.bin 0x01000 user1.bin 0x7E000 blank.bin
