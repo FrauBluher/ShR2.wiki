@@ -1,7 +1,6 @@
 ##### Table of Contents
-[Esp8266 Flashing](#espflashing)
-[Headers](#headers)  
-[Emphasis](#emphasis)  
+[Esp8266 Flashing](#espflashing)  
+[Headers](#headers)
 
 <a name="headers"/>
 ## Headers
