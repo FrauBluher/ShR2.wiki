@@ -66,6 +66,10 @@ This will load the wifi page we use to scan and connect to a router. In the futu
 
 So the Ajax request goes through and it loads the new content, but for some reason the javascript that should accompany it is not functioning. I will look into this after class.
 
+After more deliberation, I decided to nix the ajax loading for now. The new concept is to have a single page application that takes the user through the set up process. There's a bootstrap theme that I applied on the ESP this evening that simulates pagination through scrolling. If each "page" is looked at like a step in the setup process, then everything would flow nicely.
+
+If this page gets too big and takes a while to load, I may have the page generate piecewise so there is at least something displayed while the rest is being loaded. The sections that haven't come in yet can be filled with loading bars or something.
+
 ## Webserver
 
 I took care of some administrative items this morning with the webserver. In the footer, I added logos for UCSC, Baskin, and CITRIS. Two of these were not transparent so I added transparency. I also expanded the size of the graph in preparation for its transformation from bar graph to stacked line graph. Not too exciting.
