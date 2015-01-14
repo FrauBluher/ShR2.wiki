@@ -74,7 +74,7 @@ On the "backend" of our ESP module, there is a ton of C code that runs which gen
 
 Since I've moved the functionality of the wifi scan from its own page onto the front page, I needed to move the cgi script to the front page:
 
-    user_main.c
+    // user_main.c
 
     HttpdBuiltInUrl builtInUrls[]={
         ...
