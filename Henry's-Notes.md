@@ -38,8 +38,8 @@
 * Starter code began with esp webserver http://git.spritesserver.nl/esphttpd.git/, and AT example
 
 ## ESP8266 Version Layouts
-*The newer ESP-03  
+The newer ESP-03  
 ![Image](http://i.imgur.com/jsqtICN.jpg)
 
-*The older ESP-V091  
+The older ESP-V091  
 ![Image](http://i.imgur.com/FQhqa9d.jpg)
