@@ -36,6 +36,32 @@ Catch-all for miscellaneous stuff I'd like to get done
 * ESP pages load slowly
 * Bootstrap notify for webserver
 
+# 1-14-15
+
+## ESP8266
+
+I measured the speed of a content download from the server this morning, topping out at 40kB/s. This means that any element that is larger than 100kB will take about 3 seconds to load. With this in mind, I began streamlining our libraries for the ESP module, including the bare essentials. Bootstrap and jQuery could stay, but I ended up recompiling them with just the modules I was using.
+
+For the jQuery build, I used [This Website](http://projects.jga.me/jquery-builder/) and built a version with only ajax.
+
+For the Bootstrap build, I used [This Website](http://getbootstrap.com/customize/) to customize the bootstrap. The build consisted of the following items:
+
+![Image](http://i.imgur.com/hpliAgI.png)
+
+This reduced both libraries by about 30%, which saves a total of about 1 second on page load, which is a lot.
+
+In addition to streamlining the libraries, I'm loading them through asynchronous ajax requests. This removes the blocking the download would have if it were included as a standard js plugin:
+
+    <!-- Blocking download -->
+    <script src="/static/js/jquery.min.js"></script>
+
+    <!-- Non-blocking download -->
+    <script>
+        $.getScript("/static/js/jquery.min.js");
+    </script>
+
+The downside to this strategy is that the functions contained in the libraries are unavailable until the library is loaded, so the scrolling features and navbar links are non-operational until they download. I thought this was a reasonable tradeoff to get the page to load a little quicker and get some quick content up on the page for the user.
+
 # 1-13-15
 
 ## ESP8266
