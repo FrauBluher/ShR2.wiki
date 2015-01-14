@@ -34,6 +34,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Make better WiFi icons for esp8266
 * Make uwsgi restart automatically after a git pull?
 * ESP pages load slowly
+* Bootstrap notify for webserver
 
 # 1-13-15
 
