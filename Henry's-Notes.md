@@ -14,7 +14,7 @@
 
 Set up the ESP8266 toolchain with instructions and help from [their wiki](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
 
-# Things to keep in mind for ESP development: 
+# ESP8266 SDK Progress: 
 * Set up firmware to configure an internet connection if there is none.
 * Fork the esp-httpd project webserver into our repo
 * With internet connection, be able to send some garbage data to the server via UART
