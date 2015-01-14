@@ -36,3 +36,9 @@
 * Doesn't establish a connection, just sends garbage, and receives the http response
 * What this entails: UART send/receive drivers, TCP send/receive drivers
 * Starter code began with esp webserver http://git.spritesserver.nl/esphttpd.git/, and AT example
+
+## ESP8266 Version Layouts
+*The newer ESP-03
+![Image](http://i.imgur.com/jsqtICN.jpg)
+*The older ESP-V091
+![Image](http://i.imgur.com/FQhqa9d.jpg)
