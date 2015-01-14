@@ -30,3 +30,6 @@ Set up the ESP8266 toolchain with instructions and help from [their wiki](https:
 Default communication parameters are 115200bps, 8N1 for older version and 9600bps, 8N1 for 0.9.2.2 ctrl-j for lf
 
 sudo esptool.py write_flash 0x00000 boot_v1.1.bin 0x01000 user1.bin 0x7E000 blank.bin
+
+# 1/13/14
+Correctly compiled and flashed the AT demo, continuing UART progress.
