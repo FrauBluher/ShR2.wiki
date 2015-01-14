@@ -1,8 +1,8 @@
 ##### Table of Contents
 * [TODO](#todo)
-* [ESP8266](#esp8266)  
+* [1/13/14](#1/13/14)  
   * [ESP8266 Flashing](#espflashing)  
-*
+* [1/5/14](#1/5/14) 
 
 <a name="todo"/>
 # TODO
@@ -10,6 +10,7 @@
 * Weekly Reports
 * Sample UART rx/tx ESP8266 driver
 
+<a name="1/13/14"/>
 # 1/13/14
 ## AT Flashing Notes  
 * Default communication parameters are 115200bps, 8N1 for older version and 9600bps, 8N1 for 0.9.2.2 ctrl-j for lf
@@ -19,6 +20,7 @@
 * Forked the AT demo into our repository
 * Left the demo to play around with, and created a copy to modify and start on the uart send/receive, http send/receive drivers
 
+<a name="1/5/14"/>
 # Week of 1/5/14
 ## ESP8266 Progress: 
 * Built the ESP8266 [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain), and successfully tested sample programs
