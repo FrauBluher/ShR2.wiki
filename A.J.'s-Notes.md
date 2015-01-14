@@ -20,6 +20,13 @@
 | [1-12-15](#1-12-15) | Beaglebone Xenomai        |
 | [1-13-15](#1-13-15) | Delphino Bootloader       |
 
+##1-14-15
+###Delphino Bootloader
+A:SW1 can be used to turn off UART. Look at it if UART breaks.
+The provided microSD code does not support SDXC. Should investigate if it supports SDHC or not. If it doesn't we'll have to use a microSD that's 2GB or less.
+Noticing that random characters are being dropped. I should be aware of this in the future.
+I plan on reversing the format more on Friday over the weekend so I'm going to start building the basic structure for the bootloader now.
+
 ##1-13-15
 ###Delphino Bootloader
 I tested a few simple projects from both flash and ram. Because of how slow it takes to program to flash (>3 minutes for a 500kb file) and the fact that we only have about 4MB max of usable space on flash I decided a microSD card is the way to go.
