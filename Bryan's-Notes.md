@@ -2,6 +2,10 @@
 
 Table of Contents
 * [TODO](#todo)
+* [1-14-15](#1-14-15)
+  * [ESP8266](#esp8266)
+    * [Frontend](#frontend)
+    * [Backend](#backend)
 * [1-13-15](#1-13-15)
   * [ESP8266](#esp8266)
   * [Webserver](#webserver)
@@ -40,6 +44,8 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 ## ESP8266
 
+### Frontend
+
 I measured the speed of a content download from the server this morning, topping out at 40kB/s. This means that any element that is larger than 100kB will take about 3 seconds to load. With this in mind, I began streamlining our libraries for the ESP module, including the bare essentials. Bootstrap and jQuery could stay, but I ended up recompiling them with just the modules I was using.
 
 For the jQuery build, I used [This Website](http://projects.jga.me/jquery-builder/) and built a version with only ajax.
@@ -61,6 +67,24 @@ In addition to streamlining the libraries, I'm loading them through asynchronous
     </script>
 
 The downside to this strategy is that the functions contained in the libraries are unavailable until the library is loaded, so the scrolling features and navbar links are non-operational until they download. I thought this was a reasonable tradeoff to get the page to load a little quicker and get some quick content up on the page for the user.
+
+### Backend
+
+On the "backend" of our ESP module, there is a ton of C code that runs which generates the cgi scripts and templates that are served when a page is loaded. One such script, cgiwifi, is the routine that actually queries the device for networks in its area. This is then served back to the webpage in the form of a json that gets interpreted by the javascript on the page.
+
+Since I've moved the functionality of the wifi scan from its own page onto the front page, I needed to move the cgi script to the front page:
+
+    user_main.c
+
+    HttpdBuiltInUrl builtInUrls[]={
+        ...
+        {"/index.tpl", cgiEspFsTemplate, tplSetupPage},
+        ...
+    }
+
+The `builtInUrls` array is a `url->function` map that translates web requests into function calls. The first argument is the url, the second is the template code to be run which returns context for the page, and the third is a cgi script. In this script, the routines carried out in `cgiwifi.c` had to be moved to `cgi.c` where the `tplSetupPage` function now lies.
+
+For future development, tplSetupPage is a great springboard for other functions and pages that require system calls and context.
 
 # 1-13-15
 
