@@ -1,3 +1,7 @@
+# 1/14/2015
+### ADC -> UART Work
+As a precursor to high-speed FIFO acquisition, uart needs to work.  Now that I have the ADC sampling at its maximum rate, I can slow down the sample rate to test the acquisition to a PC over USB.
+
 # 1/12/2015
 ### SPI DMA
 As was already established on 1/10/2015 the SPI TX complete flag which is used along with the DMA transfer complete flag corresponds to the completion of data being shifted into the SPI FIFO for transmission, but doesn't indicate that the system has transmitted out the entire byte of data.  With DMA working on the RX channel, the delays added during initialization are unnecessary as I've moved from doing a register-by-register write/read to bulk reads which reduces the amount of CS toggles, and the need for extra delay after transactions.
