@@ -17,13 +17,16 @@ Set up the ESP8266 toolchain with instructions and help from [their wiki](https:
 
 # 1/13/14
 ## AT Flashing Notes
-Correctly compiled and flashed the AT demo, continuing UART demo communication.  
-Default communication parameters are 115200bps, 8N1 for older version and 9600bps, 8N1 for 0.9.2.2 ctrl-j for lf
+* Default communication parameters are 115200bps, 8N1 for older version and 9600bps, 8N1 for 0.9.2.2 ctrl-j for lf
+## ESP8266 Progress
+* Correctly compiled and flashed the AT demo, continuing UART demo communication.
+* Forked the AT demo into our repository
+* Left the demo to play around with, and created a copy to modify and start on the uart send/receive, http send/receive drivers
 
 # Week of 1/5/14
 ## ESP8266 Progress: 
 * Built the ESP8266 toolchain, and successfully tested sample programs
-* Write a script to automatically build the esp8266 [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
+* Wrote a script to automatically build the esp8266 [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
 * Forked the esp-httpd project webserver into our repo
 
 ## ESP8266 Goals: 
