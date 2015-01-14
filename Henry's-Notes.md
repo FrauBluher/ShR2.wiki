@@ -10,11 +10,6 @@
 * Weekly Reports
 * Sample UART rx/tx ESP8266 driver
 
-<a name="espflashing"/>
-# ESP8266 Flashing and Config
-
-Set up the ESP8266 toolchain with instructions and help from [their wiki](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
-
 # 1/13/14
 ## AT Flashing Notes  
 * Default communication parameters are 115200bps, 8N1 for older version and 9600bps, 8N1 for 0.9.2.2 ctrl-j for lf
@@ -26,7 +21,7 @@ Set up the ESP8266 toolchain with instructions and help from [their wiki](https:
 
 # Week of 1/5/14
 ## ESP8266 Progress: 
-* Built the ESP8266 toolchain, and successfully tested sample programs
+* Built the ESP8266 [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain), and successfully tested sample programs
 * Wrote a script to automatically build the esp8266 [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
 * Forked the esp-httpd project webserver into our repo
 
