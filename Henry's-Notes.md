@@ -27,6 +27,7 @@
 * Built the ESP8266 [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain), and successfully tested sample programs
 * Wrote a script to automatically build the esp8266 [toolchain](https://github.com/esp8266/esp8266-wiki/wiki/Toolchain)
 * Forked the esp-httpd project webserver into our repo
+* Ordered 6 new ESP8266 ESP-03 simple serial wifi
 
 ## ESP8266 Goals: 
 * Set up firmware to configure an internet connection if there is none.
