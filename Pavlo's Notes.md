@@ -4,7 +4,10 @@ As a precursor to high-speed FIFO acquisition, uart needs to work.  Now that I h
 
 There were a few issues with the order in which SPI and the MCP initialization code was run which caused some interrupt flags to never be handled properly, causing inconsistent data acquisition and transmission.  Setting SPI1STAT to zero at the beginning of each DMA SPI RX request solves this issue and allows it to be initialized anywhere after the SPI peripheral is brought up in the code.
 
-With UART_ENABLE_HIGH_SPEED disabled the fastest baudrate that the PIC32 can handle is 1,152,000.  With the BRGH bit set we can max out the default linux 3.13.0-44-generic FT2232 driver baud rate of 4MBaud.
+With UART_ENABLE_HIGH_SPEED disabled the fastest baudrate that the PIC32 can handle is 1,152,000.  With the BRGH bit set we can max out the default linux 3.13.0-44-generic FT2232 driver baud rate of 4MBaud.  With UART, a cursory analysis reveals that we're able to acquire data at up to 64 kHz with four channels without any optimizations.  With proper optimizations we may be able to get away with using just UART and no FIFO for these speeds.  A proper investigation will most undoubtedly reveal that the FIFO will have less data corruption, but as we only really need a sample rate of 16 kHz, I'll put it on the back-burner for future work.
+
+While I'm knee deep in DMA, I'm going to make sure that we have a way of controlling the DAQ with UART, so that we can start and stop acquisition with the ESP module.  I'll have the DMA RX fire off an interrupt on a pattern match of `\r\n` as that's the termination for the AT commands on the ESP module as well as for our NMEA-like protocol for data.
+
 
 # 1/12/2015
 ### SPI DMA
