@@ -18,6 +18,7 @@
 ```bash
 curl -X POST seads.brabsmit.com:8000/api/event-api/ -d '{"device": "/api/device-api/4/", "wattage":"100", "timestamp":"1203950293"}' -H "Content-Type: application/json" -H "Authorization: Token 0d1e0f4b56e4772fdb440abf66da8e2c1df799c0"
 ```
+* seads.brabsmit.com
 
 <a name="1/13/14"/>
 # 1/13/14
