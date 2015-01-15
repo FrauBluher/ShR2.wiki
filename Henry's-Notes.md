@@ -11,10 +11,10 @@
 * Weekly Reports
 * Sample UART rx/tx ESP8266 driver
 
-# 1/14/14
-## Sending data to a website
+# 1/14/14  
+## Sending data to a website  
 * Immitate the way curl works and use that on the ESP8266
-## Notes
+## Notes  
 * Documenation of the AT command located [here](http://www.electrodragon.com/w/Wi07c#AT_Commands), and learning how to send data.
 * Figuring out how to communicate between seads.brabsmit.com and the ESP.
 * Previously used: 
