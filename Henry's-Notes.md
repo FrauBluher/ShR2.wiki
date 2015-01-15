@@ -13,6 +13,11 @@
 
 # 1/14/14
 * Documenation of the AT command located [here](http://www.electrodragon.com/w/Wi07c#AT_Commands), and learning how to send data.
+* Figuring out how to communicate between seads.brabsmit.com and the ESP.
+* Previously used: 
+```bash
+curl -X POST seads.brabsmit.com:8000/api/event-api/ -d '{"device": "/api/device-api/4/", "wattage":"100", "timestamp":"1203950293"}' -H "Content-Type: application/json" -H "Authorization: Token 0d1e0f4b56e4772fdb440abf66da8e2c1df799c0"
+```
 
 <a name="1/13/14"/>
 # 1/13/14
