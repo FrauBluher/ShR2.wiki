@@ -1,5 +1,6 @@
 ##### Table of Contents
 * [TODO](#todo)
+* [1/14/14](#1/14/14)
 * [1/13/14](#1/13/14)  
   * [AT Flashing Notes](#AT Flashing Notes)  
 * [1/5/14](#1/5/14) 
@@ -9,6 +10,9 @@
 * Make an auto setup toolchain and example programs from wiki
 * Weekly Reports
 * Sample UART rx/tx ESP8266 driver
+
+# 1/14/14
+* Documenation of the AT command located [here](http://www.electrodragon.com/w/Wi07c#AT_Commands), and learning how to send data.
 
 <a name="1/13/14"/>
 # 1/13/14
