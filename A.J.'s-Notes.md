@@ -19,6 +19,52 @@
 | [1-11-15](#1-11-15) | Beaglebone Kernel         |
 | [1-12-15](#1-12-15) | Beaglebone Xenomai        |
 | [1-13-15](#1-13-15) | Delphino Bootloader       |
+| [1-14-15](#1-14-15) | Delphino Bootloader       |
+| [1-15-15](#1-15-15) | Delphino Memory Layout    |
+
+##1-15-15
+###Bootloader Goals
+The attempt of the bootloader is to load up a .out file from the microSD for a project for both CPU1 and CPU2 and launch them as if they were being launched from RAM via the debugger. This will make it so that we do not need to worry about our code working differently when we run it away from the debugger.
+Instead of developing a bootloader and using a microSD it should be possible to develop a program for FLASH. That program can copy vital functions to ram. We can still upgrade the device via a small program that loads up into RAM and reprograms the flash. Additionally if we run from RAM there is the problem that there is much less RAM than there is FLASH. 10k of usable RAM for a program vs ~50k of usable flash (or more). Due to this reason I've concluded we're just going to use FLASH.
+
+###Delphino Memory Layout
+[Relinking this valuable page](http://www.ti.com/product/TMS320F28377D/datasheet/detailed_description#SPRS8808775)
+Our bootloader will need at least some memory to run. It is a good idea to make it share stack/bss space with the loaded program. (Info leak, security issue but probably not a big deal).
+
+For RAM This appears to be the location of the more important segments:
+| Segment  | CPU1 (RAM)  | CPU2 (RAM) | CPU1 (FLASH) | CPU2 (FLASH) |
+| -------- | ----------- | ---------- | ------------ | ------------ |
+| .text    | M0 D0 LS0-4 | D0 LS0-4   | B-E          | B            |
+| .stack   | M1          | M1         | M1           | M1           |
+| .ebss    | LS5         | LS5        | LS5 GS0 GS1  | LS5          |
+| .econst  | LS5         | LS5        | F G H        | B            |
+| .esysmem | LS5         | LS5        | LS5          | LS5          |
+
+The important difference is that CPU2 isn't using M0 for the .text.
+No idea why this actually is. It's probably safe to just do everything the CPU2 way and we will only use M0 if we need the extra space.
+
+The general plan for now is to use D0 and LS0-4 for our .text. The stack will be in M1. The bss/const/sysmem will all be in LS5.
+
+As for the flash program the biggest issue appears to be the fact that CPU1 uses more banks than CPU2.
+All that means is we will need to possibly allocate more banks if we run out of space.
+For the flash program we can plan to do it as CPU1 does.
+
+###Reading in the file
+While reversing the binary format so we can actually load it is still on my todo list here are some remarks on actually getting the file in.
+
+As mentioned earlier the microSD will need to be 2GB or less since I don't want to program in SDHC support. It's not worth the time just for more space than we need.
+It is probably a good idea to separate everything into different files and read them as needed. The goal for now is to just copy the .out files from CodeComposer on to the root of the microSD.
+One project per core, for now to be simple we'll just do everything as is in that project. If we end up caring more about performance we can move on to building a basic OS with multi threading.
+
+Questions that need to be answered:
+* Can we access the debug USB from CPU2?
+* Can we access the microSD from CPU2?
+* If we can is the a problem reading from it from both CPUs at once? (probably)
+
+Likely the plan will be to load up the binary file for CPU2 from CPU1. CPU1 will talk to CPU2 though IPC and send the actual binary file by using shared ram.
+
+###Making a Delphino Project
+Everything in the samples is directory dependent making it really difficult to switch to a more 
 
 ##1-14-15
 ###Delphino Bootloader
