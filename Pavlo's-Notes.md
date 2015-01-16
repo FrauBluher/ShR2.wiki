@@ -1,3 +1,19 @@
+# 1/16/2015
+### BeagleBone DAQ Integration
+
+Now that the DAQ is properly sending and receiving data, I now need to focus my efforts on ensuring that the data is stored and captured in a way which yields itself well for processing on the BBB.  As we're most likely going to be using threaded processes, the data acquisition component of this project needs to be thread-safe and non-blocking.
+
+Setting up the serial port as a socket and reading from it only when `select()` indicates that there's data to be read from the rx buffer should help to reduce the amount of cpu overhead that the serial link data transfer from the DAQ introduces.
+
+As the FTDI chip supports non-standard baud-rates to the linux/serial and ioctl libraries, I need to not only set up the script to handle threading correctly, but to properly prescale the reported base baudrate of the ft2232 to drop it down from 60MBaud down to whatever it is that I'm using to read from the DAQ.  For testing purposes I've set it to (2MBaud).
+
+Additionally, I've been considering using the built-in CRC checksum feature that the DMA engine on the PIC32 has to ensure that the data blocks transferred are received properly by the BBB.  Relying on the CRC would allow me to make assumptions on the form of the data, as deviations in the form due to corruption during transmission would show up when looking at the CRC at the end of the transfer.
+
+**ToDo:**
+* Thread-safe socket-based serial device aquisition. (Priority 1)
+* Implement CRC on both receive and transmission side of the DAQ to ensure no data is lost.  All zero block in the event of a corrupted value.
+
+
 # 1/14/2015
 ### ADC -> UART Work
 As a precursor to high-speed FIFO acquisition, uart needs to work.  Now that I have the ADC sampling at its maximum rate, I can slow down the sample rate to test the acquisition to a PC over USB.
