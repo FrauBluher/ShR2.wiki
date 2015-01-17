@@ -9,12 +9,14 @@
 
 <a name="todo"/>
 # TODO
-* Make an auto setup toolchain and example programs from wiki
+
 * Weekly Reports
 * Sample UART rx/tx ESP8266 driver
+* NMEA0183 Protocol on ESP8266
 
 <a name="1/16/15"/>
 # 1/16/15
+
 *Debugged the 400 bad request response from Bryan's server
 *Required a special sequence of characters documented under ESP8266/Bryan's API
 
