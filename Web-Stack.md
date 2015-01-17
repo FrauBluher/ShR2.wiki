@@ -62,4 +62,20 @@ However, if changes are made to the framework that require a reboot of uWSGI, th
 
 This is configured by setting up a webhook with GitHub that will send a POST request to an endpoint configured on our server, `/gitupdate/`. With this in place, a POST request will be sent whenever the repository gets a push. Specific information as to how this is done is documented in [Bryan's Notes](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#githubs-webhook-service).
 
-# Framework
+# Miscellaneous Workflows
+
+## Erase events from database
+
+Sometimes we need to clear our events in the database, and we want to do so without having to demolish the entire database file. We can open up a django shell session to access our models and delete them internally as such:
+
+    $ cd ~/seads-git/ShR2/Web\ Stack/
+    $ sudo chown ubuntu db.sqlite3
+    $ sudo python manage.py shell
+    Python 2.7.6 (default, Mar 22 2014, 22:59:56) 
+    [GCC 4.8.2] on linux2
+    Type "help", "copyright", "credits" or "license" for more information.
+    (InteractiveConsole)
+    >>> from microdata.models import Device, Event
+    >>> device = Device.objects.filter(serial=1)
+    >>> events = Event.objects.filter(device=device)
+    >>> events.delete()
