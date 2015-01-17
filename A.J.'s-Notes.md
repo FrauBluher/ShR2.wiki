@@ -1,13 +1,7 @@
 # General Notes
 ##TODO:
-###Beaglebone:
-* Remove bloat from image (Do we need Apache?)
-* Fix USB ethernet, login terminal, /boot sharing (What of these do we really need?
-
 ###Delphino:
-* Figure out binary format better for loading
-* Get a microsd that can be dedicated to the board
-* Start up a basic bootloader that loads up files to ram, debugging from UART
+* Start up a basic project that has debugging from USB UART and can DMA data to the UART
 
 # Work Log
 | Day                 | Description               |
@@ -21,6 +15,12 @@
 | [1-13-15](#1-13-15) | Delphino Bootloader       |
 | [1-14-15](#1-14-15) | Delphino Bootloader       |
 | [1-15-15](#1-15-15) | Delphino Memory Layout    |
+| [1-16-15](#1-16-15) | Delphino Base Project     |
+
+##1-16-15
+###Delphino Base Project
+Set up the base for the initial Delphino project using the knowledge gained in the past week.
+Will be able to debug from USB UART and to DMA over data via UART.
 
 ##1-15-15
 ###Bootloader Goals
