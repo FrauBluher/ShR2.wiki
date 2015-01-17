@@ -42,7 +42,6 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 * Prettify homepage (at least get a SEADS logo)
 * Make better WiFi icons for esp8266
-* Make uwsgi restart automatically after a git pull?
 * ESP pages load slowly
 * Bootstrap notify for webserver
 * Start thinking about regression testing\
