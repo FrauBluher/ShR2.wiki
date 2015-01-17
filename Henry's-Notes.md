@@ -1,5 +1,7 @@
 ##### Table of Contents
 * [TODO](#todo)
+* [1/16/15](#1/16/15)
+* [1/15/15](#1/15/15)
 * [1/14/15](#1/14/15)
 * [1/13/15](#1/13/15)  
   * [AT Flashing Notes](#AT Flashing Notes)  
@@ -11,6 +13,16 @@
 * Weekly Reports
 * Sample UART rx/tx ESP8266 driver
 
+<a name="1/16/15"/>
+# 1/16/15
+*Debugged the 400 bad request response from Bryan's server
+*Required a special sequence of characters documented under ESP8266/Bryan's API
+
+<a name="1/15/15"/>
+# 1/15/15
+*Unsuccessful debugging the 400 bad request response from Bryan's server
+
+<a name="1/14/15"/>
 # 1/14/15  
 ## Sending data to a website  
 * Immitate the way curl works and use that on the ESP8266
