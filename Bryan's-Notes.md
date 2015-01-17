@@ -2,6 +2,12 @@
 
 Table of Contents
 * [TODO](#todo)
+* [1-16-15](#1-16-15)
+  * [Webserver](#webserver)
+    * [pseudodata.py](#pseudodata.py)
+  * [ESP8266](#esp8266)
+* [1-15-15](#1-15-15)
+  * [Webserver](#webserver)
 * [1-14-15](#1-14-15)
   * [ESP8266](#esp8266)
     * [Frontend](#frontend)
@@ -39,6 +45,64 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Make uwsgi restart automatically after a git pull?
 * ESP pages load slowly
 * Bootstrap notify for webserver
+* Develop local script for pseudodata
+* Start thinking about regression testing
+
+# 1-16-15
+
+## Webserver
+
+I spent the totality of the day creating a script that will generate random data for the dashboard chart visualization. This is the basis for the chart design in the upcoming months. If I can get some filler data for now, then that is all I need to get a skeletal visualization setup down. In the future, it will be beneficial to be working with real data so the charts can start to be designed to have greater meaning.
+
+In addition, I switched over the default graph type to a stacked line area since that is the feedback I got during our last meeting. It is unclear as of yet if this type will be the default, but the only way to know is to play around.
+
+### pseudodata.py
+
+The idea of this script is to produce data for the server via the API, which, abeit is very slow, is a good regression script that should be run periodically. As I write this, I realize that this should not be the primary method that I should use to populate the database with random data. An easier way would be to hook in to the database locally and insert points that way instead of having to go over Http. However, the script I wrote today will serve as a good stress test script to make sure everything is still working.
+
+This script uses parallel processing via [Parallel Python](http://www.parallelpython.com/) to instantiate a few clusters that divide up the workload. The script takes as command line arguments a device reference, start time, and end time. When the script loads, it prompts for some appliances, all referenced by an API hyperlink. Another prompt follows asking for an "average power" which is the seed for the random generator in the script that will give the average power a +/- 10 addition when saving.
+
+
+## ESP8266
+
+Henry and I were able to successfully submit a meaningful request between the ESP module and our web server. This exersize was merely a proof-of-concept however, since Henry was issuing the commands manually via the terminal. In order to get the packets sent successfully, we had to run `tcpdump` on the server to analyze the packet being sent. When we first tried, we were getting status 400 (Bad Request) from the server. So we compared a packet received by the server via the Unix `curl` command with what the ESP would send:
+    
+Packet returns 400 (Bad Request):
+    22:56:42.373790 IP (tos 0x0, ttl 242, id 51, offset 0, flags [none], proto TCP (6), length 324)
+    128.114.59.92.39764 > 172.31.19.73.80: Flags [P.], cksum 0x3496 (correct), seq 46246:46530, ack 1113382465, win 5840, length 304
+    E..D.3....LJ.r;\...I.T.P....B\.AP...4...POST seads.brabsmit.com/api/event-api/ HTTP/1.1
+    User-Agent: ESP8266
+    Host: seads.brabsmit.com
+    Accept: */*
+    Content-Type: application/json
+    Authorization: Token 0d1e0f4b56e4772fdb440abf66da8e2c1df799c0
+    Content-Length: 74
+
+    {"device": "/api/device-api/2/", "wattage":"10", "timestamp":"1421296856"}
+
+The problem with the above packet was narrowed down to the POST address: `seads.brabsmit.com/api/event-api/`. From what I can gather, the server was trying to route the request as a relative URI so it was translated to the following: `http://seads.brabsmit.com/seads.brabsmit.com/api/event-api/`. To fix this, we need to tell the server either a)the URI is absolute by adding `http://` before the address, or b) correctly reference the relative API: `/api/event-api`. We went with option b) since the DNS of our server will be changing after development.
+
+Packet returns 201 (OK):
+    22:56:42.373790 IP (tos 0x0, ttl 242, id 51, offset 0, flags [none], proto TCP (6), length 324)
+    128.114.59.92.39764 > 172.31.19.73.80: Flags [P.], cksum 0x3496 (correct), seq 46246:46530, ack 1113382465, win 5840, length 284
+    E..D.3....LJ.r;\...I.T.P....B\.AP...4...POST /api/event-api/ HTTP/1.1
+    User-Agent: ESP8266
+    Host: seads.brabsmit.com
+    Accept: */*
+    Content-Type: application/json
+    Authorization: Token 0d1e0f4b56e4772fdb440abf66da8e2c1df799c0
+    Content-Length: 74
+
+    {"device": "/api/device-api/2/", "wattage":"10", "timestamp":"1421296856"}
+
+
+# 1-15-15
+
+## Webserver
+
+To help aid in Henry's venture to get the ESP connected to the web server, I set up a simple API endpoint that simply returns a status 201 (OK) when invoked. I didn't have it specify the request type, so a connection by any means will echo a 201, such as POST, GET, DELETE, etc...
+
+The endpoint is set up at `/echo`.
 
 # 1-14-15
 
@@ -67,6 +131,12 @@ In addition to streamlining the libraries, I'm loading them through asynchronous
     </script>
 
 The downside to this strategy is that the functions contained in the libraries are unavailable until the library is loaded, so the scrolling features and navbar links are non-operational until they download. I thought this was a reasonable tradeoff to get the page to load a little quicker and get some quick content up on the page for the user.
+
+Later on, I removed all dependencies on the 140medley.js library such as the `xhr()` function and instead switched over to jQuery for all ajax requests. I found the `xhr()` function to not be 100% reliable. The way to execute cgi scripts are as follows:
+
+    $.get(url, function ( data ) {
+        do_something(data);
+    });
 
 ### Backend
 
