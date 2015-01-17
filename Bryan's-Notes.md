@@ -104,7 +104,7 @@ Packet returns 201 (OK):
 
 To help aid in Henry's venture to get the ESP connected to the web server, I set up a simple API endpoint that simply returns a status 201 (OK) when invoked. I didn't have it specify the request type, so a connection by any means will echo a 201, such as POST, GET, DELETE, etc...
 
-The endpoint is set up at `/echo`.
+The endpoint is set up at `/echo/`.
 
 # 1-14-15
 
