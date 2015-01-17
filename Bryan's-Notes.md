@@ -45,7 +45,9 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Make uwsgi restart automatically after a git pull?
 * ESP pages load slowly
 * Bootstrap notify for webserver
-* Start thinking about regression testing
+* Start thinking about regression testing\
+* More Web Stack documentation
+* Add "delete events" debug interface
 
 # 1-17-15
 
