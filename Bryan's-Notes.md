@@ -68,6 +68,7 @@ This script uses parallel processing via [Parallel Python](http://www.parallelpy
 Henry and I were able to successfully submit a meaningful request between the ESP module and our web server. This exersize was merely a proof-of-concept however, since Henry was issuing the commands manually via the terminal. In order to get the packets sent successfully, we had to run `tcpdump` on the server to analyze the packet being sent. When we first tried, we were getting status 400 (Bad Request) from the server. So we compared a packet received by the server via the Unix `curl` command with what the ESP would send:
     
 Packet returns 400 (Bad Request):
+
     22:56:42.373790 IP (tos 0x0, ttl 242, id 51, offset 0, flags [none], proto TCP (6), length 324)
     128.114.59.92.39764 > 172.31.19.73.80: Flags [P.], cksum 0x3496 (correct), seq 46246:46530, ack 1113382465, win 5840, length 304
     E..D.3....LJ.r;\...I.T.P....B\.AP...4...POST seads.brabsmit.com/api/event-api/ HTTP/1.1
@@ -83,6 +84,7 @@ Packet returns 400 (Bad Request):
 The problem with the above packet was narrowed down to the POST address: `seads.brabsmit.com/api/event-api/`. From what I can gather, the server was trying to route the request as a relative URI so it was translated to the following: `http://seads.brabsmit.com/seads.brabsmit.com/api/event-api/`. To fix this, we need to tell the server either a)the URI is absolute by adding `http://` before the address, or b) correctly reference the relative API: `/api/event-api`. We went with option b) since the DNS of our server will be changing after development.
 
 Packet returns 201 (OK):
+
     22:56:42.373790 IP (tos 0x0, ttl 242, id 51, offset 0, flags [none], proto TCP (6), length 324)
     128.114.59.92.39764 > 172.31.19.73.80: Flags [P.], cksum 0x3496 (correct), seq 46246:46530, ack 1113382465, win 5840, length 284
     E..D.3....LJ.r;\...I.T.P....B\.AP...4...POST /api/event-api/ HTTP/1.1
