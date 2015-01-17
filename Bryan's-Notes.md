@@ -385,6 +385,20 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 
 ## 1-11-15 to 1-17-15
 
+* ESP8266
+  * Loaded Bootstrap and jQuery onto the httpd server, removed 140medley
+  * Pages tend to load slowly, so most resource downloads are made through [asynchronous ajax requests](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#frontend)
+  * Changed the layout of the httpd website by having the entire workflow on a single page, with each section loading asynchronously.
+  * Was able to [modify the cgi scripts](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#backend) in the C code to get custom responses from the server
+  * Worked with Henry to get packets sent from the ESP to the web server successfully ([documentation](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#esp8266))
+
+* Webserver
+  * Decided against having `sudo service uwsgi restart` command run from the github webhook for now.
+  * Added logos to the footer of the website
+  * Set up `echo` endpoint for initial http testing with the ESP
+  * Created [regression script](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#pseudodatapy) for the API
+  * Created [data generator](https://github.com/FrauBluher/ShR2/wiki/Bryan's-Notes#webserver) on the server for charting.
+
 ## 1-4-15 to 1-10-15
 
 * ESP8266 (25 hours)
@@ -417,4 +431,3 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
   * We want to be able to take the stacked area and blow it up so that each device can be looked at separately.
   * The idea about having an appliance be plucked out over a range and inspected is potentially a great feature. If I could develop statistical queries against a multitude of devices, this could be a money saving feature.
 * ESP8266: no feedback was given here, I think we are on the right track and should keep going the way we are.
-
