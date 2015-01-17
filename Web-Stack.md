@@ -79,3 +79,4 @@ Sometimes we need to clear our events in the database, and we want to do so with
     >>> device = Device.objects.filter(serial=1)
     >>> events = Event.objects.filter(device=device)
     >>> events.delete()
+    $ sudo chown www-data db.sqlite3
