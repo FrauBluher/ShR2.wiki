@@ -17,12 +17,13 @@
 <a name="1/16/15"/>
 # 1/16/15
 
-*Debugged the 400 bad request response from Bryan's server
-*Required a special sequence of characters documented under ESP8266/Bryan's API
+* Debugged the 400 bad request response from Bryan's server
+* Required a special sequence of characters documented under ESP8266/Bryan's API
 
 <a name="1/15/15"/>
 # 1/15/15
-*Unsuccessful debugging the 400 bad request response from Bryan's server
+
+* Unsuccessful debugging the 400 bad request response from Bryan's server
 
 <a name="1/14/15"/>
 # 1/14/15  
