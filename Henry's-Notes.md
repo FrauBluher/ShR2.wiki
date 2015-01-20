@@ -11,7 +11,7 @@
 # TODO
 
 * Weekly Reports
-* Sample UART rx/tx ESP8266 driver
+* Sample UART rx/tx and wifi rx/tx ESP8266 driver
 * NMEA0183 Protocol on ESP8266
 
 <a name="1/16/15"/>
