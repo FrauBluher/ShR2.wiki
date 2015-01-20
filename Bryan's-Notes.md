@@ -5,7 +5,7 @@
 | Architecture | asdf |
 |--------------|------|
 | Framework    | * asdf     |
-                 * asdf
+|              | * asdf |
 |              |      |
 |              |      |
 
