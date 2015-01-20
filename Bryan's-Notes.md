@@ -63,6 +63,8 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 ## ESP8266
 
+### Frontend
+
 I made the ajax request for the wifi cgi script more robust since it is prone to failure. In the future, I will look at making the script more fail resistant, but for now this can be handled by the frontend jQuery. There are two subroutines within the GET request that perform different actions depending on the status of the GET request:
 
     $.ajax({
@@ -105,6 +107,14 @@ This code will produce the following html element:
     </table>
 
 This is very useful when generating dynamic tables with complex rows.
+
+I made new "flat" monochrome icons to match the bootstrap theme. These icons are for the five different strengths of WiFi we look for as well as a lock icon signifying the network is password protected.
+
+### Backend
+
+Since most of the data transfers cannot be relied upon to complete on the first request, they should either be loaded asynchronously (using `$.get()`) or embedded into the webpage. For loading the image icons for the wifi table, I chose to use base64 encoding in the css page. That way, if the css page transfers successfully, then so will the image embedded in the file.
+
+Interestingly, making this change and flashing it to the ESP has no change. Meaning I can delete/modify the icons file, but the ESP will still serve it. I will look into possibly rebuilding the firmware to see if that helps.
 
 # 1-17-15
 
