@@ -1,3 +1,8 @@
+<select>
+  <option>1</option>
+  <option>2</option>
+</select>
+
 <!-- Begin Table of Contents -->
 
 Table of Contents
