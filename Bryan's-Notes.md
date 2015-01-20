@@ -2,13 +2,6 @@
 
 <!-- Begin Table of Contents -->
 
-| Architecture | asdf |
-|--------------|------|
-| Framework    | * asdf     |
-|              | * asdf |
-|              |      |
-|              |      |
-
 Table of Contents
 * [TODO](#todo)
 * [1-16-15](#1-16-15)
