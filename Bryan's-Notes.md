@@ -1,3 +1,5 @@
+[Home](Home) > [Bryan's Notes](Bryan's-Notes)
+
 <!-- Begin Table of Contents -->
 
 Table of Contents
