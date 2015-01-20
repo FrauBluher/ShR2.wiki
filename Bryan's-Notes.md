@@ -31,7 +31,6 @@ Table of Contents
   * [ESP8266](#esp8266)
 * [1-8-15](#1-8-15)
   * [ESP8266](#esp8266)
-* [Esptool.py path and port](#esptool.py-path-and-port)
 * [1-7-15](#1-7-15)
   * [Webserver](#webserver)
     * [Zoomcharts](#zoomcharts)
@@ -415,31 +414,25 @@ A couple changes had to be made in order to get the cloned repository to work pr
 
 Header changes:
 
-```python
-...
-#Esptool.py path and port
-ESPTOOL     ?= esptool.py
-...
-```
+    ...
+    #Esptool.py path and port
+    ESPTOOL     ?= esptool.py
+    ...
 
 Changes to flash routine:
 
-```python
-...
-flash: $(FW_FILE_1) $(FW_FILE_2)
-  -$(ESPTOOL) --port $(ESPPORT) write_flash 0x00000 firmware/0x00000.bin 0x40000 firmware/0x40000.bin
-...
-```
+    ...
+    flash: $(FW_FILE_1) $(FW_FILE_2)
+	    -$(ESPTOOL) --port $(ESPPORT) write_flash 0x00000 firmware/0x00000.bin 0x40000 firmware/0x40000.bin
+    ...
 
 Changes to htmlflash routine:
 
-```python
-...
-htmlflash: webpages.espfs
-  if [ $$(stat -c '%s' webpages.espfs) -gt $$(( 0x2E000 )) ]; then echo "webpages.espfs too big!"; false; fi
-  $(ESPTOOL) --port $(ESPPORT) write_flash 0x12000 webpages.espfs
-...
-```
+    ...
+    htmlflash: webpages.espfs
+	    if [ $$(stat -c '%s' webpages.espfs) -gt $$(( 0x2E000 )) ]; then echo "webpages.espfs too big!"; false; fi
+	    $(ESPTOOL) --port $(ESPPORT) write_flash 0x12000 webpages.espfs
+    ...
 
 With these changes made, I can now follow the instructions in the tutorial to get the ESP8266 to run the web server code, which is the next step in the process.
 
