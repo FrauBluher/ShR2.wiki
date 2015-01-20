@@ -1,4 +1,4 @@
-[Home](Home) > [Bryan's Notes](Bryan's-Notes)
+[**Home**](Home) > [**Bryan's Notes**](Bryan's-Notes)
 
 <!-- Begin Table of Contents -->
 
