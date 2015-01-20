@@ -77,7 +77,7 @@ $.ajax({
 }
 .failure(function() {
     // data is no good, try again after timeout
-    setTimeout(ajax_get(), delay);
+    setTimeout(function(), delay);
 };
 ```
 
