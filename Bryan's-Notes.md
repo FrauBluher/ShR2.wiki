@@ -1,9 +1,13 @@
-[**Home**](Home) > [**Bryan's Notes**](Bryan's-Notes)
-
 <!-- Begin Table of Contents -->
 
 Table of Contents
 * [TODO](#todo)
+* [1-20-15](#1-20-15)
+  * [ESP8266](#esp8266)
+    * [Frontend](#frontend)
+    * [Backend](#backend)
+* [1-17-15](#1-17-15)
+  * [Webserver](#webserver)
 * [1-16-15](#1-16-15)
   * [Webserver](#webserver)
     * [pseudodata.py](#pseudodata.py)
@@ -32,11 +36,14 @@ Table of Contents
     * [Zoomcharts](#zoomcharts)
   * [ESP8266](#esp8266)
 * [Weekly Reports](#weekly-reports)
+  * [1-11-15 to 1-17-15](#1-11-15-to-1-17-15)
   * [1-4-15 to 1-10-15](#1-4-15-to-1-10-15)
 * [Weekly Meeting Notes](#weekly-meeting-notes)
   * [1-12-15](#1-12-15)
 
 <!-- End Table of Contents -->
+[**Home**](Home) > [**Bryan's Notes**](Bryan's-Notes)
+
 
 # TODO
 
