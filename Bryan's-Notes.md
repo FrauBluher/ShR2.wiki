@@ -86,13 +86,13 @@ A useful feature of the jQuery library is the `.append()` method, which takes an
 
 ```javascript
 $("#ap-table").append($('<tr>')
-            .append($('<td>')
-                      .append($('div')
-                          .append(input)
-	                      .append(label)
-                      )
-                   )
-               );
+    .append($('<td>')
+        .append($('div')
+            .append(input)
+	    .append(label)
+        )
+    )
+);
 ```
 
 This code will produce the following html element:
