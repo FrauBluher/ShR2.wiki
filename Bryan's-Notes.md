@@ -1,5 +1,6 @@
 [**Home**](Home) > [**Bryan's Notes**](Bryan's-Notes)
 
+**TEST**
 | Tables        | Are           | Cool  |
 | ------------- |:-------------:| -----:|
 | col 3 is      | right-aligned | $1600 |
@@ -51,11 +52,58 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 * Prettify homepage (at least get a SEADS logo)
 * Make better WiFi icons for esp8266
-* ESP pages load slowly
 * Bootstrap notify for webserver
-* Start thinking about regression testing\
+* Start thinking about regression testing
 * More Web Stack documentation
 * Add "delete events" debug interface
+* Finish ESP AP
+
+# 1-20-15
+
+## ESP8266
+
+I made the ajax request for the wifi cgi script more robust since it is prone to failure. In the future, I will look at making the script more fail resistant, but for now this can be handled by the frontend jQuery. There are two subroutines within the GET request that perform different actions depending on the status of the GET request:
+
+    $.ajax({
+        type: "GET",
+        url: "/wifi/wifiscan.cgi",
+    })
+    .success(function(data) {
+        // data is good to use
+        ...
+    }
+    .failure(function() {
+        // data is no good, try again after timeout
+        setTimeout(ajax_get(), delay);
+    };
+
+In this way, we ignore any errors from the GET request and simply try again. This continues until we get a successful ajax.
+
+A useful feature of the jQuery library is the `.append()` method, which takes an object on the page and appends to it another object. It gets interesting when these methods become nested, such as what's used in the wifi AP table:
+
+    $("#ap-table").append($('<tr>')
+	              .append($('<td>')
+                          .append($('div')
+                              .append(input)
+    	                      .append(label)
+                          )
+                       )
+                   );
+
+This code will produce the following html element:
+    
+    <table id="ap-table">
+        <tr>
+            <td>
+                <div>
+                    <input name="wifi" class="radio"></input>
+                    <label>ssid</label>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+This is very useful when generating dynamic tables with complex rows.
 
 # 1-17-15
 
