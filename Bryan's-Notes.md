@@ -1,6 +1,6 @@
 <select>
-  <option>1</option>
-  <option>2</option>
+  <option value="1">1</option>
+  <option value="2">2</option>
 </select>
 
 <!-- Begin Table of Contents -->
