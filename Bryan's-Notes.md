@@ -86,6 +86,7 @@ JSON translation:
     dataLimitTo  : 1421526900000,
     unit         : "y",
     values       : {
+        ...
         {1421526900000, 566, 92, 21, 393, 59},
         ...
     }
