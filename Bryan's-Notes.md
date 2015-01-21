@@ -121,6 +121,24 @@ Since most of the data transfers cannot be relied upon to complete on the first 
 
 Interestingly, making this change and flashing it to the ESP has no change. Meaning I can delete/modify the icons file, but the ESP will still serve it. I will look into possibly rebuilding the firmware to see if that helps.
 
+## Webserver
+
+It's time to start thinking about how I want to store the data coming from the devices. What I know so far is packets will come in the following format:
+
+```javascript
+{
+  "device": "field",
+  "event_code": 0,
+  "appliance": "field",
+  "timestamp": 0,
+  "wattage": "float"
+}
+```
+
+Where `event_code` and `appliance` are optional arguments. This packet is expected at around 1 second intervals, meaning there is very little data coming in per device. However, when this data starts stacking up with other devices, it should be scalable such that the number of devices has no effect on the query of a single device.
+
+[Pandas](http://pandas.pydata.org/pandas-docs/stable/timeseries.html) takes full advantage of NumPy, scikits etc. and package it. I'll start research on how this could be deployed on our configuration, and if it's even worth it over the stock sqlite3.
+
 # 1-17-15
 
 ## Webserver
