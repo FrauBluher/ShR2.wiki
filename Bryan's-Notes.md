@@ -51,12 +51,46 @@ Table of Contents
 Catch-all for miscellaneous stuff I'd like to get done
 
 * Prettify homepage (at least get a SEADS logo)
-* Make better WiFi icons for esp8266
+* Make better WiFi icons for esp8266 (Done 1-20)
 * Bootstrap notify for webserver
 * Start thinking about regression testing
 * More Web Stack documentation
-* Add "delete events" debug interface
+* Add "delete events" debug interface (Do before 1-23)
 * Finish ESP AP (Done 1-20)
+
+# 1-21-15
+
+## Webserver
+
+The JSON for Zoomcharts for the following dataset should look like this:
+
+
+Event data:
+
+```
+timestamp        device      appliance     wattage                                          
+...
+1421526900000  seads-dev1      Computer      92
+1421526900000  seads-dev1       Toaster      21
+1421526900000  seads-dev1  Refrigerator     393
+1421526900000  seads-dev1    Television      59
+...
+```
+
+JSON translation:
+
+```javascript
+{
+    appliances   : {'Computer','Toaster','Refrigerator','Television'}
+    dataLimitFrom: 1421526900000,
+    dataLimitTo  : 1421526900000,
+    unit         : "y",
+    values       : {
+        {1421526900000, 566, 92, 21, 393, 59},
+        ...
+    }
+}
+```
 
 # 1-20-15
 
