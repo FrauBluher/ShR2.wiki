@@ -18,7 +18,8 @@
 <a name="1/17/15"/>
 # 1/17/15
 
-afdgsd
+* Started writing buffer libraries for uart, as well as data to be packaged and sent out.
+* Added uart receive, buffer store, and tcp send state machine.
 
 <a name="1/16/15"/>
 # 1/16/15
