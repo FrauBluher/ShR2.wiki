@@ -93,6 +93,54 @@ JSON translation:
 }
 ```
 
+Working with Pandas could turn out to be a major asset to the visualization engine if I can get it to work how I intend to. On `microdata.models`, the Pandas `DataFrameManager` was added as a field to get better access to Pandas methods built in:
+
+```python
+from django_pandas.managers import DataFrameManager
+
+class Event(models.Model):
+    device = models.ForeignKey(Device, related_name='events')
+    event_code = models.IntegerField(blank=True, null=True)
+    appliance = models.ForeignKey(Appliance, related_name='appliance', blank=True, null=True)
+    timestamp = models.PositiveIntegerField(help_text='13 digits, millisecond resolution')
+    wattage = models.FloatField()
+    
+    objects = DataFrameManager()
+```
+
+This allows access to the following methods:
+
+* `to_dataframe`
+* `to_timeseries`
+* `to_pivot_table`
+
+These methods can be leveraged from a view controller as such:
+
+```python
+from microdata.models import Event, Device
+
+# select device with serial=1 (seads-dev1)
+device = Device.objects.filter(serial=1)
+
+# get all events with filter device=seads-dev1
+events_qs = Event.objects.filter(device=device)
+
+# convert the queryset to a timeseries
+events_ts = events_qs.to_timeseries(index='timestamp', fieldnames=['timestamp','appliance','wattage'])
+
+events_ts.head()
+
+              appliance     wattage
+timestamp                          
+1421526482000  Computer  100.000000
+1421526483000  Computer  104.235621
+1421526483000  Computer   95.178783
+1421526801000  Computer  108.666505
+1421526802000  Computer  100.643132
+```
+
+The next step is to get it into the form as required by ZoomCharts.
+
 # 1-20-15
 
 ## ESP8266
