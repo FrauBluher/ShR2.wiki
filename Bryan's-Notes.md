@@ -1,12 +1,14 @@
-
 <!-- Begin Table of Contents -->
 
 Table of Contents
 * [TODO](#todo)
+* [1-21-15](#1-21-15)
+  * [Webserver](#webserver)
 * [1-20-15](#1-20-15)
   * [ESP8266](#esp8266)
     * [Frontend](#frontend)
     * [Backend](#backend)
+  * [Webserver](#webserver)
 * [1-17-15](#1-17-15)
   * [Webserver](#webserver)
 * [1-16-15](#1-16-15)
@@ -43,6 +45,7 @@ Table of Contents
   * [1-12-15](#1-12-15)
 
 <!-- End Table of Contents -->
+
 [**Home**](Home) > [**Bryan's Notes**](Bryan's-Notes)
 
 
@@ -117,26 +120,26 @@ This allows access to the following methods:
 These methods can be leveraged from a view controller as such:
 
 ```python
-from microdata.models import Event, Device
+    from microdata.models import Event, Device
 
-# select device with serial=1 (seads-dev1)
-device = Device.objects.filter(serial=1)
+    # select device with serial=1 (seads-dev1)
+    device = Device.objects.filter(serial=1)
 
-# get all events with filter device=seads-dev1
-events_qs = Event.objects.filter(device=device)
+    # get all events with filter device=seads-dev1
+    events_qs = Event.objects.filter(device=device)
 
-# convert the queryset to a timeseries
-events_ts = events_qs.to_timeseries(index='timestamp', fieldnames=['timestamp','appliance','wattage'])
+    # convert the queryset to a timeseries
+    events_ts = events_qs.to_timeseries(index='timestamp', fieldnames=['timestamp','appliance','wattage'])
 
-events_ts.head()
+    events_ts.head()
 
-              appliance     wattage
-timestamp                          
-1421526482000  Computer  100.000000
-1421526483000  Computer  104.235621
-1421526483000  Computer   95.178783
-1421526801000  Computer  108.666505
-1421526802000  Computer  100.643132
+                  appliance     wattage
+    timestamp                          
+    1421526482000  Computer  100.000000
+    1421526483000  Computer  104.235621
+    1421526483000  Computer   95.178783
+    1421526801000  Computer  108.666505
+    1421526802000  Computer  100.643132
 ```
 
 The next step is to get it into the form as required by ZoomCharts.
