@@ -56,7 +56,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Start thinking about regression testing
 * More Web Stack documentation
 * Add "delete events" debug interface
-* Finish ESP AP
+* Finish ESP AP (Done 1-20)
 
 # 1-20-15
 
