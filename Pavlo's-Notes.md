@@ -1,3 +1,7 @@
+# 1/20/2015
+
+The new XC32 compiler has some interesting problems with backward compatibility.  A lot of the provided macros and #defined interrupt vector values have been changed, with some aliases added, and others removed.  While _DMAx_VECTOR exists for 0-3, 4-7 aren't redefined, but can still be written as _DMA_4_VECTOR.  The raw vector numbers are 36-43, and I've elected to just use those with proper documentation nearby as using these doesn't throw any compiler warnings about backward compatibility.
+
 # 1/16/2015
 ### BeagleBone DAQ Integration
 
