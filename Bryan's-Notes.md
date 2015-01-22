@@ -60,6 +60,11 @@ Catch-all for miscellaneous stuff I'd like to get done
 * More Web Stack documentation
 * Add "delete events" debug interface (Done 1-22)
 * Finish ESP AP (Done 1-20)
+* Prelim charting:
+ * Series toggle
+ * Weather overlay
+ * Live charts
+ * kWh
 
 # 1-22-15
 
