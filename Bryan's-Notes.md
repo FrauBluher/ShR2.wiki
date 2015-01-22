@@ -85,6 +85,8 @@ Random wattage data with 1 second resolution over 30 minute period:
 
 Ideally, we want to be able to show a full day's worth of data in 5-minute intervals, so roughly 300 data points. We can use the 300 data points as a maximum, so that any way the user zooms, 300 points remain on the graph, and that is the maximum number of points ever downloaded at once.
 
+This line of reasoning **only works if** we are looking at one appliance. The more appliances, the more data regardless of resolution or period size.
+
 Data points vs. calculation time & packet size:
 
 Single Appliance Run - No optimization
