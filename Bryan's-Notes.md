@@ -65,6 +65,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Weather overlay
  * Live charts
  * kWh
+ * Chart is getting data twice
 
 # 1-22-15
 
