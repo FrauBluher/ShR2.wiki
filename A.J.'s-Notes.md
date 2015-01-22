@@ -16,6 +16,16 @@
 | [1-14-15](#1-14-15) | Delphino Bootloader       |
 | [1-15-15](#1-15-15) | Delphino Memory Layout    |
 | [1-16-15](#1-16-15) | Delphino Base Project     |
+| [1-20-15](#1-20-15) | Delphino Base Project     |
+| [1-22-15](#1-22-15) | Delphino Base Project     |
+
+##1-22-15
+###Delphino Base Project
+Now that we have a small base project which can run from RAM or FLASH that can debug over the USBUART now the next feature that is needed is DMA transfers to the UART. Today I got the interrupts for the UART added to the base project. Now I need to add a DMA to directly transfer instead of doing it inside interrupts.
+
+##1-20-15
+###Delphino Base Project
+Got the base project fully working, fixing issues with pin multiplexing on the LEDs. First commit of the base project to the GitHub.
 
 ##1-16-15
 ###Delphino Base Project
@@ -81,18 +91,18 @@ I tested the built in microsd code and it worked without any issues at all.
 
 ##1-12-15
 ###Beaglebone Xenomai
-I attempted to install a pre built Xenomai package from rcn-ee.net's package system, both v3.8.13-xenomai-r69 and v3.14.26-ti-xenomai-r44. Unfortunately the Beaglbone would no longer boot when using those kernels. I finally gave up on Xenomai for now, I'll probably want to look more at (this page)[https://eewiki.net/display/linuxonarm/BeagleBone+Black] and installing from source more cleanly than the hacks provided in the wiki.
+I attempted to install a pre built Xenomai package from rcn-ee.net's package system, both v3.8.13-xenomai-r69 and v3.14.26-ti-xenomai-r44. Unfortunately the Beaglbone would no longer boot when using those kernels. I finally gave up on Xenomai for now, I'll probably want to look more at [this page](https://eewiki.net/display/linuxonarm/BeagleBone+Black) and installing from source more cleanly than the hacks provided in the wiki.
 
 Giving up on Xenomai I switched to the linux-rt image that at least mostly worked.
 Before when I got it I was doing `apt-get update` by doing `apt-get dist-upgrade` I was able to actually fix the USB to some degree. It shows up as a serial device though the /boot isn't mounted, usb ethernet doesn't work, and when connecting to the serial port we don't get a login terminal. These are all likely software issues and can be fixed.
 
 ###Delphino Bootloader Design
-While all this was going on I worked with the Delphino chip more. I began looking into designing the bootloader. I need to decide between using the on board flash and a microsd card. (Page 62 of this)[http://www.ti.com/lit/ds/sprs880b/sprs880b.pdf] provides valuable information needed for designing the bootloader.
+While all this was going on I worked with the Delphino chip more. I began looking into designing the bootloader. I need to decide between using the on board flash and a microsd card. [Page 62 of this](http://www.ti.com/lit/ds/sprs880b/sprs880b.pdf) provides valuable information needed for designing the bootloader.
 
 ##1-11-15
 ##More Beaglebone Kernel
 Unbricked the Beaglebone and ended up re bricking it multiple times while attempting to install Xenomai from source.
-I downloaded a (pre built image)[https://rcn-ee.net/rootfs/2015-01-06/flasher/BBB-eMMC-flasher-debian-7.7-console-armhf-2015-01-06-2gb.img.xz] which had linux-rt as the kernel. While it worked it broke the usb capabilities meaning the only way to communicate with the device was via SSH. Since this works I'll likely use this if Xenomai ends up not working out.
+I downloaded a [pre built image](https://rcn-ee.net/rootfs/2015-01-06/flasher/BBB-eMMC-flasher-debian-7.7-console-armhf-2015-01-06-2gb.img.xz) which had linux-rt as the kernel. While it worked it broke the usb capabilities meaning the only way to communicate with the device was via SSH. Since this works I'll likely use this if Xenomai ends up not working out.
 
 ##1-9-15
 ###Xenomai on the Beaglebone
@@ -112,7 +122,7 @@ For DMA everything worked great after the pins were discovered, have a look at T
 ##1-7-15
 ###Beaglebone Kernel
 The current kernel on the Beaglebone, standard Linux, has latency issues and will not respond to interrupts fast enough. Two kernels were investigated linux-rt and Xenomai.
-Based on [this article](https://www.osadl.org/fileadmin/dam/rtlws/12/Brown.pdf) Xenomai meets our situation better. It additionally is easier to install since [there are instructions for installation](http://elinux.org/EBC_Xenomai) (also see this link)[http://brunosmartins.info/xenomai-on-the-beaglebone-black-in-14-easy-steps/]).
+Based on [this article](https://www.osadl.org/fileadmin/dam/rtlws/12/Brown.pdf) Xenomai meets our situation better. It additionally is easier to install since [there are instructions for installation](http://elinux.org/EBC_Xenomai) [also see this link](http://brunosmartins.info/xenomai-on-the-beaglebone-black-in-14-easy-steps/).
 Note: I did not finish compiling the kernel and will have to resume this work later on.
 
 ##1-6-15
