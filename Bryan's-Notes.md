@@ -73,13 +73,42 @@ The development pages, [`datagen`](http://seads.brabsmit.com/datagen) and [`data
 
 With this method, dding around 8000 data points takes a matter of seconds, rather than 8000+ seconds if going through the API. The speed limitation on the API side is not a drawback, since our devices are designed to only send sparse data.
 
-Performance metrics:
-* Random wattage data with 1 second resolution over 30 minute period
+### Unoptimized Performance metrics:
+
+Random wattage data with 1 second resolution over 30 minute period:
+
 * 1769 data points
 * 96.7kB JSON
-* 1.64s JSON assemble/download time
+* 1.64s JSON assemble/download time (too slow!)
 * 54.66 Bytes per data point
 * 97 microseconds per data point
+
+Ideally, we want to be able to show a full day's worth of data in 5-minute intervals, so roughly 300 data points. We can use the 300 data points as a maximum, so that any way the user zooms, 300 points remain on the graph, and that is the maximum number of points ever downloaded at once.
+
+Data points vs. calculation time & packet size:
+
+Single Appliance Run - No optimization
+1 second resolution
+
+| Data points | Size (KB) | Time (s) |
+| ----------- | --------- | -------- |
+| 1 	      | 0.392     | 0.049    |
+| 10 	      | 0.898     | 0.05     |
+| 100 	      | 5.8       | 0.095    |
+| 500 	      | 27.5      | 0.487    |
+| 1000 	      | 54.8      | 0.896    |
+| 5000 	      | 272	  | 4.16     |
+| 10000       | 544       | 7.45     |
+
+Data points vs. time:
+
+![Image](http://i.imgur.com/GEDxQig.png)
+
+Data points vs. packet size:
+
+![Image](http://i.imgur.com/q4HLLEx.png)
+
+The data generation/download is generally linear, which can result in very large wait times.
 
 # 1-21-15
 
