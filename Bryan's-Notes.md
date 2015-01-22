@@ -58,7 +58,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Bootstrap notify for webserver
 * Start thinking about regression testing
 * More Web Stack documentation
-* Add "delete events" debug interface (Do before 1-23)
+* Add "delete events" debug interface (Done 1-22)
 * Finish ESP AP (Done 1-20)
 
 # 1-21-15
