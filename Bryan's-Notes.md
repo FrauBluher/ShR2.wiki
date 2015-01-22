@@ -69,9 +69,17 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 I worked out two interfaces on the backend that allow for event data to be manipulated while bypassing the REST API altogether. As of right now, there are two new interfaces: `datagen` and `datarem`. Each is a webpage that generates a form for quickly loading/removing random data (pseudodata) into the database. These are necessary since, as of right now, there is no real data transmission in the project. So when I'm developing charts and data structures, I need to get a sense for what the data looks like and how the server performs.
 
-The development pages, [`datagen`](http://seads.brabsmit.com/datagen) and [`datarem`](http://seads.brabsmit.com/datagen) are the two functional interfaces.
+The development pages, [`datagen`](http://seads.brabsmit.com/datagen) and [`datadel`](http://seads.brabsmit.com/datadel) are the two functional interfaces.
 
 With this method, dding around 8000 data points takes a matter of seconds, rather than 8000+ seconds if going through the API. The speed limitation on the API side is not a drawback, since our devices are designed to only send sparse data.
+
+Performance metrics:
+* Random wattage data with 1 second resolution over 30 minute period
+* 1769 data points
+* 96.7kB JSON
+* 1.64s JSON assemble/download time
+* 54.66 Bytes per data point
+* 97 microseconds per data point
 
 # 1-21-15
 
