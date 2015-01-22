@@ -66,6 +66,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Live charts
  * kWh
  * Chart is getting data twice
+ * Timeseries smoothing
 
 # 1-22-15
 
