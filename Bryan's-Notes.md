@@ -71,6 +71,8 @@ Catch-all for miscellaneous stuff I'd like to get done
  * kWh
  * Chart is getting data twice
  * Timeseries smoothing
+* Add user data gathering to ESP
+ * Location (international?)
 
 # 1-22-15
 
