@@ -102,6 +102,25 @@ The pairing code is what the new user will enter when adding a new device to the
 
 There also needs to be a way to lock down the Device API so that only actual devices can access it. I'll research methods that can be used, but most likely we will have an API token for all devices.
 
+I added Pairing functionality to the Webserver today. I did so by adding a link to a modal in the sidebar that opens a dialog with the option to enter a "secret key" into a form. If the secret key matches an unpaired device, it will pair the device with the user that submitted the form. This was created with the intent that the device will automatically register itself in the database when it is first connected to the internet, waiting to be paired to a user on the system.
+
+The workflow for pairing a device:
+
+1. User starts device for the first time
+2. User connects to device's setup AP
+3. User enters the following details:
+ * location(?)
+ * user-defined name
+ * privacy setting(?)
+ * Internet AP
+4. Once this information is entered, the device should register with the server.
+5. Upon successful registration, the server should respond with a secret code for the user.
+6. The device displays the secret code on its AP webpage, confirming registration
+7. User navigates to website, performs login/registration on Webserver, opens "Add Device" interface
+8. User is prompted for secret key
+9. If secret key matches, pair the device to the user by assigning `device.owner = request.user`.
+10. User refreshes dashboard to see data
+
 # 1-22-15
 
 ## Webserver
