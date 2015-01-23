@@ -100,6 +100,8 @@ We need to modify the API for the creation of a device to allow the device to se
 
 The pairing code is what the new user will enter when adding a new device to their account. The User API should be modified to show which devices the user owns.
 
+There also needs to be a way to lock down the Device API so that only actual devices can access it. I'll research methods that can be used, but most likely we will have an API token for all devices.
+
 # 1-22-15
 
 ## Webserver
