@@ -1,3 +1,9 @@
+# 1/21/2015
+
+When we start to use our DAQ for signature generation, the integrity of the data that we collect is going to need to be trusted.  Toward this goal I've set up two spare DMA channels to compute the Standard CCITT CRC with polynomial: X^16+X^12+X^5+1, hex=0x00011021.  This is computed as soon as the block begins to transfer, and the result is appended to the block to be transferred and compared on the receiving side.  As all of this is done through the DMA engine, it requires minimal CPU overhead (some interrupt handling).
+
+
+
 # 1/20/2015
 
 The new XC32 compiler has some interesting problems with backward compatibility.  A lot of the provided macros and #defined interrupt vector values have been changed, with some aliases added, and others removed.  While _DMAx_VECTOR exists for 0-3, 4-7 aren't redefined, but can still be written as _DMA_4_VECTOR.  The raw vector numbers are 36-43, and I've elected to just use those with proper documentation nearby as using these doesn't throw any compiler warnings about backward compatibility.
