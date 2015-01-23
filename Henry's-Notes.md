@@ -18,9 +18,9 @@
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 * NMEA0183 Protocol on ESP8266
 * Currently implemented NMEA message talker ID's:
-** SE
+   * SE
 * Currently Implemented NMEA message type:
-** DAT
+   * DAT
 
 <a name="1/22/15"/>
 # 1/22/15
