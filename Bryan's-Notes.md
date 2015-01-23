@@ -113,6 +113,7 @@ The workflow for pairing a device:
  * user-defined name
  * privacy setting(?)
  * Internet AP
+ * Serial (hardcoded into device)
 4. Once this information is entered, the device should register with the server using a secret authentication key
 5. Upon successful registration, the server should respond with a secret pair code for the user.
 6. The device displays the secret pair code on its AP webpage, confirming registration
