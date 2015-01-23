@@ -64,6 +64,9 @@ Catch-all for miscellaneous stuff I'd like to get done
 * More Web Stack documentation
 * Add "delete events" debug interface (Done 1-22)
 * Finish ESP AP (Done 1-20)
+* Webserver user system
+ * Email verification
+ * Device pairing through code
 * Prelim charting:
  * Series toggle
  * Weather overlay
@@ -74,6 +77,28 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Add user data gathering to ESP
  * Location (international?)
  * Device name
+
+# 1-23-15
+
+## ESP8266
+
+A couple more configuration settings come to mind when dealing with the AP mode of the ESP. We need to have the user input identifying data for the device such as the device's location, a user-defined name (for reference), as well as come up with some way to link the device to its owner on the website.
+
+### Pairing
+
+One the ESP side, we need to have the device generate a random code that is relatively easy for the new user to remember. This code can be generated when the device connects to the internet and relayed to the server for linking. The user should be directed to the website (`seads.brabsmit.com`) for now to pair the device.
+
+## Webserver
+
+### Pairing
+
+We need to modify the API for the creation of a device to allow the device to self-register when it connects to the internet for the first time. It should populate the following fields when it does so:
+
+* Location (user-defined and/or automatic?)
+* User-defined name
+* Pairing code
+
+The pairing code is what the new user will enter when adding a new device to their account. The User API should be modified to show which devices the user owns.
 
 # 1-22-15
 
