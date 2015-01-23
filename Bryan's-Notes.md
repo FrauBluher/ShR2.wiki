@@ -5,7 +5,7 @@ Table of Contents
 * [1-22-15](#1-22-15)
   * [Webserver](#webserver)
     * [Side-loading events for development](#side-loading-events-for-development)
-    * [Unoptimized Performance metrics:](#unoptimized-performance-metrics:)
+    * [Unoptimized Performance metrics](#unoptimized-performance-metrics)
 * [1-21-15](#1-21-15)
   * [Webserver](#webserver)
 * [1-20-15](#1-20-15)
@@ -114,7 +114,7 @@ The development pages, [`datagen`](http://seads.brabsmit.com/datagen) and [`data
 
 With this method, dding around 8000 data points takes a matter of seconds, rather than 8000+ seconds if going through the API. The speed limitation on the API side is not a drawback, since our devices are designed to only send sparse data.
 
-### Unoptimized Performance metrics:
+### Unoptimized Performance metrics
 
 Random wattage data with 1 second resolution over 30 minute period:
 
