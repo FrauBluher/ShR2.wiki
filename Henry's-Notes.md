@@ -1,5 +1,6 @@
 ##### Table of Contents
 * [TODO](#todo)
+* [1/23/15](#1/23/15)
 * [1/22/15](#1/22/15)
 * [1/21/15](#1/21/15)
 * [1/20/15](#1/20/15)
@@ -19,10 +20,17 @@
 
 <a name="1/22/15"/>
 # 1/22/15
+* Planning on merging my ESP project with Bryan's ESP project for a fully function wifi configuring, uart receiving, wifi sending firmware.
+* Integration of the two projects will be hard. 
+* Must also test test test the different buffer libraries created, as there are most likely bugs.
+
+<a name="1/22/15"/>
+# 1/22/15
 * Finishing up implementation of circular storing buffer, having problems with not enough space in the flash or memory mapping for the ESP compiler.
 
 <a name="1/21/15"/>
 # 1/21/15
+* State machine finished, and can use a little bit of work, currently only supports simultaneous receiving, and sending as well as receiving and storing. Could do all three in some cases but I'm not sure how to do it (something like mutex)
 * Finished up NMEA protocol libraries for the ESP, including checksum.
 * Added two semiphores for the uart receive buffer for simultaneous read and store as well as read and send
 
