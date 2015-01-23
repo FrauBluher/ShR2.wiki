@@ -73,6 +73,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Timeseries smoothing
 * Add user data gathering to ESP
  * Location (international?)
+ * Device name
 
 # 1-22-15
 
