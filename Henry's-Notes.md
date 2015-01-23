@@ -1,5 +1,6 @@
 ##### Table of Contents
 * [TODO](#todo)
+* [1/21/15](#1/21/15)
 * [1/20/15](#1/20/15)
 * [1/16/15](#1/16/15)
 * [1/15/15](#1/15/15)
@@ -14,6 +15,11 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 * NMEA0183 Protocol on ESP8266
+
+<a name="1/21/15"/>
+# 1/21/15
+* Finished up NMEA protocol libraries for the ESP, including checksum.
+* Added two semiphores for the uart receive buffer for simultaneous read and store as well as read and send
 
 <a name="1/20/15"/>
 # 1/20/15
