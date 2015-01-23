@@ -16,6 +16,10 @@
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 * NMEA0183 Protocol on ESP8266
 
+<a name="1/22/15"/>
+# 1/22/15
+* Finishing up implementation of circular storing buffer, having problems with not enough space in the flash or memory mapping for the ESP compiler.
+
 <a name="1/21/15"/>
 # 1/21/15
 * Finished up NMEA protocol libraries for the ESP, including checksum.
