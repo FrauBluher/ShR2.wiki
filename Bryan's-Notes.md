@@ -113,12 +113,12 @@ The workflow for pairing a device:
  * user-defined name
  * privacy setting(?)
  * Internet AP
-4. Once this information is entered, the device should register with the server.
-5. Upon successful registration, the server should respond with a secret code for the user.
-6. The device displays the secret code on its AP webpage, confirming registration
+4. Once this information is entered, the device should register with the server using a secret authentication key
+5. Upon successful registration, the server should respond with a secret pair code for the user.
+6. The device displays the secret pair code on its AP webpage, confirming registration
 7. User navigates to website, performs login/registration on Webserver, opens "Add Device" interface
-8. User is prompted for secret key
-9. If secret key matches, pair the device to the user by assigning `device.owner = request.user`.
+8. User is prompted for secret pair code
+9. If secret pair code matches, pair the device to the user by assigning `device.owner = request.user`.
 10. User refreshes dashboard to see data
 
 # 1-22-15
