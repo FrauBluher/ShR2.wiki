@@ -1,3 +1,7 @@
+# 1/22/2015
+
+Analysis of the UART based acquisition with CRC's is showing that there is enough data corruption at the baud-rates that I'm working with to warrant continuing development on the FIFO based acquisition system with PMP on the pic32 and the FT2232H's FIFO channel.
+
 # 1/21/2015
 
 When we start to use our DAQ for signature generation, the integrity of the data that we collect is going to need to be trusted.  Toward this goal I've set up two spare DMA channels to compute the Standard CCITT CRC with polynomial: X^16+X^12+X^5+1, hex=0x00011021.  This is computed as soon as the block begins to transfer, and the result is appended to the block to be transferred and compared on the receiving side.  As all of this is done through the DMA engine, it requires minimal CPU overhead (some interrupt handling).
