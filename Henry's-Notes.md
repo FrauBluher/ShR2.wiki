@@ -22,6 +22,11 @@
 * Planning on merging my ESP project with Bryan's ESP project for a fully function wifi configuring, uart receiving, wifi sending firmware.
 * Integration of the two projects will be hard. 
 * Must also test test test the different buffer libraries created, as there are most likely bugs.
+* Currently implemented NMEA message talker ID's:
+   * SE
+* Currently Implemented NMEA message type:
+   * DAT
+* Example command: $SEDAT,1776,1283945892000[*checksum]\n
 
 <a name="1/22/15"/>
 # 1/22/15
