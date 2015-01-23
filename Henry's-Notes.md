@@ -1,6 +1,6 @@
 ##### Table of Contents
 * [TODO](#todo)
-* [1/17/15](#1/17/15)
+* [1/20/15](#1/20/15)
 * [1/16/15](#1/16/15)
 * [1/15/15](#1/15/15)
 * [1/14/15](#1/14/15)
@@ -15,8 +15,8 @@
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 * NMEA0183 Protocol on ESP8266
 
-<a name="1/17/15"/>
-# 1/17/15
+<a name="1/20/15"/>
+# 1/20/15
 
 * Started writing buffer libraries for uart, as well as data to be packaged and sent out.
 * Added uart receive, buffer store, and tcp send state machine.
