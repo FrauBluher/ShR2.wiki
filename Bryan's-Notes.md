@@ -66,7 +66,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Finish ESP AP (Done 1-20)
 * Webserver user system
  * Email verification
- * Device pairing through code
+ * Device pairing through code (Functional 1/25)
 * Prelim charting:
  * Series toggle
  * Weather overlay
