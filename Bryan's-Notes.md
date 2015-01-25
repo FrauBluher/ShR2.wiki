@@ -77,6 +77,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Add user data gathering to ESP
  * Location (international?)
  * Device name
+* API Event Pagination (REST)
 
 # 1-23-15
 
