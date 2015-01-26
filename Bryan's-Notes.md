@@ -58,15 +58,12 @@ Table of Contents
 Catch-all for miscellaneous stuff I'd like to get done
 
 * Prettify homepage (at least get a SEADS logo)
-* Make better WiFi icons for esp8266 (Done 1-20)
 * Bootstrap notify for webserver
 * Start thinking about regression testing
 * More Web Stack documentation
-* Add "delete events" debug interface (Done 1-22)
-* Finish ESP AP (Done 1-20)
 * Webserver user system
  * Email verification
- * Device pairing through code (Functional 1/25)
+ * Give new device pairing key
 * Prelim charting:
  * Series toggle
  * Weather overlay
