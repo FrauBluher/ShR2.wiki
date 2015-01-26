@@ -2,7 +2,7 @@
 
 Table of Contents
 * [TODO](#todo)
-* [1-24-15](#1-24-15)
+* [1-26-15](#1-26-15)
 * [1-23-15](#1-23-15)
 * [1-22-15](#1-22-15)
 * [1-21-15](#1-21-15)
@@ -48,7 +48,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Static files collect from old location (`~/seads/`)
 * Work out preliminary user interface flow
 
-# 1-24-15
+# 1-26-15
 
 ## Webserver
 
