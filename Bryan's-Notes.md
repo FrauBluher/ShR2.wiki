@@ -78,6 +78,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Location (international?)
  * Device name
 * API Event Pagination (REST)
+* Static files collect from old location (`~/seads/`)
 
 # 1-23-15
 
