@@ -695,7 +695,17 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 * ESP8266
 
   * Improved ajax requests for the AP webserver
-  * 
+  * Added nesting appends to the WiFi selection form
+  * Encoded images with base64 to streamline data transfer
+  * Need to add user customization to device AP interface
+
+* Webserver
+
+  * Started exploring [Pandas](http://pandas.pydata.org/pandas-docs/stable/timeseries.html) for Timeseries data manipulation. Will revisit next week.
+  * Data download requests are clocking in at linear time, far too slow for mass queries.
+  * Added debug modules to side-load data into the database for testing
+  * Created a method on the server to pair a device to a user using secret key API
+  * Need to work out a way to get the secret key from the server to the device
 
 ## 1-11-15 to 1-17-15
 
