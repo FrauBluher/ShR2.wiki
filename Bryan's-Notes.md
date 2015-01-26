@@ -83,7 +83,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 ### Device Pairing Key
 
-_Frontend_
+**Frontend**
 
 I added a form modal on the sidebar of the dashboard for entry of a secret key to pair a new device to an authenticated user. There are a couple features that make this form special:
 
@@ -101,7 +101,7 @@ $(function () {
 * Once submitted, the form is validated against the first unpaired device with the given secret key, linking it to 
 the user and registering it.
 
-_Backend_
+**Backend**
 
 * A new method was added to the `Device` model overwriting the default `save()` behavior. I did this so that the `secret_key` field will be automatically generated and saved when the model instance is created:
 
