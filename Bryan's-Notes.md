@@ -79,6 +79,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Device name
 * API Event Pagination (REST)
 * Static files collect from old location (`~/seads/`)
+* Work out preliminary user interface flow
 
 # 1-23-15
 
