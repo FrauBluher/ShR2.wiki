@@ -100,6 +100,7 @@ $(function () {
 
 * Once submitted, the form is validated against the first unpaired device with the given secret key, linking it to 
 the user and registering it.
+* Consideration: when the key pairing modal is opened and modified, the modal should reset when it is closed.
 
 **Backend**
 
