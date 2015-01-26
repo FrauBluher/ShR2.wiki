@@ -59,7 +59,6 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 * Prettify homepage (at least get a SEADS logo)
 * Bootstrap notify for webserver
-* Start thinking about regression testing
 * More Web Stack documentation
 * Webserver user system
  * Email verification
