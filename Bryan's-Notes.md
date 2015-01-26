@@ -62,7 +62,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * More Web Stack documentation
 * Webserver user system
  * Email verification
- * Give new device pairing key
+ * Give new device pairing key (Done 1-26)
 * Prelim charting:
  * Series toggle
  * Weather overlay
