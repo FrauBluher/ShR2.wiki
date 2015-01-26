@@ -1,8 +1,20 @@
+# 1/26/2015
+
+Now that I've convinced myself that the data coming from the DAQ is not-corrupted, I've been able to start testing the data in MATLAB to see if the MCP3912 is behaving properly in regards to expected vs. actual spectral energy distribution for known signals.  Apart from small offset errors, everything seems to look correct.
+
+![Frequency Sweep, Linear](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/ADCAnalysis_01.png)
+Out of curiosity I decided to take off the anti-aliasing filter to see what white-ish noise looks like with aliasing on the MCP3912.
+![White-ish noise w/o anti-aliasing.](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/ADCAnalysis_02.png)
+![Sine](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/ADCAnalysis_03.png)
+![Shorted Input](https://raw.githubusercontent.com/FrauBluher/ShR2/master/Hardware/Images/ADCAnalysis_04.png)
+
+Everything seems to look correct, even with the impedance matching resistors on the SPI line removed.  I'd like to hook up the agilent arbitrary function generator to the spectrum analyser to determine just how normally distributed the noise really is before I say that everything on the MCP3912 is working perfectly.  Even though the DAQ is really well protected against cross-talk and ground bouncing, I'd like to see how much different the distribution of noise becomes with the impedance matching resistors added back into the system.
+
 # 1/23/2015
 
 I've moved away from using the VCP libraries on the acquisition side of the DAQ to remove the reliance on kernel specific usbserial and ftdi_sio modules.  The new acquisition script turns off those modules, and uses the cross platform D2XX library which gives direct access to the FT2232H device over serial, removing the complicated mess of configuration and debugging required with the virtual com-port drivers.  Additionally, this shift has allowed me to move over to the byte wide FIFO that I connected to the PMP on the PIC32.  With the PMP/DMA and the FT2232H, I've bumped up the tested throughput to 20 MByte/s with headroom to spare (even with the CRC calculations included).
 
-Now, the biggest bottleneck with the pic32 and the AFE on the pants board is the 20MHz spi clock.  With this dramatic increase in speed that the FIFO adds to the system the just-in-time CRC calculation that I was doing earlier doesn't complete in time to be appended to the FIFO's transmit buffer before the transaction is completed.  Now that I'm not limited in bandwidth as I was before with the UART module, I've moved the PMP transaction initialization to the DMA CRC interrupt such that the PMP transfers all 18008 bytes in the buffer as soon as the DMA channel computing the CRC completes its CCITT calculation.  As it stands, the only thing that needs to be reworked with the D2XX library is a better tranmission system for starting and stopping transactions.  My next order of bussiness is to take care of the initialization and termination of acquisition through UART and the state-machine callback function in the UART DMA RX channel.
+Now, the biggest bottleneck with the pic32 and the AFE on the pants board is the 20MHz spi clock.  With this dramatic increase in speed that the FIFO adds to the system the just-in-time CRC calculation that I was doing earlier doesn't complete in time to be appended to the FIFO's transmit buffer before the transaction is completed.  Now that I'm not limited in bandwidth as I was before with the UART module, I've moved the PMP transaction initialization to the DMA CRC interrupt such that the PMP transfers all 18008 bytes in the buffer as soon as the DMA channel computing the CRC completes its CCITT calculation.  As it stands, the only thing that needs to be reworked with the D2XX library is a better transmission system for starting and stopping transactions.  My next order of business is to take care of the initialization and termination of acquisition through UART and the state-machine callback function in the UART DMA RX channel.
 
 # 1/22/2015
 
