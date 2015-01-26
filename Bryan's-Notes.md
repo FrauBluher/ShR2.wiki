@@ -689,6 +689,13 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 
 # Weekly Reports
 
+## 1-18-15 to 1-24-15
+
+* ESP8266
+
+  * Improved ajax requests for the AP webserver
+  * 
+
 ## 1-11-15 to 1-17-15
 
 * ESP8266
