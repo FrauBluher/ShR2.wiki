@@ -47,6 +47,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * API Event Pagination (REST)
 * Static files collect from old location (`~/seads/`)
 * Work out preliminary user interface flow
+* `/` redirects to `/dashboard/` if logged in
 
 # 1-26-15
 
@@ -764,6 +765,14 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
   * GitHub's webhook service - I took the time to set up an API endpoint with the server that hooks into GitHub to pull the newest version of the repository whenever it changes. This allows developers to make changes to the web code on their local machine and see the changes reflected immediately after it is pushed so no one needs to log in to the webserver anymore. The only caveat is, at this point, if the code changes something that requires a uwsgi reboot, it must be done manually.
 
 # Weekly Meeting Notes
+
+## 1-12-15
+
+* Our aim is to get a device out on the field within the next couple weeks. We want to give Pat something to look at as well as have something out in the wild that we can play around with.
+  * We need to merge the AP project with Henry's UART to HTTP project so we have the full stack on the ESP.
+  * In addition, I need to polish up the AP setup project so that we can accept a device name and location, as well as a pairing key once it's connected.
+
+* The stacked line area chart was well received, only complaint being the red line that is on top of every series. Suggested to get rid of it or at least make it a different color.
 
 ## 1-12-15
 
