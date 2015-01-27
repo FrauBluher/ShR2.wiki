@@ -17,6 +17,15 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 
+<a name="1/26/15"/>
+# 1/26/15
+* Created the merged project for Bryan's firmware and my firmware
+
+<a name="1/23/15"/>
+# 1/23/15
+* Encountered firmware bloat, not being able to fit text on the ESP's flash.
+* Trimming down the firmware, and going merging with Bryan's httpd server firmware
+
 <a name="1/22/15"/>
 # 1/22/15
 * Planning on merging my ESP project with Bryan's ESP project for a fully function wifi configuring, uart receiving, wifi sending firmware.
