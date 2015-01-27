@@ -1,6 +1,6 @@
 # General Notes
 ##TODO:
-###Delphino:
+###Delfino:
 * Start up a basic project that has debugging from USB UART and can DMA data to the UART
 
 # Work Log
@@ -8,28 +8,28 @@
 | --------------------| ---------------------     |
 | [1-6-15](#1-6-15)   | Setup Workstations        |
 | [1-7-15](#1-7-15)   | Beaglebone kernel         |
-| [1-8-15](#1-8-15)   | Delphino UART/DMA         |
+| [1-8-15](#1-8-15)   | Delfino UART/DMA         |
 | [1-9-15](#1-9-15)   | Xenomai on the Beaglebone |
 | [1-11-15](#1-11-15) | Beaglebone Kernel         |
 | [1-12-15](#1-12-15) | Beaglebone Xenomai        |
-| [1-13-15](#1-13-15) | Delphino Bootloader       |
-| [1-14-15](#1-14-15) | Delphino Bootloader       |
-| [1-15-15](#1-15-15) | Delphino Memory Layout    |
-| [1-16-15](#1-16-15) | Delphino Base Project     |
-| [1-20-15](#1-20-15) | Delphino Base Project     |
-| [1-22-15](#1-22-15) | Delphino Base Project     |
+| [1-13-15](#1-13-15) | Delfino Bootloader       |
+| [1-14-15](#1-14-15) | Delfino Bootloader       |
+| [1-15-15](#1-15-15) | Delfino Memory Layout    |
+| [1-16-15](#1-16-15) | Delfino Base Project     |
+| [1-20-15](#1-20-15) | Delfino Base Project     |
+| [1-22-15](#1-22-15) | Delfino Base Project     |
 
 ##1-22-15
-###Delphino Base Project
+###Delfino Base Project
 Now that we have a small base project which can run from RAM or FLASH that can debug over the USBUART now the next feature that is needed is DMA transfers to the UART. Today I got the interrupts for the UART added to the base project. Now I need to add a DMA to directly transfer instead of doing it inside interrupts.
 
 ##1-20-15
-###Delphino Base Project
+###Delfino Base Project
 Got the base project fully working, fixing issues with pin multiplexing on the LEDs. First commit of the base project to the GitHub.
 
 ##1-16-15
-###Delphino Base Project
-Set up the base for the initial Delphino project using the knowledge gained in the past week.
+###Delfino Base Project
+Set up the base for the initial Delfino project using the knowledge gained in the past week.
 Will be able to debug from USB UART and to DMA over data via UART.
 
 ##1-15-15
@@ -37,7 +37,7 @@ Will be able to debug from USB UART and to DMA over data via UART.
 The attempt of the bootloader is to load up a .out file from the microSD for a project for both CPU1 and CPU2 and launch them as if they were being launched from RAM via the debugger. This will make it so that we do not need to worry about our code working differently when we run it away from the debugger.
 Instead of developing a bootloader and using a microSD it should be possible to develop a program for FLASH. That program can copy vital functions to ram. We can still upgrade the device via a small program that loads up into RAM and reprograms the flash. Additionally if we run from RAM there is the problem that there is much less RAM than there is FLASH. 10k of usable RAM for a program vs ~50k of usable flash (or more). Due to this reason I've concluded we're just going to use FLASH.
 
-###Delphino Memory Layout
+###Delfino Memory Layout
 [Relinking this valuable page](http://www.ti.com/product/TMS320F28377D/datasheet/detailed_description#SPRS8808775)
 Our bootloader will need at least some memory to run. It is a good idea to make it share stack/bss space with the loaded program. (Info leak, security issue but probably not a big deal).
 
@@ -73,18 +73,18 @@ Questions that need to be answered:
 
 Likely the plan will be to load up the binary file for CPU2 from CPU1. CPU1 will talk to CPU2 though IPC and send the actual binary file by using shared ram.
 
-###Making a Delphino Project
+###Making a Delfino Project
 Everything in the samples is directory dependent making it really difficult to switch to a more 
 
 ##1-14-15
-###Delphino Bootloader
+###Delfino Bootloader
 A:SW1 can be used to turn off UART. Look at it if UART breaks.
 The provided microSD code does not support SDXC. Should investigate if it supports SDHC or not. If it doesn't we'll have to use a microSD that's 2GB or less.
 Noticing that random characters are being dropped. I should be aware of this in the future.
 I plan on reversing the format more on Friday over the weekend so I'm going to start building the basic structure for the bootloader now.
 
 ##1-13-15
-###Delphino Bootloader
+###Delfino Bootloader
 I tested a few simple projects from both flash and ram. Because of how slow it takes to program to flash (>3 minutes for a 500kb file) and the fact that we only have about 4MB max of usable space on flash I decided a microSD card is the way to go.
 
 I tested the built in microsd code and it worked without any issues at all.
@@ -96,8 +96,8 @@ I attempted to install a pre built Xenomai package from rcn-ee.net's package sys
 Giving up on Xenomai I switched to the linux-rt image that at least mostly worked.
 Before when I got it I was doing `apt-get update` by doing `apt-get dist-upgrade` I was able to actually fix the USB to some degree. It shows up as a serial device though the /boot isn't mounted, usb ethernet doesn't work, and when connecting to the serial port we don't get a login terminal. These are all likely software issues and can be fixed.
 
-###Delphino Bootloader Design
-While all this was going on I worked with the Delphino chip more. I began looking into designing the bootloader. I need to decide between using the on board flash and a microsd card. [Page 62 of this](http://www.ti.com/lit/ds/sprs880b/sprs880b.pdf) provides valuable information needed for designing the bootloader.
+###Delfino Bootloader Design
+While all this was going on I worked with the Delfino chip more. I began looking into designing the bootloader. I need to decide between using the on board flash and a microsd card. [Page 62 of this](http://www.ti.com/lit/ds/sprs880b/sprs880b.pdf) provides valuable information needed for designing the bootloader.
 
 ##1-11-15
 ##More Beaglebone Kernel
@@ -113,7 +113,7 @@ One of the problems being in /lib/modules/3.8.13-bone69 with the folders kernel 
 Also of an annoyance the build script deleted most of the filesystem.
 
 ##1-8-15
-###Delphino UART/DMA
+###Delfino UART/DMA
 I got the sample code for UART and DMA to work and tested doing both in a dual core setting.
 It's worth noting that the sample code for the UART does not entirely work as stated "Characters typed in one terminal should be echoed in the other and vice versa.". As it originally was only the data from the micro-USB (/dev/ttyACM0) to the mini-USB (/dev/ttyUSB0) was mirrored.
 
@@ -129,4 +129,4 @@ Note: I did not finish compiling the kernel and will have to resume this work la
 ###Setup Workstations
 Installed Ubuntu, core development packages, and Code Composer.
 libudev0 doesn't exist in current repositories used a symlink from version 1:
-`ln -sf /lib/i386-linux-gnu/libudev.so.1 /lib/i386-linux-gnu/libudev.so.0`
+`ln -sf /lib/i386-linux-gnu/libudev.so.1 /lib/i386-linux-gnu/libudev.so.0`e
