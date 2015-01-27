@@ -53,6 +53,14 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 ## Webserver
 
+The flowchart for how a device initially connects to the webserver and gets registered by a user is below:
+
+[Image](https://drive.google.com/file/d/0Bw4Wj85wr3jrNElsejlQaWEwNnM/view?usp=sharing)
+
+# 1-26-15
+
+## Webserver
+
 ### Device Pairing Key
 
 **Frontend**
