@@ -1,7 +1,7 @@
 # General Notes
 ##TODO:
 ###Delfino:
-* Start up a basic project that has debugging from USB UART and can DMA data to the UART
+* Communicate with ESP
 
 # Work Log
 | Day                 | Description               |
@@ -18,6 +18,20 @@
 | [1-16-15](#1-16-15) | Delfino Base Project     |
 | [1-20-15](#1-20-15) | Delfino Base Project     |
 | [1-22-15](#1-22-15) | Delfino Base Project     |
+| [1-26-15](#1-26-15) | Delfino ADC              |
+| [1-27-15](#1-27-15) | Delfino ADC Sampling     |
+
+##1-27-15
+###Delfino ADC Sampling
+I wasted way too much time finding the right pin for this. I need to remember to use TMDSCNCD28377D_180cCARD_pinout_R1_1.pdf not any of the other PDFs when looking as to what pin is correct.
+I got the ADC to sample data and was able to verify the data appears to be correct.
+Next up will be getting data for Pavlo to compare with the current hardware he is working on.
+It'd be a good idea to get the data to be sent out via UART in some usable format.
+
+##1-26-15
+###Delfino ADC
+I began reading up on the Delfino ADC since this week my plan is to look at the ADC data.
+I wasn't able to find much in any documentation other than timings and electrical specs.
 
 ##1-22-15
 ###Delfino Base Project
