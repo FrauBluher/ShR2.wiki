@@ -44,10 +44,10 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Add user data gathering to ESP
  * Location (international?)
  * Device name
-* API Event Pagination (REST)
 * Static files collect from old location (`~/seads/`)
-* Work out preliminary user interface flow
-* `/` redirects to `/dashboard/` if logged in
+* Work out preliminary user interface flow (Done 1-27)
+* `/` redirects to `/dashboard/` if logged in (Done 1-27)
+* `/charts/` should return graph html/javascript
 
 # 1-26-15
 
