@@ -57,6 +57,16 @@ The flowchart for how a device initially connects to the webserver and gets regi
 
 ![Image](http://i.imgur.com/xwH6EDp.png)
 
+I've also altered the user experience flow for the website. The following permissions on webpages exist:
+
+| Request     | Unauthenticated | Authenticated |
+| :---------: | :-------------: | :-----------: |
+| `/`         | `/`             | `/data/`      |
+| `/data/`    | `/signin/`      | `/data/`      |
+| `/signin/`  | `/signin/`      | `/data/`      |
+| `/signout/` | `/signin/`      | x             |
+| `/account/` | `/signin/`      | `/account/`   |
+
 # 1-26-15
 
 ## Webserver
