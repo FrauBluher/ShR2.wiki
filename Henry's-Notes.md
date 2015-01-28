@@ -21,6 +21,7 @@
 # 1/27/15
 * Will need to figure out a way to remove bloat from the firmware. There is currently too much code involved.
 * Merged the two projects, having the same code bloating issue as before, there isn't enough memory to fit the text.
+* Ram is overflowing
 
 <a name="1/26/15"/>
 # 1/26/15
