@@ -17,6 +17,11 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 
+<a name="1/27/15"/>
+# 1/27/15
+* Will need to figure out a way to remove bloat from the firmware. There is currently too much code involved.
+* Merged the two projects, having the same code bloating issue as before, there isn't enough memory to fit the text.
+
 <a name="1/26/15"/>
 # 1/26/15
 * Created the merged project for Bryan's firmware and my firmware
