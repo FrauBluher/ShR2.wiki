@@ -67,6 +67,14 @@ I've also altered the user experience flow for the website. The following permis
 | `/signout/` | `/signin/`      | x             |
 | `/account/` | `/signin/`      | `/account/`   |
 
+I've locked out most of the website for Unauthenticated users. This is because we only want users who have registered to have access to the data.
+
+The Dashboard is now more ajax-friendly, meaning all page loads are done through ajax asynchronously. This will make for a better user experience in the end since we won't want to be reloading the navbar and sidebar between requests.
+
+The chart needs to handle unknown data better. Unknown data is wattage values coming from an uncategorized appliance. It would be nice if there were a way to always have unknown data be the bottom series on the chart, with everything else building up on it. I'll look into this tomorrow.
+
+In addition, the chart itself should be loaded smarter. As of right now, there are two calls that need to be made to generate a chart. One for the chart structure (`new Timechart()`) and one for the data. These two calls should be combined into one that returns an html page with the data preloaded.
+
 # 1-26-15
 
 ## Webserver
