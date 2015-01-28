@@ -21,6 +21,7 @@
 <a name="1/28/15"/>
 # 1/28/15
 [esp memory layout and linking](http://www.esp8266.com/viewtopic.php?f=5&t=9&start=40)
+[this is a potential fix](http://www.esp8266.com/viewtopic.php?f=9&t=1001)
 
 <a name="1/27/15"/>
 # 1/27/15
