@@ -20,6 +20,17 @@
 | [1-22-15](#1-22-15) | Delfino Base Project     |
 | [1-26-15](#1-26-15) | Delfino ADC              |
 | [1-27-15](#1-27-15) | Delfino ADC Sampling     |
+| [1-28-15](#1-28-15) | Delfino ADC Sampling     |
+
+##1-27-15
+###Delfino ADC Sampling
+Worked on getting a full UART based project to sample via the ADC. Right now the problem seems to be unusual spikes appearing in the data.
+Here's a zoomed in picture of a sine wave. The general shape is correct but these small spikes appear regularly.
+![sine wave from ADC](http://i.imgur.com/rTzXvWC.png)
+
+I will need to investigate this issue further before I finish this project.
+
+It's worth mentioning if we plan on using the CLA to process ADC that "[t]he CLA can not access the ADC configuration registers so it can not clear the ADC interrupt flag."
 
 ##1-27-15
 ###Delfino ADC Sampling
