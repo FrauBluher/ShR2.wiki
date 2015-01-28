@@ -17,6 +17,11 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 
+
+<a name="1/28/15"/>
+# 1/28/15
+[esp memory layout and linking](http://www.esp8266.com/viewtopic.php?f=5&t=9&start=40)
+
 <a name="1/27/15"/>
 # 1/27/15
 * Will need to figure out a way to remove bloat from the firmware. There is currently too much code involved.
