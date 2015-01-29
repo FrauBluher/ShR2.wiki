@@ -21,8 +21,21 @@
 | [1-26-15](#1-26-15) | Delfino ADC              |
 | [1-27-15](#1-27-15) | Delfino ADC Sampling     |
 | [1-28-15](#1-28-15) | Delfino ADC Sampling     |
+| [1-29-15](#1-29-15) | Delfino ADC Sampling     |
 
-##1-27-15
+##1-29-15
+###Delfino ADC Sampling
+It turns out that the base code given by TI did not properly set the acquisition window for bit 8 of the ADC. After fixing this the spikes disappeared. There is still some degree of noise on the ADC.
+Here's a sample at 100mVpp.
+![100mV sine wave from ADC](http://i.imgur.com/4zQQrxv.png)
+
+Moving on to a project with the sampling. I'm currently running into the issue that if I utilize the UART during an ADC sample after a few samples (typically after the 7th one) the ADC doesn't continue to convert. I attempted to add `EALLOW` after the UART writes to no avail.
+
+Because of that issue currently the UART code for the ADC writes out the data sampled after pulling 256 samples. It then repeats. I should possibly investigate directly reading the sample into the UART FIFO. Or utilizing DMA to copy the ADC data directly to the UART FIFO.
+
+After investigating the issue further changing the number of characters written (I was using one before) changes the number of times it takes until the samples stop working. It appears to happen after at least 7 characters are written. However sometimes it's more. It usually appears to be while on the second buffer but this hasn't always been the case.
+
+##1-28-15
 ###Delfino ADC Sampling
 Worked on getting a full UART based project to sample via the ADC. Right now the problem seems to be unusual spikes appearing in the data.
 Here's a zoomed in picture of a sine wave. The general shape is correct but these small spikes appear regularly.
