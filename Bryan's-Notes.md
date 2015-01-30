@@ -105,6 +105,17 @@ This same query can be run on the graphical admin interface which will automatic
 
 ![Image](http://i.imgur.com/6JqvoSL.png)
 
+The "schema" for this database is going to be set up as follows:
+
+db name: seads
+
+```
+| time       | appliance1 | appliance2 | ... 
+| ---------- | :--------: | :--------: | ----
+| 1422658550 | 148        | 380        | ...
+| 1422658549 | 78         | 416        | ...
+| ...        | ...        | ...        | ...
+
 # 1-26-15
 
 ## Webserver
