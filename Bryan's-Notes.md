@@ -101,6 +101,10 @@ Which will return the following:
 }]
 ```
 
+This same query can be run on the graphical admin interface which will automatically produce charts for each appliance:
+
+![Image](http://i.imgur.com/6JqvoSL.png)
+
 # 1-26-15
 
 ## Webserver
