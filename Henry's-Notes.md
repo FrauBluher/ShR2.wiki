@@ -17,6 +17,11 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 
+<a name="1/28/15"/>
+# 1/28/15
+* Found out my circular sending buffer was taking up tons of RAM space. Trimmed down the code, and now have tons of space to work with.
+* Fixed circular buffer code. Have acceptable input output formatting currently implemented for UART drivers.
+* The only thing left to do is to establish a TCP connection with Bryan's server, and then try to send data to him that way.
 
 <a name="1/28/15"/>
 # 1/28/15
