@@ -127,6 +127,8 @@ series: device2.serial
 
 ...
 
+More information on InfluxDB can be found in their [Documentation](http://influxdb.com/docs/v0.7/client_libraries/python.html)
+
 # 1-26-15
 
 ## Webserver
