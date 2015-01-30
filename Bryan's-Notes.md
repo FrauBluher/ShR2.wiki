@@ -49,6 +49,53 @@ Catch-all for miscellaneous stuff I'd like to get done
 * `/` redirects to `/dashboard/` if logged in (Done 1-27)
 * `/charts/` should return graph html/javascript
 
+
+# 1-30-15
+
+## Webserver
+
+In reference to [this post](#unoptimized-performance-metrics) about performance issues we are facing with data retrieval, I've decided to overhaul the database system for storing data points. Doing some research on the type of data the database will hold, I settled on [InfluxDB](http://influxdb.com/), an open source, time series centered database backend that has integration with Python.
+
+The big advantage of this database is the graphical admin interface (`seads.brabsmit.com:8083`) that allows for queries to be tested on-the-fly with existing data in the database. With its SQL-like language, the transition to this system should be nearly seamless. In addition, the database is schemaless, meaning columns can be added to existing series without any penalty. This will come in handy when we start developing the algorithms that detect appliances that are on.
+
+For now, the API endpoints have been disabled while this maintenance persists. I don't expect this process taking longer than the weekend to complete because of how similar it is.
+
+Preliminary benchmarks with random data generation put this backend at 2 million data points per second per query. This includes the time it takes the server to generate the random data in addition to the time it takes the database to store the points. I suspect storing pre-calculated values to be even faster.
+
+On the backend, the InfluxDB database can be interfaced with as follows:
+
+```python
+from influxdb import client as influxdb
+
+db = influxdb.InfluxDBClient(host, port, username, password, database)
+```
+
+A typical query to store data points from a device looks like this:
+
+```python
+data = [
+{
+ "points":[[1422658551, 50, 400, 20], [1422658552, 45, 410, 19], ...]
+ "name": device.serial
+ "columns": ["time","Computer","Refrigerator","Toaster"]
+}
+]
+
+db.write_points(data)
+```
+
+A custom query can be executed from Python as well:
+
+```python
+db.query('select * from "'+device.serial+'";')
+```
+
+Which will return the following:
+
+```python
+[{u'points': [[1422658550, 881620001, 148.43346192136212, 380.76091986738896, 10.762135414807421], [1422658549, 881630001, 78.76039036524624, 416.9067253709242, 3.902769935171527], [1422658548, 881640001, 79.01911086519291, 284.5366280014289, 4.934237795434257]], u'name': u'1', u'columns': [u'time', u'sequence_number', u'Computer', u'Refrigerator', u'Toaster']}]
+```
+
 # 1-26-15
 
 ## Webserver
