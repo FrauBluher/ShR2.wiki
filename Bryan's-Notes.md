@@ -51,6 +51,15 @@ Catch-all for miscellaneous stuff I'd like to get done
 * `/charts/` should return graph html/javascript (Done 1-30)
 * Implement new db backend
 
+# 1-31-15
+
+## Webserver
+
+Zoomcharts is very API-friendly in that I can specify multiple data sources and different endpoints for different resolutions: 
+
+* https://zoomcharts.com/developers/en/time-chart/examples/data-sources/multiple-data-sources.html
+* https://zoomcharts.com/developers/en/time-chart/examples/data-sources/data-URL.html
+
 
 # 1-30-15
 
