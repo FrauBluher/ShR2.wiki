@@ -58,7 +58,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 Zoomcharts is very API-friendly in that I can specify multiple data sources and different endpoints for different resolutions: 
 
 * [Multiple Data Sources Example](https://zoomcharts.com/developers/en/time-chart/examples/data-sources/multiple-data-sources.html)
-* [Data URL Example](https://zoomcharts.com/developers/en/time-chart/examples/data-sources/data-URL.html)
+* [Data URL Example](https://zoomcharts.com/developers/en/time-chart/examples/data-sources/per-unit-data-url.html)
 
 
 # 1-30-15
