@@ -89,7 +89,7 @@ db.write_points(data)
 A custom query can be executed from Python as well:
 
 ```python
-db.query('select * from "'+device.serial+'";')
+result = db.query('select * from "'+device.serial+'";')[0]
 ```
 
 Which will return the following:
