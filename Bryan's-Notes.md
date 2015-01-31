@@ -48,6 +48,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Work out preliminary user interface flow (Done 1-27)
 * `/` redirects to `/dashboard/` if logged in (Done 1-27)
 * `/charts/` should return graph html/javascript
+* Implement new db backend
 
 
 # 1-30-15
