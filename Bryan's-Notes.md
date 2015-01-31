@@ -130,6 +130,20 @@ series: device2.serial
 
 More information on InfluxDB can be found in their [Documentation](http://influxdb.com/docs/v0.7/client_libraries/python.html)
 
+***
+
+I've set up the following facilities for the new database:
+
+* Debug datagen (influxgen)
+* Debug datadel (influxdel)
+* Charts now get their data from InfluxDB
+
+Things yet to do:
+
+* Make events post to InfluxDB
+
+In addition, I also changed how the devices are hyperlinked in the REST API. Instead of having an `AutoField` that generates a primary key, I assign the primary key property to the serial field of the Device model, since it is guaranteed to be unique. That way, devices can reference themselves by their serial.
+
 # 1-26-15
 
 ## Webserver
