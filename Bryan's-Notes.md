@@ -39,15 +39,16 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Weather overlay
  * Live charts
  * kWh
- * Chart is getting data twice
+ * Chart is getting data twice (Done 1-30)
  * Timeseries smoothing
+ * Time window
 * Add user data gathering to ESP
  * Location (international?)
  * Device name
 * Static files collect from old location (`~/seads/`)
 * Work out preliminary user interface flow (Done 1-27)
 * `/` redirects to `/dashboard/` if logged in (Done 1-27)
-* `/charts/` should return graph html/javascript
+* `/charts/` should return graph html/javascript (Done 1-30)
 * Implement new db backend
 
 
