@@ -103,6 +103,21 @@ Which will return the following:
 }]
 ```
 
+To make this more into the form that ZoomCharts expects, a few transformations need to be made on the resulting query. It would be beneficial to not have to make these transformations and instead customize the query response, but I'm not sure if that is possible.
+
+```python
+for point in result['points']:
+    point.pop(1)
+    point[0] = int(point[0])
+    point.insert(1, sum(point[1:]))
+appliances = result['columns'][2:]
+data = result['points']
+
+'dataLimitFrom': result['points'][len(result['points'])-1][0],
+'dataLimitTo': result['points'][0][0]
+
+```
+
 This same query can be run on the graphical admin interface which will automatically produce charts for each appliance:
 
 ![Image](http://i.imgur.com/6JqvoSL.png)
