@@ -40,8 +40,8 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Live charts
  * kWh
  * Chart is getting data twice (Done 1-30)
- * Timeseries smoothing
- * Time window
+ * Timeseries smoothing (Done 1-31)
+ * Date range
 * Add user data gathering to ESP
  * Location (international?)
  * Device name
@@ -49,7 +49,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Work out preliminary user interface flow (Done 1-27)
 * `/` redirects to `/dashboard/` if logged in (Done 1-27)
 * `/charts/` should return graph html/javascript (Done 1-30)
-* Implement new db backend
+* Implement new db backend (Done 1-31)
 
 # 1-31-15
 
@@ -60,6 +60,87 @@ Zoomcharts is very API-friendly in that I can specify multiple data sources and 
 * [Multiple Data Sources Example](https://zoomcharts.com/developers/en/time-chart/examples/data-sources/multiple-data-sources.html)
 * [Data URL Example](https://zoomcharts.com/developers/en/time-chart/examples/data-sources/per-unit-data-url.html)
 
+The Data URL Example proved very useful in setting up queries to generate data of a given resolution:
+
+```javascript
+chart = new TimeChart({
+    container: document.getElementById("line-chart"),
+    data:
+    {
+        units:["y","M","d","h","m","s"],
+        timestampInSeconds: true,
+        urlByUnit:{
+            "y":"/charts/device/{{ my_devices.0.serial }}/",
+            "M":"/charts/device/{{ my_devices.0.serial }}/",
+            "d":"/charts/device/{{ my_devices.0.serial }}/",
+            "h":"/charts/device/{{ my_devices.0.serial }}/",
+            "m":"/charts/device/{{ my_devices.0.serial }}/",
+            "s":"/charts/device/{{ my_devices.0.serial }}/",
+        }
+```
+
+By default, the graph is loaded with the following parameters:
+
+```javascript
+area: {
+    initialDisplayUnit: "5 m",
+    initialDisplayPeriod: "1 d",
+    initialDisplayAnchor: "newestData"
+}
+```
+
+With this configuration, the chart will initialize with a resolution of 5 minutes for the last 24 hours. This results in a call to the API: `/charts/device/<serial>?unit=m` where `m` can be any member of the set `["y","M","d","h","m","s"]`, depending on the initial resolution.
+
+When this call is made, the chart will work with the given data regardless of the resolution the user chooses unless it is of a higher resolution than currently downloaded. If the user requests a higher resolution, the new set of data is downloaded and applied to the graph.
+
+A couple complications arise in the framework for the chart:
+
+* Appliances (series) are generated one-off when the chart is created. It is done by retreiving the first result of the query: `select * from "<serial>" limit 1`. This will select the first (newest) `timestamp:[values]` and retrieve the columns of this result. **Therefore, if the columns of this result are do not reflect all the columns in the current dataset, the chart will throw an error.** For now, it's fine, since I have full control over the data and data coming from the device is limited to the "Unknown" appliance for now. But in the future, I will need to address this.
+
+Another concern is the fact that the series labels do not always match the data they represent. This has to do with how the series are initially determined, discussed in the previous paragraph.
+
+### Data grouping
+
+On the server side, data grouping is done entirely through queries to the database:
+
+```sql
+select mean(column) from series group by time(10m);
+```
+
+And has been documented [here](http://influxdb.com/docs/v0.7/api/aggregate_functions.html).
+
+Another feature of the database is its native ability to grab date ranges from a selection of data. If I wanted the mean values of the data over 10 minute intervals for the last 24 hours, I could say:
+
+```sql
+select mean(column) from series group by time(10m) where time > now() - 1d;
+```
+
+Where `now()` is a relative function relating to the exact time when the query is executed.
+
+Since selecting the mean involves singling out an individual column, getting an aggregate of all the columns for Zoomcharts requires calling mean for all columns in the set and aggregating them into one set. This is a very time-intensive operation, taking around 4 seconds for a day's worth of data.
+
+Judging by performance analysis, it looks like most of the time is spent in calculating the query. I'll have to look into shards and continuous queries so that tables can be automatically generated in the database downtime that will contain aggregate calculations of the data for the given resolutions. That way, the data is ready to go and does not have to be smoothed upon every request.
+
+
+Also in the backend, I made changes to the Event API to allow us to store the data points in the new database. I did this by overriding the `save()` method as such:
+
+```python
+class Event(models.Model):
+    ...
+   
+    def save():
+        db = influxdb.InfluxDBClient('localhost',8086,'root','root','seads')
+        data = []
+        query = {}
+        query['points'] = [[self.timestamp, self.wattage]]
+        query['name'] = str(self.device.serial)
+        query['columns'] = ['time', appliance[0].name]
+        data.append(query)
+        db.write_points(data)
+        #super(Event, self).save()
+```
+
+The call to `save()` is commented out, since we don't want to store the actual event in Django's database.
 
 # 1-30-15
 
