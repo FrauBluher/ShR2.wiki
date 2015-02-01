@@ -2,6 +2,9 @@
 
 Table of Contents
 * [TODO](#todo)
+* [1-31-15](#1-31-15)
+* [1-30-15](#1-30-15)
+* [1-27-15](#1-27-15)
 * [1-26-15](#1-26-15)
 * [1-23-15](#1-23-15)
 * [1-22-15](#1-22-15)
@@ -250,7 +253,7 @@ Things yet to do:
 
 In addition, I also changed how the devices are hyperlinked in the REST API. Instead of having an `AutoField` that generates a primary key, I assign the primary key property to the serial field of the Device model, since it is guaranteed to be unique. That way, devices can reference themselves by their serial.
 
-# 1-26-15
+# 1-27-15
 
 ## Webserver
 
