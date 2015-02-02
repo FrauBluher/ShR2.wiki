@@ -48,6 +48,67 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Static files collect from old location (`~/seads/`)
 * Change db password (remove password from source too)
 
+# 2-2-15
+
+## Webserver
+
+Generating aggregate queries on raw data per request is very costly. For this reason, we can create [Continuous Queries](http://influxdb.com/docs/v0.8/api/continuous_queries.html) that will run on in the background. With a continuous query, we can create series that relate to raw data that help to flush it out and precalculate values.
+
+For instance, in this "schema", we can have a table such as this:
+
+```
+|    time    | appliance  | wattage |
+|------------|------------|---------|
+| 1422658552 | Computer   |   100   |
+| 1422658552 | Toaster    |   20    |
+| 1422658552 | Television |   60    |
+|    ...     |    ...     |   ...   |
+```
+
+In this schema, querying `select *` will return a nonsensical dataset:
+
+```python
+{
+"points": [1422658552, "Computer", 100], [1422658552, "Toaster", 20], [1422658552, "Television", 60],
+"columns": ["time", "appliance", "wattage"]
+}
+```
+
+This queryset can be reworked into something that the charting library can accept, however we don't want to be reworking the dataset ever time the query is run. Therefore, it would make sense to fan out the appliances into their own series, so that each of these fanned-out series have just two columns: `["time","wattage"]` with the appliance being the series name `device.<serial>.Computer`.
+
+This can be done with defining a continuous query:
+
+```sql
+select * from device.<serial> into device.<serial>.[appliance]
+```
+
+Giving us something that resembles this:
+
+![Image](http://i.imgur.com/0gTaZgk.png)
+
+Running `select * from series` on any of these will return the timestamp/wattage pairs for the queried appliance only.
+
+In addition, a continuous query can be defined that performs time grouping (data smoothing) on the raw data:
+
+```sql
+select mean(wattage) from /^device.<serial>.*/ group by time (1m) into 1m.:series_name
+```
+
+Where `series_name` is a value interpolated by the interpreter. This will fan out the series even further by performing time grouping on each appliance of each device.
+
+When a new device is made, these two continuous queries need to be defined:
+
+```python
+# device.serial = x
+
+db.query('select * from device.x into device.x.[appliance]
+db.query('select mean(wattage) from /^device.x.*/ group by time(1m) into 1m.:series_name
+db.query('select mean(wattage) from /^device.x.*/ group by time(5m) into 5m.:series_name
+...
+```
+
+Defining these queries first will make sure there is no backlog. Continuous queries in InfluxDB do not add historical data that is in the backlog, so these need to be defined before any data exists in the series it is querying.
+
 # 1-31-15
 
 ## Webserver
