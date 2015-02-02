@@ -46,6 +46,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Location (international?)
  * Device name
 * Static files collect from old location (`~/seads/`)
+* Change db password (remove password from source too)
 
 # 1-31-15
 
