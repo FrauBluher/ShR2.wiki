@@ -941,6 +941,19 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 
 # Weekly Reports
 
+## 1-25-15 - 1-31-15
+
+* Webserver
+
+  * Added device pairing algorithm
+  * New device registration refined: added pairing key generation
+  * Restricted access to most webpages: user must be authenticated
+  * Changed database for storing events:
+    * InfluxDB replaces sqlite3 for charting, sqlite3 remains the db for everything else
+    * Rewrote sideloading into InfluxDB
+    * Started data smoothing by using aggregate queries (should not be done on the fly)
+  * Made dashboard load more logical: initial load brings up a new graph with default settings, subsequent loads only load new chart data (json)
+
 ## 1-18-15 to 1-24-15
 
 * ESP8266
