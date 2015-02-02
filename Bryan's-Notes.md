@@ -101,9 +101,9 @@ When a new device is made, these two continuous queries need to be defined:
 ```python
 # device.serial = x
 
-db.query('select * from device.x into device.x.[appliance]
-db.query('select mean(wattage) from /^device.x.*/ group by time(1m) into 1m.:series_name
-db.query('select mean(wattage) from /^device.x.*/ group by time(5m) into 5m.:series_name
+db.query('select * from device.x into device.x.[appliance]')
+db.query('select mean(wattage) from /^device.x.*/ group by time(1m) into 1m.:series_name')
+db.query('select mean(wattage) from /^device.x.*/ group by time(5m) into 5m.:series_name')
 ...
 ```
 
