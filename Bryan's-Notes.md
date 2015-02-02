@@ -32,27 +32,20 @@ Table of Contents
 Catch-all for miscellaneous stuff I'd like to get done
 
 * Prettify homepage (at least get a SEADS logo)
-* Bootstrap notify for webserver
 * More Web Stack documentation
 * Webserver user system
  * Overhaul user authentication - Email verification
- * Give new device pairing key (Done 1-26)
 * Prelim charting:
  * Series toggle
  * Weather overlay
  * Live charts
  * kWh
- * Chart is getting data twice (Done 1-30)
- * Timeseries smoothing (Done 1-31)
+ * Aggregate data through shards
  * Date range
 * Add user data gathering to ESP
  * Location (international?)
  * Device name
 * Static files collect from old location (`~/seads/`)
-* Work out preliminary user interface flow (Done 1-27)
-* `/` redirects to `/dashboard/` if logged in (Done 1-27)
-* `/charts/` should return graph html/javascript (Done 1-30)
-* Implement new db backend (Done 1-31)
 
 # 1-31-15
 
