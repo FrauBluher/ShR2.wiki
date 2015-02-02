@@ -17,6 +17,11 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 
+<a name="2/2/15"/>
+# 2/2/15
+* Looking into how I can get the current unix timestamp from a http request so we can have accurate timestamps.
+* 
+
 <a name="1/30/15"/>
 # 1/30/15
 * Finished second iteration of ESP8266 firmware, integrated into Bryan's web firmware for configuring the wifi.
