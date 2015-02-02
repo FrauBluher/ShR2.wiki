@@ -17,8 +17,14 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 
-<a name="1/28/15"/>
-# 1/28/15
+<a name="1/30/15"/>
+# 1/30/15
+* Finished second iteration of ESP8266 firmware, integrated into Bryan's web firmware for configuring the wifi.
+* Able to configure the wifi module to connecto to a specific access point via the web, and then will send http messages on an established tcp link with Bryan's server
+* Learned memory mapping of the ESP module, should have enough space for code now, buffers were taking up too much RAM space.
+
+<a name="1/29/15"/>
+# 1/29/15
 * Found out my circular sending buffer was taking up tons of RAM space. Trimmed down the code, and now have tons of space to work with.
 * Fixed circular buffer code. Have acceptable input output formatting currently implemented for UART drivers.
 * The only thing left to do is to establish a TCP connection with Bryan's server, and then try to send data to him that way.
