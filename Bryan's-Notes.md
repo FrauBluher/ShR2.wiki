@@ -50,6 +50,8 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 # 2-3-15
 
+This is how the timeseries database should react to devices:
+
 ```
 device.<serial> (raw)
 
@@ -83,9 +85,11 @@ Fanout (time grouping)
 1m.device.<serial>.Computer, 1s.device.<serial>.Computer, ...
 
 1m.device.<serial>.Toaster, 1s.device.<serial>.Toaster, ...
-
-
 ```
+
+Ideally, we take advantage of what the timeseries database has going for it, which is time grouping. When we do this, we can segregate the data into their own columns that are related back to the raw table:
+
+![Image](http://i.imgur.com/EsssliY.png)
 
 # 2-2-15
 
