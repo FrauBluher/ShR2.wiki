@@ -91,6 +91,8 @@ Ideally, we take advantage of what the timeseries database has going for it, whi
 
 ![Image](http://i.imgur.com/EsssliY.png)
 
+[Image Link](http://i.imgur.com/EsssliY.png)
+
 # 2-2-15
 
 ## Webserver
