@@ -25,7 +25,7 @@
 <a name="2/2/15"/>
 # 2/2/15
 * Looking into how I can get the current unix timestamp from a http request so we can have accurate timestamps.
-* 
+* Will look at RMS calculations, real power, apparent power for power factor, and fft on the pic32.
 
 <a name="1/30/15"/>
 # 1/30/15
