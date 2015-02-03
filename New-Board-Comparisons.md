@@ -5,10 +5,10 @@ Boards to consider:
 * Edison
 
 Not looking at:
-FPGAs such as MachXO3L due to their complexity and power consumption concerns
-CI20 due to its size
-Gizmo 2 due to cost and power consumption
-Hummingboard due to lack of documentation
+* FPGAs such as MachXO3L due to their complexity and power consumption concerns
+* CI20 due to its size
+* Gizmo 2 due to cost and power consumption
+* Hummingboard due to lack of documentation
 
 High level pro and cos of each:
 
