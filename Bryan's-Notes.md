@@ -48,6 +48,45 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Static files collect from old location (`~/seads/`)
 * Change db password (remove password from source too)
 
+# 2-3-15
+
+```
+device.<serial> (raw)
+
+| time | appliance  | wattage |
+|------|------------|---------|
+| 1    | "Computer" | 100     |
+| 1    | "Toaster"  | 20      |
+| 2    | "Computer" | 120     |
+| 2    | "Toaster"  | 15      |
+| ...  | ...        | ...     |
+
+Old way: 'select * from device.<serial> WHERE appliance = appliance_name'
+
+
+
+Fanout (per column)
+
+device.<serial>.Computer            device.<serial>.Toaster
+
+| time | wattage |                  | time | wattage |
+|------|---------|                  |------|---------|
+| 1    | 100     |                  | 1    | 20      |
+| 2    | 120     |                  | 2    | 15      |
+| ...  | ...     |                  | ...  | ...     |
+
+New way: 'select * from device.<serial>.appliance_name'
+
+
+Fanout (time grouping)
+
+1m.device.<serial>.Computer, 1s.device.<serial>.Computer, ...
+
+1m.device.<serial>.Toaster, 1s.device.<serial>.Toaster, ...
+
+
+```
+
 # 2-2-15
 
 ## Webserver
