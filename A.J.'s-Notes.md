@@ -1,17 +1,16 @@
 # General Notes
 ##TODO:
-###Delfino:
-* Communicate with ESP
+###Find a new chip
 
 # Work Log
-| Day                 | Description               |
-| --------------------| ---------------------     |
-| [1-6-15](#1-6-15)   | Setup Workstations        |
-| [1-7-15](#1-7-15)   | Beaglebone kernel         |
+| Day                 | Description              |
+| --------------------| ---------------------    |
+| [1-6-15](#1-6-15)   | Setup Workstations       |
+| [1-7-15](#1-7-15)   | Beaglebone kernel        |
 | [1-8-15](#1-8-15)   | Delfino UART/DMA         |
-| [1-9-15](#1-9-15)   | Xenomai on the Beaglebone |
-| [1-11-15](#1-11-15) | Beaglebone Kernel         |
-| [1-12-15](#1-12-15) | Beaglebone Xenomai        |
+| [1-9-15](#1-9-15)   | Xenomai on the Beaglebone|
+| [1-11-15](#1-11-15) | Beaglebone Kernel        |
+| [1-12-15](#1-12-15) | Beaglebone Xenomai       |
 | [1-13-15](#1-13-15) | Delfino Bootloader       |
 | [1-14-15](#1-14-15) | Delfino Bootloader       |
 | [1-15-15](#1-15-15) | Delfino Memory Layout    |
@@ -22,6 +21,16 @@
 | [1-27-15](#1-27-15) | Delfino ADC Sampling     |
 | [1-28-15](#1-28-15) | Delfino ADC Sampling     |
 | [1-29-15](#1-29-15) | Delfino ADC Sampling     |
+| [2-2-15] (#2-2-15)  | Replacing the Delfino    |
+| [2-3-15] (#2-3-15)  | Replacing the Delfino    |
+
+##2-3-15
+###Replacing the Delfino
+I'm having a hard time choosing between the Raspberry Pi 2 and ODROID C1. They're both $35. The Pi2 has more support but is harder to get and might be less powerful. The ODROID C1 isn't documented or supported as well but it is readily available and should be somewhat more powerful. The ORDOID claims to use 0.5A (@5V) typical while the Raspberry Pi claims to use 0.6A. Since the ODROID has a higher clock rate CPU using a larger manufacturing technology and DDR3 ram instead of LPDDR2.
+
+##2-2-15
+###Replacing the Delfino
+I've concluded the Delfino isn't worth using. It's too complicated to use the integrated ADCs to sample data. A flag is required to be toggled every 8 samples. There seems to be no easy way to use DMA to copy the data from the ADCs.
 
 ##1-29-15
 ###Delfino ADC Sampling
