@@ -24,7 +24,7 @@
 
 <a name="2/3/15"/>
 # 2/3/15
-* 
+* Looking int power computations with the pic32, as well as fft.
 
 <a name="2/2/15"/>
 # 2/2/15
@@ -36,6 +36,8 @@
 * Finished second iteration of ESP8266 firmware, integrated into Bryan's web firmware for configuring the wifi.
 * Able to configure the wifi module to connecto to a specific access point via the web, and then will send http messages on an established tcp link with Bryan's server
 * Learned memory mapping of the ESP module, should have enough space for code now, buffers were taking up too much RAM space.
+* Fleshed out ESP8266 FSM a bit more.
+![Image](http://i.imgur.com/8ESlsln.png)
 
 <a name="1/29/15"/>
 # 1/29/15
