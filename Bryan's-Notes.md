@@ -50,6 +50,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Device name
 * Static files collect from old location (`~/seads/`)
 * Change db password (remove password from source too)
+* Change HyperlinkedModelField for Appliance to reference serial over pk
 
 # 2-3-15
 
