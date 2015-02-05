@@ -1,5 +1,9 @@
 ##### Table of Contents
 * [TODO](#todo)
+* [2/5/15](#2/5/15)
+* [2/4/15](#2/4/15)
+* [2/3/15](#2/3/15)
+* [2/2/15](#2/2/15)
 * [1/30/15](#1/30/15)
 * [1/29/15](#1/29/15)
 * [1/28/15](#1/28/15)
@@ -20,11 +24,17 @@
 # TODO
 
 * Weekly Reports
-* Sample UART rx/tx and wifi rx/tx ESP8266 driver
+* Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
+
+<a name="2/6/15"/>
+# 2/6/15
+* 
 
 <a name="2/5/15"/>
 # 2/5/15
-* 
+ESP8266 Power Consumption Report:
+
+
 
 <a name="2/4/15"/>
 # 2/4/15
