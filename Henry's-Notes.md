@@ -44,9 +44,12 @@ This is the time that it took to send and receive messages for 10 different mess
 Current draw while staying connected to the server and being idle was on average 10mA more than what the current draw was when idling without being connected.
 ![Current draw idling](https://i.imgur.com/8FjgMRS.png)
 
-The current draw was around 20mA without being connected, and 30mA while being connected when idling.
+The current draw was around 20mA without being connected, and 30mA while being connected when idling. It randomly spikes when idling, which I think is due to being connected to the access point. The spikes happen more often, with higher amplitude when we are connected on the extra TCP link. The recordings happened with my uniformly reading current draw every half of a second from a power supply.
 
+Current draw while sending http requests was lower while sending http requests and staying connected, than establishing a connection each time. The chip seems to be using more current when trying to establish a connection, and when it disconnects, as well as the duration is longer (our first graph), so it would use draw that current for longer.
 ![Current draw sending http requests](https://i.imgur.com/J3jIfgY.png)
+
+As you can see on the graph, because sending while maintaining the connection is faster, the module draws less current because the sending duration is shorter (due to not having to configure callback functions for different link states, and other overhead, etc).
 
 <a name="2/4/15"/>
 # 2/4/15
