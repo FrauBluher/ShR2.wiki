@@ -34,6 +34,8 @@
 # 2/5/15
 ESP8266 Power Consumption Report:
 
+The objective is to determine if it is better to maintain a TCP connection to the server, or connect and disconnect every time there is information to send from the ESP8266. My predictions were that it would be faster to send and receive the data when not having to re-establish the connection and disconnect it every time. The power consumption of the ESP8266 when idling with the connection open would probably be greater than it idling with the connection closed. The idea is that the ESP8266 isn't going to be idle a lot of the time, and is always going to be packing, and sending data. This rules out the hypothetical benefits of connecting and closing a connection each time.
+
 
 
 <a name="2/4/15"/>
