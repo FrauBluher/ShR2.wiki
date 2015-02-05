@@ -24,7 +24,9 @@
 
 <a name="2/3/15"/>
 # 2/3/15
-* Looking int power computations with the pic32, as well as fft.
+* Looking into power computations with the pic32, as well as fft.
+* Theoretically computed how many cycles the pic32 would take to make a RMS calculation on 130 points.
+Given 130 data points, we square all of them and add them. This would be around 6600 cycles from using [this website](http://hades.mech.northwestern.edu/index.php/PIC32MX:_Benchmarking_Mathematical_Operations). It is assumed we will take around 1 cycle per addition, 100 cycles for a division, and 700 cycles for the square root. This is estimated out to be around **_7530_** total cycles with a 130 window size.
 
 <a name="2/2/15"/>
 # 2/2/15
