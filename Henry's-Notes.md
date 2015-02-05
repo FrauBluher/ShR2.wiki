@@ -22,6 +22,16 @@
 * Weekly Reports
 * Sample UART rx/tx and wifi rx/tx ESP8266 driver
 
+<a name="2/5/15"/>
+# 2/5/15
+* 
+
+<a name="2/4/15"/>
+# 2/4/15
+* Recorded information on the ESP8266 about how long it takes to send/receive http requests, as well as how much current it is using during that time, as well as idle.
+* Created an iteration of the firmware that maintains connection with Bryan's server. More to be done to fix speed, and optimize the protocol.
+* Trying to open and close the connection takes more power, and is slower. There are tradeoffs. TODO: Make a report about the tradeoffs and observed behavior.
+
 <a name="2/3/15"/>
 # 2/3/15
 * Looking into power computations with the pic32, as well as fft.
