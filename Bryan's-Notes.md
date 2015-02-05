@@ -33,7 +33,7 @@ Table of Contents
 
 Catch-all for miscellaneous stuff I'd like to get done
 
-* Prettify homepage (at least get a SEADS logo)
+* Prettify homepage (at least get a SEADS logo) (Done - 2/5)
 * More Web Stack documentation
 * Webserver user system
  * Overhaul user authentication - Email verification
@@ -42,7 +42,8 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Weather overlay
  * Live charts
  * kWh
- * Aggregate data through shards
+ * ~~Aggregate data through shards~~
+ * Aggregate data through continuous queries (Done - 2/4)
  * Date range
 * Add user data gathering to ESP
  * Location (international?)
