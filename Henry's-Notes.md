@@ -38,6 +38,11 @@ The objective is to determine if it is better to maintain a TCP connection to th
 
 What I found that throughput did indeed increase when maintaining the connection. We are able to send and receive messages faster (on average).
 ![Time to send](https://i.imgur.com/fpX0VXS.png)
+This is the time that it took to send and receive messages for 10 different messages. I timed the start and end using a stopwatch, and watched the outputs on my terminal to see when things started and stopped.
+
+Current draw while staying connected to the server and being idle was on average 10mA more than what the current draw was when idling without being connected.
+![Current draw idling](https://i.imgur.com/8FjgMRS.png)
+The current draw was around 20mA without being connected, and 30mA while being connected when idling.
 
 <a name="2/4/15"/>
 # 2/4/15
