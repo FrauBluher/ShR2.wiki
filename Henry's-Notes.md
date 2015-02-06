@@ -51,7 +51,7 @@ Current draw while sending http requests was lower while sending http requests a
 
 As you can see on the graph, because sending while maintaining the connection is faster, the module draws less current because the sending duration is shorter (due to not having to configure callback functions for different link states, and other overhead, etc).
 
-I believe it is best to keep the link open on the module rather than disconnecting and reconnecting like a curl command.
+I believe it is best to keep the link open on the module rather than disconnecting and reconnecting like a curl command. There is an additional timeout period, where the connection times out if there is nothing sent or received for about a minute.
 
 <a name="2/4/15"/>
 # 2/4/15
