@@ -56,7 +56,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 I installed Grafana on the webserver today to get a better view of the data in the database:
 
-!(Image)[http://i.imgur.com/rzh4rtR.png]
+![Image](http://i.imgur.com/rzh4rtR.png)
 
 I can customize the charts by adding queries that are interpreted as timeseries values. A helpful feature of Grafana is the automatic refresh, which allows me to see the events as they are entered into the database or for when a continuous query is running.
 
