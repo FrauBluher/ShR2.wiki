@@ -52,6 +52,30 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Change db password (remove password from source too)
 * Change HyperlinkedModelField for Appliance to reference serial over pk
 
+# 2-5-15
+
+I installed Grafana on the webserver today to get a better view of the data in the database:
+
+!(Image)[http://i.imgur.com/rzh4rtR.png]
+
+I can customize the charts by adding queries that are interpreted as timeseries values. A helpful feature of Grafana is the automatic refresh, which allows me to see the events as they are entered into the database or for when a continuous query is running.
+
+Which brings up another point: I found out today that the continuous queries run by InfluxDB are special, as in they are not as complex as they claim to be. [As their documentation points out](http://influxdb.com/docs/v0.7/api/continuous_queries.html#downsampling-continuous-queries), InfluxDB continuous queries will run on the top of whatever interval is specified for the continuous query. This means that a query like this:
+
+```sql
+select mean(wattage) from /^device.1.*/ group by time(1m) into 1m.:series_name
+```
+
+Will wait until the top of the minute, go back in the series and take the mean from the last 60 seconds and store it in the smoothed table. The limitation here is that the data needs to be present in the database when the calculation for that specific minute is made, or else it won't be added into the table. For this reason, if the continuous query was already defined and data that is older than what the database has already processed, it will not backfill the smoothed table.
+
+As a workaround, dropping the continuous query and adding it back will trigger a backfill. But this is not a permanent solution. There may be a manual query that can be run on data that is known to be outside of the calculation window.
+
+On an exciting note, I added a logo to the homepage in the Jumbotron. It makes the site feel a little more legitimate. My hope is to get a higher resolution image for later presentations. Perhaps I can vectorize this logo, seems simple enough.
+
+I made changes to the `pseudodata.py` script to bring it back up to date regarding recent API changes. I removed the authentication token header, made the data more random, and added checking for errors in the POST. It will now error out if a request did not return `201 (Created)`. 
+
+As far as Zoomcharts goes, it is still holding strong against my specific needs. A setting I discovered today: `noDataPolicy: (join)` can be altered such that at any point in time there is no data, the chart will not draw a line connecting it. This was one thing that was mentioned long ago to me on a similar project that should be done, since joining two disconnected sets is essentially like interpolating data that we do not have.
+
 # 2-3-15
 
 This is how the timeseries database should react to devices:
