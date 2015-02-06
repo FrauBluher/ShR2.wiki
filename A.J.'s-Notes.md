@@ -23,6 +23,14 @@
 | [1-29-15](#1-29-15) | Delfino ADC Sampling     |
 | [2-2-15] (#2-2-15)  | Replacing the Delfino    |
 | [2-3-15] (#2-3-15)  | Replacing the Delfino    |
+| [2-5-15] (#2-5-15)  | PIC32 Data Processing    |
+
+##2-5-15
+###PIC32 Data Processing
+
+Along with Henry we were tasked with making the PIC32 form some degree of processing of the input data before sending it off to the ESP to send the data to the server.
+
+It's worth noting that even a calculation of RMS would be very slow on the PIC32. Squaring, multiplication, division, and square root are all very slow operations on the chip. The most extreme being square root which may take up to 700 cycles. With all of this we must be very careful and lower the sampling rate to a degree where we can handle the data. It's also worth mentioning that all the work required to actually send the data to the ESP (converting to strings) is fairly expensive and will add even more overhead. We're probably looking at a maximum sampling rate of 1KHz.
 
 ##2-3-15
 ###Replacing the Delfino
