@@ -1,5 +1,6 @@
 ##### Table of Contents
 * [TODO](#todo)
+* [2/9/15](#2/9/15)
 * [2/5/15](#2/5/15)
 * [2/4/15](#2/4/15)
 * [2/3/15](#2/3/15)
@@ -26,8 +27,8 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
-<a name="2/6/15"/>
-# 2/6/15
+<a name="2/9/15"/>
+# 2/9/15
 * 
 
 <a name="2/5/15"/>
