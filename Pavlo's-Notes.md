@@ -1,3 +1,14 @@
+# 2/7/2015
+
+In testing all the peripherals on the f28377d, we've decided that the dual-core c28x architecture isn't as well suited to our project as we had once assumed.  We've decided to split the development of our classification between macro-load disaggregation, and line fault detection.
+
+Line fault detection:
+- Building off of teddy's master's thesis.  This will use the mini panel-sead.
+
+Macro-load disaggregation:
+- Built off of sead DAQ and beaglebone (for now), and will explore the feasibility of using unsupervised learning with k-nn to detect macro-loads.  This may or may not work.  (We'll find out.)
+
+
 # 1/29/2015
 
 Analysis of some of the sampled data that I took on the 26th shows that the settling time of the fourth order sinc filter means that the 3dB rolloff point is ~.29*Fs, where Fs is the data-rate.  This means that for our taget bandwidth of 8kHz, the nearest output data rate decimation is 31.25kHz.  After setting the datarates appropriately, this was confirmed through a linear sweep and a single sine wave at 8kHz.
