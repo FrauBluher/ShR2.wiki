@@ -1069,6 +1069,16 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 
 # Weekly Reports
 
+## 2-2-15 to 2-6-15
+
+* Webserver
+ 
+  * Worked out data flow for [fanout](http://i.imgur.com/EsssliY.png) on devices by defining continuous queries
+  * [Reworked API](#2-2-15) to allow events to save into new database
+  * [Redefined database schema](#2-2-15), making tables more efficient
+  * Hooked Zoomcharts up to the new database
+  * Added [Grafana support](#2-5-15) to visualize data on the backend
+
 ## 1-25-15 - 1-31-15
 
 * Webserver
