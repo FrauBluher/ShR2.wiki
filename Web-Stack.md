@@ -66,17 +66,4 @@ This is configured by setting up a webhook with GitHub that will send a POST req
 
 ## Erase events from database
 
-Sometimes we need to clear our events in the database, and we want to do so without having to demolish the entire database file. We can open up a django shell session to access our models and delete them internally as such:
-
-    $ cd ~/seads-git/ShR2/Web\ Stack/
-    $ sudo chown ubuntu db.sqlite3
-    $ sudo python manage.py shell
-    Python 2.7.6 (default, Mar 22 2014, 22:59:56) 
-    [GCC 4.8.2] on linux2
-    Type "help", "copyright", "credits" or "license" for more information.
-    (InteractiveConsole)
-    >>> from microdata.models import Device, Event
-    >>> device = Device.objects.filter(serial=1)
-    >>> events = Event.objects.filter(device=device)
-    >>> events.delete()
-    $ sudo chown www-data db.sqlite3
+Sometimes we need to clear our events in the database, and we want to do so without having to demolish the entire database file. I've an HTTP interface for doing this on the fly at (seads.brabsmit.com/influxdel)[seads.brabsmit.com/influxdel] which will safely remove all events from the InfluxDB pertaining to the device specified.
