@@ -66,4 +66,8 @@ This is configured by setting up a webhook with GitHub that will send a POST req
 
 ## Erase events from database
 
-Sometimes we need to clear our events in the database, and we want to do so without having to demolish the entire database file. I've an HTTP interface for doing this on the fly at (seads.brabsmit.com/influxdel)[seads.brabsmit.com/influxdel] which will safely remove all events from the InfluxDB pertaining to the device specified.
+Sometimes we need to clear our events in the database, and we want to do so without having to demolish the entire database file. I've an HTTP interface for doing this on the fly at [seads.brabsmit.com/influxdel](seads.brabsmit.com/influxdel) which will safely remove all events from the InfluxDB pertaining to the device specified.
+
+## Add events directly to database
+
+Sometimes we want to avoid the API and add events directly to the database. I've set up an HTTP interface at [seads.brabsmit.com/influxgen](seads.brabsmit.com/influxgen) which will create random data pertaining to the configuration entered into the form.
