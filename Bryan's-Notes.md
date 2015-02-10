@@ -38,7 +38,6 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Webserver user system
  * Overhaul user authentication - Email verification
 * Prelim charting:
- * Series toggle
  * Weather overlay
  * Live charts
  * kWh
