@@ -12,10 +12,11 @@ Not looking at:
 
 High level pro and cons of each:
 
-## Beaglebone Black
+## Beaglebone Black $45
 Pros:
 * Familiar, already using one
 * Already own
+* Comes with eMMC
 
 Cons:
 * Weakest CPU
