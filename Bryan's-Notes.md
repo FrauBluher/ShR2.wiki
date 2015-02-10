@@ -42,7 +42,7 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Weather overlay
  * Live charts
  * kWh
- * Date range
+ * Date range (Done 2/10)
 * Add user data gathering to ESP
  * Location - address based (convert to coordinates on webserver)
  * Device name
