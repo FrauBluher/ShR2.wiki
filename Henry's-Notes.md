@@ -53,6 +53,10 @@ As you can see on the graph, because sending while maintaining the connection is
 
 I believe it is best to keep the link open on the module rather than disconnecting and reconnecting like a curl command. There is an additional timeout period, where the connection times out if there is nothing sent or received for about a minute.
 
+It takes an average of 95mW when sitting idle and connected to the server, and it takes an average of 73mW when idling and not connected to the server. It takes an average of 100mW when we are already connected and sending data to the server, it takes an average of 175mW to connect and then send, and then disconnect.
+
+It doesn't seem like disconnecting will save that much power when we are talking on this kind of scale, and the most important thing we need is throughput, so we are going to stick with continuous connection to the server.
+
 <a name="2/4/15"/>
 # 2/4/15
 * Recorded information on the ESP8266 about how long it takes to send/receive http requests, as well as how much current it is using during that time, as well as idle.
