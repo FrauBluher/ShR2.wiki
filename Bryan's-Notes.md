@@ -2,6 +2,7 @@
 
 Table of Contents
 * [TODO](#todo)
+* [2-9-15](#2-9-15)
 * [2-5-15](#2-5-15)
 * [2-3-15](#2-3-15)
 * [2-2-15](#2-2-15)
@@ -34,8 +35,6 @@ Table of Contents
 
 Catch-all for miscellaneous stuff I'd like to get done
 
-* Prettify homepage (at least get a SEADS logo) (Done - 2/5)
-* More Web Stack documentation
 * Webserver user system
  * Overhaul user authentication - Email verification
 * Prelim charting:
@@ -43,15 +42,32 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Weather overlay
  * Live charts
  * kWh
- * ~~Aggregate data through shards~~
- * Aggregate data through continuous queries (Done - 2/4)
  * Date range
 * Add user data gathering to ESP
- * Location (international?)
+ * Location - address based (convert to coordinates on webserver)
  * Device name
 * Static files collect from old location (`~/seads/`)
+ * This is a nginx static config issue. Changing the path breaks it for now.
 * Change db password (remove password from source too)
 * Change HyperlinkedModelField for Appliance to reference serial over pk
+
+# 2-9-15
+
+Today I took a detour on our project to explore transient analysis on a power grid at a high level. I did this because for a brief moment we played with the idea of maybe using our sead devices as monitors on the grid that can detect power line faults in an effective way.
+
+Reading Teddy's paper on [Power Line Fault Detection](http://escholarship.org/uc/item/23b3k5g6), it is clear that in order to do this type of study, there needs to be a seads device at every node in the network to effectively monitor the grid:
+
+![Image](http://i.imgur.com/yb45cES.jpg)
+
+This network, with a monitoring device at every node, can produce the following data following an A-to-ground fault:
+
+![Image](http://i.imgur.com/KkEwIFG.jpg)
+
+Because of this, and after talking with Paul, we detracted from this venture and put our eyes back on the prize.
+
+## ESP8266
+
+The location field for a seads device as of right now is a zip code. This is a pretty bad way to go about location grouping if we want to get any sense of regional data that is more granular than at a city-wide level. I think for starting out, having not more than five or so devices, we should make the location field much more precise by asking for a physical address of the device where we can later go and look up coordinates relative to that address. I've added this item to the TODO. 
 
 # 2-5-15
 
