@@ -50,6 +50,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Change db password (remove password from source too)
 * Change HyperlinkedModelField for Appliance to reference serial over pk
 * [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
+* Intervals change only if update function called
 
 # 2-9-15
 
