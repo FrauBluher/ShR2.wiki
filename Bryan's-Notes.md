@@ -52,6 +52,46 @@ Catch-all for miscellaneous stuff I'd like to get done
 * [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
 
+# 2-10-15
+
+## Webserver
+
+* Real-time data
+
+Work continued as usual today on the Load Disaggregation visualization. Today I focused on getting the data to be served in real time to provide a feeling of some sort of a live dashboard. I was reasonably successful in coming up with an efficient and scalable solution that does not involve a constant connection to the webserver by the client.
+
+On Zoomcharts, it is very easy to add new data to an existing chart. Working off of [This Example](https://zoomcharts.com/developers/en/time-chart/examples/data-sources/realtime-data.html), adding data to a chart is almost trivial:
+
+```javascript
+chart.addData({unit: unit, values: data});
+```
+
+In this way, data can be added incrementally at a set interval. I have set it up in such a way that, given the user's set resolution, the data will refresh at that frequency. For example, if the user set the resolution to 5 minutes, then the data will refresh every 5 minutes. Likewise if it were set at one second, then a new set of data points will arrive every second. This was done by creating a function that, once complete, sets a timeout on itself:
+
+```javascript
+// data refresh pseudocode
+// assumes chart resolution of 5s
+
+function refresh() {
+    updateInterval = 5000;
+    start = Date.parse('now - 5 seconds');
+    stop = Date.parse('now')
+    $.get('/charts/device/{{ my_devices.serial.0 }}/?unit=5s&from='+start+'&to='+stop, function(ajax_data) {
+        chart.addData({unit: '5s', values: ajax_data.data});
+    });
+    setTimeout(refresh, updateInterval);
+}
+```
+
+A few things to note about this algorithm:
+
+1. Update interval will only be re-evaluated at the time of the function call. This means that, if the user were to increase the resolution, then the function will not be called until the end of the interval set previously by the lower resolution. This could be fixed in the future (TODO).
+
+2. The chart will always be updated with data from the first device that the owner is paired to. This is how most of the charting is set up right now, so it's making the assumption that the owner is only paired to a single device. This should be fixed when I add multi-device support to the dashboard (TODO).
+
+3. I'm using [date.js](http://www.datejs.com/) to determine start and stop intervals, hence the unique Date parsing function. It is very useful to be able to have intervals that can be parsed into time values, since the chart itself will return an interval such as "5m, 1h, 1d, 1s, etc...".
+
+
 # 2-9-15
 
 Today I took a detour on our project to explore transient analysis on a power grid at a high level. I did this because for a brief moment we played with the idea of maybe using our sead devices as monitors on the grid that can detect power line faults in an effective way.
