@@ -12,7 +12,7 @@ Not looking at:
 
 High level pro and cons of each:
 
-## Beaglebone Black $45
+## Beaglebone Black @ $45
 Pros:
 * Familiar, already using one
 * Already own
@@ -44,7 +44,7 @@ Cons:
 * Possibly higher power consumption (0.5A@5V claimed)
 * Concerns with documentation, GPIO pins, and ability to use GPU for FFT
 
-## Intel Edison $50
+## Intel Edison @ $50
 Pros:
 * Built in WiFi and Bluetooth
 * Lowest power consumption (< 1W)
@@ -54,3 +54,8 @@ Cons:
 * Extra complexity
 * 1.8V logic
 * Lack of proper USB ports
+
+# Decision
+The Intel Edison is too complex to work with due to the 1.8V logic and would take too much time so we can't use it. Between the Raspberry Pi 2 and the ODROID C1 there is very little real difference and either would be just fine for our project. I would be inclined to lean towards the Raspberry Pi due to better community support assuming it is easily available. If not the ODROID C1 claims to be more powerful and consume less power so it should be a perfectly viable option instead.
+
+All that aside the Beaglebone Black should be fine for our project. It isn't as powerful as the other devices however we already own one, it already works, and we know it better than anything else. If in the future it looks like the Beaglebone isn't powerful enough for our needs then we can revisit this issue and possibly purchase a Raspberry Pi or ODROID.
