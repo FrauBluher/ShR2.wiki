@@ -24,6 +24,27 @@
 | [2-2-15] (#2-2-15)  | Replacing the Delfino    |
 | [2-3-15] (#2-3-15)  | Replacing the Delfino    |
 | [2-5-15] (#2-5-15)  | PIC32 Data Processing    |
+| [2-9-15] (#2-9-15)  | PIC32 Data Processing    |
+| [2-10-15](#2-10-15) | PIC32 Data Processing    |
+| [2-11-15](#2-11-15) | PIC32 UART               |
+| [2-12-15](#2-12-15) | Replacing the Delfino    |
+
+##2-12-15
+###Replacing the Delfino
+In the process of writing the report I realized I made a mistake for my intilial comparison of the alternatives. Even some of the smaller boards such as the Raspberry Pi are too big for our specifications of 4x10x3cm. I'm not sure what to do about this at this point. Only the Intel Edison of the chips I looked at actually fit within the size specifications and it would not be an easy chip to work with.
+
+##2-11-15
+###PIC32 UART
+I read up on the UART for the PIC32 so we can utilize a UART channel to send configuration information.
+[Here is the reference manual which was helpful](http://ww1.microchip.com/downloads/en/DeviceDoc/61107F.pdf)
+
+##2-10-15
+###PIC32 Data Processing
+I spent most of the day looking into getting programming on the PIC32 on the DAQ2 working (before today I never tested anything). I also had an update from Pavlo as to what the code does. It's worth mentioning the LED blinking code was recently re added.
+
+##2-9-15
+###PIC32 Data Processing
+I got a better look at what we were going to do on the PIC32 and we will not be doing continuous sampling. By doing windowed sampling we can more easily do slower operations such as RMS calculations.
 
 ##2-5-15
 ###PIC32 Data Processing
