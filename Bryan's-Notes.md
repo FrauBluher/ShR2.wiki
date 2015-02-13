@@ -40,12 +40,8 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Overhaul user authentication - Email verification
 * Prelim charting:
  * Weather overlay
- * Live charts
+ * Live charts (Done 2-10)
  * kWh
- * Date range (Done 2/10)
-* Add user data gathering to ESP
- * Location - address based (convert to coordinates on webserver)
- * Device name
 * Static files collect from old location (`~/seads/`)
  * This is a nginx static config issue. Changing the path breaks it for now.
 * Change db password (remove password from source too)
@@ -53,6 +49,37 @@ Catch-all for miscellaneous stuff I'd like to get done
 * [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
 * Deleting device should delete all data
+
+# 2-12-15
+
+## Webserver
+
+Henry brought up a good point today about how if a device needs to be deleted, all accompanying data points and queries in the database should be deleted with it. Since our database is now a third-party extension to Django, we must do this manually.
+
+This is possible by overriding Django's built in model classes just like we did for the `save()` method:
+
+```python
+def delete(self, *args, **kwargs):
+    # custom delete code here
+    super(Device, self).delete()
+```
+
+Two things need to happen with the database when deleting a device:
+
+1. Delete all series with which the device is associated with, and
+2. Delete all continuous queries.
+
+## ESP8266
+
+Henry and I talked through some conceptual challenges that we may face in future development with the ESP module:
+
+* Device pairing: how are we going to link the physical device and its data to a user on the website?
+
+  * I suggested having a random key sent to the device from the server once the device is registered. However, this method requires the device to be responsive to the return packet and be able to, after registering, render the code to the user.
+
+  * Another option is to have the device itself generate the random key and send it to the server when registering. That way, the ESP can render its key to the user before it reconfigures itself into STA mode only.
+
+I've already developed the pairing key algorithm on the server side to account for the first option. However, given those two methods we discussed, we decided to move forward with the latter in favor of keeping the complexity of the ESP development down. I can always compensate for the ESP's lack of computing power on the server side. It will not be too difficult to switch to the second method.
 
 # 2-10-15
 
