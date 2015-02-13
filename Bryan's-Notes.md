@@ -52,6 +52,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Change HyperlinkedModelField for Appliance to reference serial over pk
 * [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
+* Deleting device should delete all data
 
 # 2-10-15
 
