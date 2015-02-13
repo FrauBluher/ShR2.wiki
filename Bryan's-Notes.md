@@ -69,6 +69,20 @@ Two things need to happen with the database when deleting a device:
 1. Delete all series with which the device is associated with, and
 2. Delete all continuous queries.
 
+### Location Services
+
+I started playing around with location based services that Django has to offer for our server. It is becoming necessary to set up some sort of framework that allows a user to pinpoint the location of their device, and quite frankly a zipcode is not good enough. If we could get the user to pinpoint the location on a map, then we have access to much more data about the location that zipcode could not supply.
+
+First iteration:
+
+At first I explored [GeoDjango](https://docs.djangoproject.com/en/1.7/ref/contrib/gis/) but ran in to trouble with the building of the source and dependencies. After re-evaluating, I realized that something this complex and intensive is not necessary for what we are trying to do.
+
+In that spirit, I found a Django addon called [django-gmapi](https://bitbucket.org/dbinit/django-gmapi/src) that is easily installable. As of right now, I've only been able to generate a map centered at given coordinates and displayed on a webpage:
+
+![Image](http://i.imgur.com/7e1ubND.png)
+
+I'm running into static file serving problems, will address tomorrow.
+
 ## ESP8266
 
 Henry and I talked through some conceptual challenges that we may face in future development with the ESP module:
