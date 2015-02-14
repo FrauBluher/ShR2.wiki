@@ -64,7 +64,7 @@ With the static files working, the map now renders itself as a javascript object
 4. The page asks for the users location through HTML5
 5. If granted, a new chart loads with a more accurate position, and a marker is placed at that location
 
-Determine user's general area through IP:'
+Determine user's general area through IP:
 
 ```python
 g = GeoIP(path='/home/ubuntu/seads-git/ShR2/Web Stack/webapp/static/webapp/dat/')
@@ -80,7 +80,26 @@ lat = float(request.POST.get('lat', 0))
 lon = float(request.POST.get('lon', 0))
 ```
 
+Geolocation through the browser is very highly documented in a [Dive Into HTML5 Article](http://diveintohtml5.info/geolocation.html).
+
 The reason why we do this is because eventually, I need a map that the user can interface with to tell us where their device is. If the map is generated at their current location, then that's a pretty good guess as to where the device is in the world. From that, the user should be able to input a more specific location with the search bar provided, or just use what was generated.
+
+A Map is generated using the [django-gmapi](https://bitbucket.org/dbinit/django-gmapi/src/231642b84d5a?at=default) API interface:
+
+```python
+gmap = maps.Map(opts = {
+        'center':maps.LatLng(lat,lon),
+        'mapTypeId':maps.MapTypeId.ROADMAP,
+        'zoom':15,
+        'mapTypeControlOptions':{
+           'style': maps.MapTypeControlStyle.DROPDOWN_MENU
+        },
+   })
+```
+
+And can be served to the page by JSON serialization and deserialization by a jquery plugin.
+
+![Image](http://i.imgur.com/HC0hcWl.png)
 
 ## Webserver
 
