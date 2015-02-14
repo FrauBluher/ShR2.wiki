@@ -46,11 +46,41 @@ Catch-all for miscellaneous stuff I'd like to get done
  * This is a nginx static config issue. Changing the path breaks it for now.
 * Change db password (remove password from source too)
 * Change HyperlinkedModelField for Appliance to reference serial over pk
-* [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
+* [--Fill empty groupsets--](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
-* Deleting device should delete all data
+* Deleting device should delete all data (Done 2-13)
 
 # 2-12-15
+
+## Webserver
+
+Hotfixed the static files issue by reworking some config variables until it worked. I really need to look into this issue, which spawned when I moved the project into the GitHub repository.
+
+With the static files working, the map now renders itself as a javascript object allowing interactivity. On top of that, I'm also using location services with IP and HTML5 methods. The workflow for the map is as follows:
+
+1. User requests the map
+2. A map is generated at the center of the coordinates determined by their IP
+3. The page is served with a rendered map
+4. The page asks for the users location through HTML5
+5. If granted, a new chart loads with a more accurate position, and a marker is placed at that location
+
+Determine user's general area through IP:'
+
+```python
+g = GeoIP(path='/home/ubuntu/seads-git/ShR2/Web Stack/webapp/static/webapp/dat/')
+ip = request.META.get('REMOTE_ADDR', None)
+if ip:
+    lat,lon = g.lat_lon(ip)
+```
+
+Then refine using coordinates supplied by HTML5:
+
+```python
+lat = float(request.POST.get('lat', 0))
+lon = float(request.POST.get('lon', 0))
+```
+
+The reason why we do this is because eventually, I need a map that the user can interface with to tell us where their device is. If the map is generated at their current location, then that's a pretty good guess as to where the device is in the world. From that, the user should be able to input a more specific location with the search bar provided, or just use what was generated.
 
 ## Webserver
 
