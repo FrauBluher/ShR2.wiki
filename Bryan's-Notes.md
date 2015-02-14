@@ -49,6 +49,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * [--Fill empty groupsets--](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
 * Deleting device should delete all data (Done 2-13)
+* Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete)
 
 # 2-12-15
 
