@@ -26,9 +26,26 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="2/13/15"/>
+# 2/13/15
+* Added true RMS code to the PIC32, and learned how the USB Uart, Uart, and SPI interact for data flow on the DAQv2 design.
+
+<a name="2/12/15"/>
+# 2/12/15
+* Implemented device creating handshake for the ESP8266 to the server. This creates the device, if it's not already in the system based on the serial number written in the firmware.
+
+<a name="2/11/15"/>
+# 2/11/15
+* Fixed ESP8266 circular buffer bug of tail index going out of bounds. 
+
+<a name="2/10/15"/>
+# 2/10/15
+* Implemented the smaller state machine. The firmware is able to receive, store, and send messages faster now as a result.
+
 <a name="2/9/15"/>
 # 2/9/15
-* 
+* Learned more about the PIC32 firmware, and introduced to more ideas to keep in mind about the PIC datasheet.
+* Started to simplify the wifi state machine process, and optimize performance.
 
 <a name="2/5/15"/>
 # 2/5/15
