@@ -41,6 +41,7 @@
 <a name="2/10/15"/>
 # 2/10/15
 * Implemented the smaller state machine. The firmware is able to receive, store, and send messages faster now as a result.
+* There are no more hangups from testing as I can see so far.
 
 <a name="2/9/15"/>
 # 2/9/15
