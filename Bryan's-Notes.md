@@ -77,7 +77,7 @@ marker = maps.Marker(opts = {
 
 Since I'm doing the chart rendering and serving on the server side, I'm missing out on a lot of functionality that could be useful in the future, such as an integrated [Search Bar](https://developers.google.com/maps/documentation/javascript/examples/places-searchbox) which would make the map look more appealing. I am going to look into adding functionality to the python code to see if I can get something working.
 
-# 2-12-15
+# 2-13-15
 
 ## Webserver
 
@@ -127,6 +127,8 @@ gmap = maps.Map(opts = {
 And can be served to the page by JSON serialization and deserialization by a jquery plugin.
 
 ![Image](http://i.imgur.com/HC0hcWl.png)
+
+# 2-12-15
 
 ## Webserver
 
@@ -1245,6 +1247,18 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 * password: espressif
 
 # Weekly Reports
+
+## 2-7-15 to 2-14-15
+
+* Webserver
+ * Developed methods for real-time data on the graphs
+ * 
+
+* ESP8266
+ * Worked out device pairing workflow with Henry - Device determines the code, sends to server
+
+* Miscellaneous
+ * Went over Teddy's thesis (day-long detour)
 
 ## 2-2-15 to 2-6-15
 
