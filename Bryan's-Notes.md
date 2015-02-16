@@ -1252,7 +1252,11 @@ I dove into the [Forum](esp8266.com) to start looking at ways to get this thing 
 
 * Webserver
  * Developed methods for real-time data on the graphs
- * 
+ * Added Google Maps API to website
+ * Autocomplete places search
+ * Added ability to pinpoint user on map and place a marker
+ * Started added functionality for user to pinpoint location of device
+ * Added method to clean up events on device delete
 
 * ESP8266
  * Worked out device pairing workflow with Henry - Device determines the code, sends to server
