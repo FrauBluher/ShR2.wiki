@@ -49,7 +49,8 @@ Catch-all for miscellaneous stuff I'd like to get done
 * [--Fill empty groupsets--](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
 * Deleting device should delete all data (Done 2-13)
-* Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete)
+* Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete) (Done 2-15)
+* Places search box inside map
 
 # 2-15-15
 
@@ -73,6 +74,8 @@ marker = maps.Marker(opts = {
         'title':"Drag me!"
    })
 ```
+
+Since I'm doing the chart rendering and serving on the server side, I'm missing out on a lot of functionality that could be useful in the future, such as an integrated [Search Bar](https://developers.google.com/maps/documentation/javascript/examples/places-searchbox) which would make the map look more appealing. I am going to look into adding functionality to the python code to see if I can get something working.
 
 # 2-12-15
 
