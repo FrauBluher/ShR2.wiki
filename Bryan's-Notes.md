@@ -51,6 +51,29 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Deleting device should delete all data (Done 2-13)
 * Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete)
 
+# 2-15-15
+
+## Webserver
+
+* Google Maps
+
+I added Geolocation to the map today by taking advantage of the [Places Library](https://developers.google.com/maps/documentation/javascript/examples/place-search) available in the API. With this, the user is able to search for the location of their device with bias set on the current viewport. Meaning, the autocomplete search field will suggest locations closest to the user first before becoming more desperate and searching the rest of the world.
+
+This was done by adding an event listener to the search box, and triggering it on focus. The trigger calls the Autocomplete function of Google maps, giving a small list of options for the user to select. As the user enters more of the address or place, the Autocomplete becomes more accurate.
+
+![Image](http://i.imgur.com/GYrmo8Z.jpg)
+
+In addition, I've made the marker that is placed on the map at the user's current location draggable. The idea being, the marker should be dragged to the location of the seads device, and the server will save that location. This was done by modifying the marker options on the backend python `debug/views.py`:
+
+```python
+marker = maps.Marker(opts = {
+        'map': gmap,
+        'position': maps.LatLng(lat,lon),
+        'draggable':True,
+        'title':"Drag me!"
+   })
+```
+
 # 2-12-15
 
 ## Webserver
