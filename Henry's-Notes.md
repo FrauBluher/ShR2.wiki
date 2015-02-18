@@ -26,6 +26,10 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="2/17/15"/>
+# 2/17/15
+* Added offset configuration for the MCP ADC.
+
 <a name="2/13/15"/>
 # 2/13/15
 * Added true RMS code to the PIC32, and learned how the USB Uart, Uart, and SPI interact for data flow on the DAQv2 design.
