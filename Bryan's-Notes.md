@@ -73,8 +73,6 @@ As of right now, the debug map has the ability to pinpoint the user's current lo
 marker.getPosition()
 
 mf {k: 37.0009446, D: -122.0628405, toString: function, j: function, equals: function…}
-    D: -122.0628405,
-    k: 37.0009446
 ```
 
 I've added the functionality to the "Add Device" modal on the dashboard, with a few bugs:
