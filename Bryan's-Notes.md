@@ -79,6 +79,19 @@ I've added the functionality to the "Add Device" modal on the dashboard, with a 
 * Autocomplete making requests but not rendering
 * Unable to reference the marker on the map
 
+Since Google Maps API uses `document.write()` to embed javascript, special care had to be taken with the modal to take into account [asynchronous requests](https://developers.google.com/maps/documentation/javascript/examples/map-simple-async):
+
+```javascript
+$(function() {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src = 'https://maps.googleapis.com/maps/api/js?v=3.exp' +
+      '&signed_in=true&callback=initialize';
+  document.body.appendChild(script);
+});
+
+```
+
 # 2-15-15
 
 ## Webserver
