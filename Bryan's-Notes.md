@@ -46,11 +46,40 @@ Catch-all for miscellaneous stuff I'd like to get done
  * This is a nginx static config issue. Changing the path breaks it for now.
 * Change db password (remove password from source too)
 * Change HyperlinkedModelField for Appliance to reference serial over pk
-* [--Fill empty groupsets--](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
+* [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
 * Deleting device should delete all data (Done 2-13)
 * Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete) (Done 2-15)
 * Places search box inside map
+
+# 2-17-15
+
+## Webserver
+
+I backtracked today by taking the work of rendering a chart off the server side. I did this because the gmapi module for django was incomplete, it did not implement all aspects of the Google Maps API. Therefore, I had to move to a full Javascript implementation to get the functionality we need. For example, the python implementation did not implement Places, which we use for autocomplete on a search box:
+
+```javascript
+var input = /** @type {HTMLInputElement} */(
+      document.getElementById('pac-input'));
+map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+var autocomplete = new google.maps.places.Autocomplete(input);
+autocomplete.bindTo('bounds', map);
+```
+
+As of right now, the debug map has the ability to pinpoint the user's current location through HTML5, offer a search box with autocomplete, and the ability to center the map on the searched location. Next step would be to get the marker's location and store it in the device's location:
+
+```javascript
+marker.getPosition()
+
+mf {k: 37.0009446, D: -122.0628405, toString: function, j: function, equals: function…}
+    D: -122.0628405,
+    k: 37.0009446
+```
+
+I've added the functionality to the "Add Device" modal on the dashboard, with a few bugs:
+* Autocomplete making requests but not rendering
+* Unable to reference the marker on the map
 
 # 2-15-15
 
