@@ -42,18 +42,18 @@ Due to differences in endianness though there's quite a bit of byte swapping tha
 Here is code that's used when working with these numbers:
 
 `
-ch0 |= (tmpBuff[i+2] << 16);
-ch0 |= (tmpBuff[i+3] << 8);
-ch0 |= (tmpBuff[i]);
-ch1 |= (tmpBuff[i+5] << 16);
-ch1 |= (tmpBuff[i+6] << 8);
-ch1 |= (tmpBuff[i+4]);
-ch2 |= (tmpBuff[i+8] << 16);
-ch2 |= (tmpBuff[i+9] << 8);
-ch2 |= (tmpBuff[i+7]);
-ch3 |= (tmpBuff[i+11] << 16);
-ch3 |= (tmpBuff[i+12] << 8);
-ch3 |= (tmpBuff[i+10]);
+    ch0 |= (tmpBuff[i+2] << 16);
+    ch0 |= (tmpBuff[i+3] << 8);
+    ch0 |= (tmpBuff[i]);
+    ch1 |= (tmpBuff[i+5] << 16);
+    ch1 |= (tmpBuff[i+6] << 8);
+    ch1 |= (tmpBuff[i+4]);
+    ch2 |= (tmpBuff[i+8] << 16);
+    ch2 |= (tmpBuff[i+9] << 8);
+    ch2 |= (tmpBuff[i+7]);
+    ch3 |= (tmpBuff[i+11] << 16);
+    ch3 |= (tmpBuff[i+12] << 8);
+    ch3 |= (tmpBuff[i+10]);
 `
 It's important to note though that at this point there was already an endianness swap with each 32 bits being treated as a single 32 bit integer. This means in the actual array we have this layout.
 
