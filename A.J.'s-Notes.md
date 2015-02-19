@@ -55,24 +55,35 @@ ch3 |= (tmpBuff[i+11] << 16);
 ch3 |= (tmpBuff[i+12] << 8);
 ch3 |= (tmpBuff[i+10]);
 `
-
 It's important to note though that at this point there was already an endianness swap with each 32 bits being treated as a single 32 bit integer. This means in the actual array we have this layout.
 
 0 CH0
+
 1 0 filler byte
+
 2 CH0 << 16
+
 3 CH0 << 8
 
+
 4 CH1
+
 5 CH1 << 16
+
 6 CH1 << 8
+
 7 CH2
 
 8 CH2 << 16
+
 9 CH2 << 8
+
 10 CH3
+
 11 CH3 << 16
+
 12 CH3 << 8
+
 
 ##2-12-15
 ###Replacing the Delfino
