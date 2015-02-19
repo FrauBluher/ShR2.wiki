@@ -26,8 +26,8 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
-<a name="2/17/15"/>
-# 2/17/15
+<a name="2/18/15"/>
+# 2/18/15
 * Added averagine on the PIC32, calibrated channel 1. Found out that the average typically equals 0 +- 10 when the lamp is on, or off, except for when we capture the inrush current. The RMS of just noise (standard deviation of noise) is pretty large, ~30000 to ~36000. These are all in bin calculations, and not yet translated into current or voltage. Translating these numbers into actual corresponding voltages and current is TODO.
 
 <a name="2/17/15"/>
