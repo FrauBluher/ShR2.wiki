@@ -52,6 +52,44 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete) (Done 2-15)
 * Places search box inside map
 
+# 2-18-15
+
+## Webserver
+
+I tackled some repetitive yet necessary work today relating to the settings page. Much needs to happen on this page, as it is the main hub for all controls that we hand over to the user. I put some thought into the layout and decided on the following:
+
+Three main groups: User, Device, and Dashboard. Within the three groups, the settings are flushed out in their respective group.
+
+```
+- user
+-- add device
+-- change username
+-- change password
+-- update notification preferences
+
+- device
+-- device name
+-- device status (readonly)
+-- device location
+-- utility company
+-- rate plan
+-- territory
+-- remove device
+
+- dashboard
+-- default chart type
+-- default time range
+-- default resolution
+```
+
+For the device status, we can assume the device is connected if it has entered data into the database less than 10 seconds before now:
+
+```python
+def device_is_connected(db, device):
+    result = db.query('select * from device.'+str(device.serial)+' limit 1;')[0]['points'][0]
+    return int(time.time()) - int(result[0]) < 10
+```
+
 # 2-17-15
 
 ## Webserver
