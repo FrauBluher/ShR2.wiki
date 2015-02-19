@@ -1,6 +1,4 @@
 # General Notes
-##TODO:
-###Find a new chip
 
 # Work Log
 | Day                 | Description              |
@@ -28,6 +26,53 @@
 | [2-10-15](#2-10-15) | PIC32 Data Processing    |
 | [2-11-15](#2-11-15) | PIC32 UART               |
 | [2-12-15](#2-12-15) | Replacing the Delfino    |
+| [2-12-15](#2-17-15) | PIC32 Processing         |
+
+##2-17-15
+##PIC32 Processing
+While working with the PIC32 to process data I noticed that the byte order isn't exactly as expected so I'm going to document the data ordering here:
+With the original byte order 
+0 is a filler 00
+1-3 is channel 0
+4-6 is channel 1
+7-9 is channel 2
+10-12 is channel 3
+
+Due to differences in endianness though there's quite a bit of byte swapping that's happening.
+Here is code that's used when working with these numbers:
+
+`
+ch0 |= (tmpBuff[i+2] << 16);
+ch0 |= (tmpBuff[i+3] << 8);
+ch0 |= (tmpBuff[i]);
+ch1 |= (tmpBuff[i+5] << 16);
+ch1 |= (tmpBuff[i+6] << 8);
+ch1 |= (tmpBuff[i+4]);
+ch2 |= (tmpBuff[i+8] << 16);
+ch2 |= (tmpBuff[i+9] << 8);
+ch2 |= (tmpBuff[i+7]);
+ch3 |= (tmpBuff[i+11] << 16);
+ch3 |= (tmpBuff[i+12] << 8);
+ch3 |= (tmpBuff[i+10]);
+`
+
+It's important to note though that at this point there was already an endianness swap with each 32 bits being treated as a single 32 bit integer. This means in the actual array we have this layout.
+
+0 CH0
+1 0 filler byte
+2 CH0 << 16
+3 CH0 << 8
+
+4 CH1
+5 CH1 << 16
+6 CH1 << 8
+7 CH2
+
+8 CH2 << 16
+9 CH2 << 8
+10 CH3
+11 CH3 << 16
+12 CH3 << 8
 
 ##2-12-15
 ###Replacing the Delfino
