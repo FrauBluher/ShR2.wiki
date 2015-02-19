@@ -28,11 +28,12 @@
 
 <a name="2/17/15"/>
 # 2/17/15
-* Added averagine on the PIC32, calibrated channel 1. Found out that the average typically equals 0 +- 10 when the lamp is on, or off, except for when we capture the inrush current. The RMS of just noise (standard deviation of noise) is pretty large, ~36000. These are all in bin calculations, and not yet translated into current or voltage. Translating these numbers into actual corresponding voltages and current is TODO.
+* Added averagine on the PIC32, calibrated channel 1. Found out that the average typically equals 0 +- 10 when the lamp is on, or off, except for when we capture the inrush current. The RMS of just noise (standard deviation of noise) is pretty large, ~30000 to ~36000. These are all in bin calculations, and not yet translated into current or voltage. Translating these numbers into actual corresponding voltages and current is TODO.
 
 <a name="2/17/15"/>
 # 2/17/15
 * Added offset configuration for the MCP ADC.
+* Fixed the way we read bytes from the samplebuffer, and the offset config is scaling correctly.
 
 <a name="2/13/15"/>
 # 2/13/15
