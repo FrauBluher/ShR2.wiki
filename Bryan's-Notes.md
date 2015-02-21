@@ -56,7 +56,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Intervals change only if update function called
 * Deleting device should delete all data (Done 2-13)
 * Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete) (Done 2-15)
-* Places search box inside map
+* Places search box inside map (Done 2-18)
 
 # 2-19-15
 
