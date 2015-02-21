@@ -52,6 +52,56 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete) (Done 2-15)
 * Places search box inside map
 
+# 2-19-15
+
+## Webserver
+
+I continued to add to the settings forms to get them into a state that I can start to fill in the functionality on the backend. The Settings page is broken down into three categories, and can be switched between with the nav menu on the left hand side of the screen. For now, I made the settings page sit in the page-container div surrounded by the navbar and the sidebar, but I may choose to forgo the sidebar since it is not really part of the dashboard per se.
+
+![Image](http://i.imgur.com/KnUBCf7.png)
+
+As of right now, mostly everything on the forms is non functional since the corresponding backend actions are not yet completed. Next step is to fill in the functionality on the User form as well as the Device form. I will not yet fill out the Dashboard form until we have a better idea of what needs to go there.
+
+* Device Status
+
+The one piece of functionality I did build was the device status interface, which is a button that lives on the Devices page:
+
+![Image](http://i.imgur.com/43Mn4v9.png)
+
+The device status is determined by examining the newest data point from the device in the InfluxDB table, "device.<serial>". We are making an assumption here that every device will transmit regularly. Therefore, if the newest point is older than 10 seconds, we render the device offline. Clicking the button will check the device status again.
+
+Client:
+
+```javascript
+$('#btn-status').on('click', function(e) {
+    $.get('/settings/device/status/',
+        {'serial': {{ devices.0.serial }}},
+        function(status) {
+            if (status.connected) {
+                // Change device status button to "Connected"
+             } else {
+                // Change device status botton to "Disconnected"
+             }
+        }
+    });
+});
+```
+
+Server:
+
+```python
+def device_status(request):
+    connected = False
+    if request.method == 'GET':
+        serial = request.GET.get('serial', None)
+        if (serial):
+            device = Object(serial)
+            connected = device_is_online(device)
+    context = {}
+    context['connected'] = connected
+    return HttpResponse(json.dumps(context), content_type="application/json") 
+```
+
 # 2-18-15
 
 ## Webserver
