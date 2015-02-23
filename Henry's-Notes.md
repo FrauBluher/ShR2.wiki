@@ -32,6 +32,12 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="2/20/15"/>
+# 2/20/15
+
+<a name="2/19/15"/>
+# 2/19/15
+
 <a name="2/18/15"/>
 # 2/18/15
 * Added averagine on the PIC32, calibrated channel 1.
