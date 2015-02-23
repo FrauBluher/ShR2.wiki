@@ -34,9 +34,11 @@
 
 <a name="2/20/15"/>
 # 2/20/15
+* I believe that the way we are mathematically converting the voltage to current from the current transformer is wrong, as we still aren't getting correct numbers, and that's the only thing I'm iffy about.
 
 <a name="2/19/15"/>
 # 2/19/15
+* Continued trying to get a logical reading out of the ADC and translating it into real units.
 
 <a name="2/18/15"/>
 # 2/18/15
