@@ -51,8 +51,30 @@ Catch-all for miscellaneous stuff I'd like to get done
  * This is a nginx static config issue. Changing the path breaks it for now.
 * Change db password (remove password from source too)
 * Change HyperlinkedModelField for Appliance to reference serial over pk
-* [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
+* [Fill empty groupsets?](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
+
+# 2-23-15
+
+## Webserver
+
+I ran into some issues that need to be worked out today regarding real-time data and timezone mismatching. Here is what I know thus far:
+
+The real-time updating works on all resolutions except 1s (the most interesting). From inspecting the POST request sent by the client, all resolutions EXCEPT 1s formats the timestamps in correct local time, while the 1s resolution sends the local time as GMT time:
+
+Minute resolution:
+
+```
+http://seads.brabsmit.com/charts/device/1/?unit=m&from=1424810272&to=1424810332
+```
+
+Second resolution:
+
+```
+http://seads.brabsmit.com/charts/device/1/?from=1424781420&to=1424781540&unit=s
+```
+
+From what I can tell, the chart calls the API endpoint itself with an incorrect timestamp, irrespective of the `realTimeData()` function I created which actually returns valid points. The distinction is that the function will format the request with the unit at the end, while the chart formats it with the unit at the beginning.
 
 # 2-21-15
 
