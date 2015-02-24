@@ -76,15 +76,56 @@ class UserSettings(models.Model):
 
 A UserSettings class will be linked to a user through the use of a [OneToOneField](https://docs.djangoproject.com/en/1.7/ref/models/fields/#ref-onetoone). As of right now, the Notification class is the only customizable UserSetting, which is a [ManyToManyField](https://docs.djangoproject.com/en/1.7/ref/models/fields/#django.db.models.ManyToManyField). The Notification class is registered uniquely in the admin interface, giving the administrator the opportunity to add/remove Notifications.
 
-The UserSettings class, since it is linked to the user, is registered under the User model in the admin interface, giving the ability to link/unlink given Notifications relevant to the user. Giving a user a UserSettings class is done manually through the django shell at this time:
+The UserSettings class, since it is linked to the user, is registered under the User model in the admin interface, giving the ability to link/unlink given Notifications relevant to the user. Giving a user a UserSettings class is done manually through the admin interface at this time.
+
+With this new dynamic field, the form needs to be dynamic itself:
 
 ```python
->>> from django.contrib.auth.models import User
->>> from webapp.models import Notification, UserSettings
->>> user = User.objects.get(username='admin')
->>> us = UserSettings()
->>> us.user = user
->>> 
+class UserForm(forms.Form):
+  new_username = forms.CharField(max_length=254,
+                                 min_length=1,
+                                 required=False,
+                                 widget=forms.TextInput(attrs={
+                                    'class' : 'form-control input-md'}))
+  error_messages = {
+    'password_mismatch': ("The two password fields didn't match."),
+  }
+  password1 = forms.CharField(label=("Password"),
+      widget=forms.PasswordInput(attrs={'class' : 'form-control input-md'}),
+      required=False)
+  password2 = forms.CharField(label=("Password confirmation"),
+      widget=forms.PasswordInput(attrs={'class' : 'form-control input-md'}),
+      help_text=("Enter the same password as above, for verification."),
+      required=False)
+  notifications = forms.ChoiceField(
+      widget=forms.CheckboxSelectMultiple(),
+      # Default choices
+      choices=(
+         ("1", "Don't send any email"),
+         ("2", "Weekly consumption details"),
+         ("3", "Monthly consumption details"),
+         ("4", "When we detect irregular household consumption"),
+         ("5", "When we detect an irregular device"),
+        ),
+      required=False
+  )
+  choices = []
+
+  def __init__(self, *args, **kwargs):
+    user = kwargs.pop('user', None)
+    super(UserForm, self).__init__(*args, **kwargs)
+    if user:
+      i = 1
+      for choice in user.usersettings.notifications.all():
+        self.choices.append((str(i), choice))
+        i += 1
+      self.fields['notifications'] = forms.ChoiceField(
+        widget=forms.CheckboxSelectMultiple(),
+        choices=(
+           self.choices
+          ),
+        required=False
+  )
 ```
 
 # 2-19-15
