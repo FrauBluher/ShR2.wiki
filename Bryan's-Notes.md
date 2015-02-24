@@ -46,7 +46,6 @@ Catch-all for miscellaneous stuff I'd like to get done
  * Overhaul user authentication - Email verification
 * Prelim charting:
  * Weather overlay
- * Live charts (Done 2-10)
  * kWh
 * Static files collect from old location (`~/seads/`)
  * This is a nginx static config issue. Changing the path breaks it for now.
@@ -54,9 +53,39 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Change HyperlinkedModelField for Appliance to reference serial over pk
 * [Fill empty groupsets](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Intervals change only if update function called
-* Deleting device should delete all data (Done 2-13)
-* Location searching with [Autocomplete](https://developers.google.com/maps/documentation/javascript/places-autocomplete) (Done 2-15)
-* Places search box inside map (Done 2-18)
+
+# 2-21-15
+
+## Webserver
+
+I went into the Settings form page with the idea of generating a semi-dynamic settings page that can be managed via an administrator interface. This means that I'm giving the administrator the opportunity to customize a specific user or set of users' settings interface. For example, if in the future we wanted to break users into two categories, i.e. free and paid, then one would certainly have more functionality than the other.
+
+In that regard, I've started by creating two new models to handle Notification Preferences:
+
+```python
+class Notification(models.Model):
+   description = models.CharField(max_length=300)
+
+   def __unicode__(self):
+      return self.description
+
+class UserSettings(models.Model):
+   user = models.OneToOneField(User)
+   notifications = models.ManyToManyField(Notification)
+```
+
+A UserSettings class will be linked to a user through the use of a [OneToOneField](https://docs.djangoproject.com/en/1.7/ref/models/fields/#ref-onetoone). As of right now, the Notification class is the only customizable UserSetting, which is a [ManyToManyField](https://docs.djangoproject.com/en/1.7/ref/models/fields/#django.db.models.ManyToManyField). The Notification class is registered uniquely in the admin interface, giving the administrator the opportunity to add/remove Notifications.
+
+The UserSettings class, since it is linked to the user, is registered under the User model in the admin interface, giving the ability to link/unlink given Notifications relevant to the user. Giving a user a UserSettings class is done manually through the django shell at this time:
+
+```python
+>>> from django.contrib.auth.models import User
+>>> from webapp.models import Notification, UserSettings
+>>> user = User.objects.get(username='admin')
+>>> us = UserSettings()
+>>> us.user = user
+>>> 
+```
 
 # 2-19-15
 
