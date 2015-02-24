@@ -128,6 +128,11 @@ class UserForm(forms.Form):
   )
 ```
 
+Several methods are at work here that should be covered:
+
+* Default constructor: if a form is initialized with empty arguments `form = UserForm()`, a default set of notifications will be generated. The default constructor will most likely never be run.
+* Custom constructor: if the `user` kwarg is provided `form = UserForm(user=user)`, we can populate the notifications field with the provided notifications relevant to the user: `user.usersettings.notifications.all()`.
+
 # 2-19-15
 
 ## Webserver
