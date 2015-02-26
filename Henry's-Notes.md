@@ -32,6 +32,11 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="2/26/15"/>
+# 2/26/15
+* Started writing the nmea message packaging protocol for uart communication to the ESP.
+* TODO: Experiment with window sizes and sample rates to see the deminishing returns of the OSR, implement the fixed point FFT.
+
 <a name="2/25/15"/>
 # 2/25/15
 * Confirmed that our RMS calculations were correct. Crosschecked the data with Matlab.
