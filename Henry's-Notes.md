@@ -32,6 +32,19 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="2/25/15"/>
+# 2/25/15
+* Confirmed that our RMS calculations were correct. Crosschecked the data with Matlab.
+* Took a few recordings and graphed them corresponding to what we measured and what was expected. The measured values seemed to be off by a uniform scalar from the ranges of 1A to about 8A.
+* Finally ready to build the uart packaging and checksum library for the PIC32, so we can send correct stuff over to the ESP!
+
+<a name="2/24/15"/>
+# 2/24/15
+
+<a name="2/23/15"/>
+# 2/23/15
+
+
 <a name="2/20/15"/>
 # 2/20/15
 * I believe that the way we are mathematically converting the voltage to current from the current transformer is wrong, as we still aren't getting correct numbers, and that's the only thing I'm iffy about.
