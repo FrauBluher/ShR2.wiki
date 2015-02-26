@@ -26,7 +26,19 @@
 | [2-10-15](#2-10-15) | PIC32 Data Processing    |
 | [2-11-15](#2-11-15) | PIC32 UART               |
 | [2-12-15](#2-12-15) | Replacing the Delfino    |
-| [2-12-15](#2-17-15) | PIC32 Processing         |
+| [2-17-15](#2-17-15) | PIC32 Processing         |
+| [2-25-15](#2-17-15) | PIC32 Processing         |
+
+##2-25-15
+##PIC32 Processing
+
+After getting everything working I investigated doing calculations too see how many clock cycles a single RMS calculation would take.
+This is using very generous numbers:
+We are assuming 300 clock cycles for all multiplication and square root operations.
+6 clock cycles for everything in the loop other than the one multiplication.
+This means 306 clock cycles per data point in the window size. Then a extra 3 more square root/multiply operations at the end so 900 more clock cycles.
+So with our current window size of 1562 it takes:
+306*1562 + 300*3 clock cycles or 478872 clock cycles.
 
 ##2-17-15
 ##PIC32 Processing
