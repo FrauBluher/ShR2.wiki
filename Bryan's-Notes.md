@@ -55,6 +55,68 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Lock down API endpoints
 * Database backups
 
+# 2-25-15
+
+## Webserver
+
+* Admin Interface
+
+Today I continued progress on the automatically generated form. I really like the idea of having the form controlled through the admin interface, allowing the possibility of a different form for every person. The Django admin interface makes it really easy to customize, which starts by scrubbing each admin.py file in each application by calling `admin.autodiscover()` in urls.py. This initiates the generation of the admin interface.
+
+In each application, I've placed code pertinent to what needs to be reflected in the admin interface. For instance, in the Microdata application, the admin interface looks like this:
+
+admin.py 
+
+```python
+from django.contrib import admin
+
+from microdata.models import Device
+from webapp.models import DeviceSettings
+# Register your models here.
+
+class DeviceSettingsInline(admin.StackedInline):
+	model = DeviceSettings
+	can_delete = False
+	verbose_name_plural = 'devicesettings'
+
+class DeviceAdmin(admin.ModelAdmin):
+   list_display = ('name','owner','serial','position','secret_key','registered','fanout_query_registered',)
+   search_fields = ('name','serial')
+   readonly_fields=('secret_key',)
+   inlines = (DeviceSettingsInline,)
+
+admin.site.register(Device, DeviceAdmin)
+```
+
+This file encapsulates most of what goes on in the other admin files: a StackedInline paired with a ModelAdmin. This allows the modification of related models in the Device form:
+
+![Image}(http://i.imgur.com/VXJcFTE.png)
+
+* Settings Page
+
+Continued progress on getting functionality built into the page. List of things completed vs uncompleted:
+
+Completed:
+  * Account
+    * Change username
+    * Change password
+    * Notification preferences rendering
+    * Add devicve
+  * Device
+    * Device name
+    * Connection status
+    * Change location
+
+Uncompleted:
+  * Account
+    * Notification preferences selection
+  * Device
+    * Remove device
+    * Utility information render and selection
+  * Dashboard
+    * All
+
+
 # 2-23-15
 
 ## Webserver
