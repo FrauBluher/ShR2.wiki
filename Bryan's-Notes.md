@@ -54,6 +54,7 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Lock down API endpoints
 * Database backups
 * Server deployment script
+* Override user registration form
 
 # 2-26-15
 
