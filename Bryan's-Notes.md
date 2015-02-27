@@ -118,6 +118,8 @@ server {
 
 By keeping the listen server at port 80, we can issue a 301 permanent redirect for web browsers connecting via HTTP to redirect to HTTPS.
 
+As great as this is, it's causing issues with the ESP8266, which was previously relying on HTTP. It looks like in the newest SDK (0.9.5), there is a `espconn_secure_connect()` which should replace our `espconn_connect()`.
+
 # 2-25-15
 
 ## Webserver
