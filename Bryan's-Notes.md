@@ -90,7 +90,7 @@ admin.site.register(Device, DeviceAdmin)
 
 This file encapsulates most of what goes on in the other admin files: a StackedInline paired with a ModelAdmin. This allows the modification of related models in the Device form:
 
-![Image}(http://i.imgur.com/VXJcFTE.png)
+![Image](http://i.imgur.com/VXJcFTE.png)
 
 * Settings Page
 
