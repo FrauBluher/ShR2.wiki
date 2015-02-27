@@ -36,6 +36,7 @@
 # 2/26/15
 * Started writing the nmea message packaging protocol for uart communication to the ESP.
 * TODO: Experiment with window sizes and sample rates to see the deminishing returns of the OSR, implement the fixed point FFT.
+* TODO: Add an automatic optimal configuration of the OSR and PRESCALAR, for the bandwidth we want. Also add configuration for how many channels we want to use. (getopt on Acquire script, and change DAQ firmware to support that)
 
 <a name="2/25/15"/>
 # 2/25/15
