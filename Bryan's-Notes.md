@@ -47,7 +47,6 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Prelim charting:
  * Weather overlay
  * kWh
-* Static files collect from old location (`~/seads/`)
  * This is a nginx static config issue. Changing the path breaks it for now.
 * Change db password (remove password from source too)
 * Change HyperlinkedModelField for Appliance to reference serial over pk
