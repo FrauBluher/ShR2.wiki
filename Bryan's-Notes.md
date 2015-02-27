@@ -54,6 +54,69 @@ Catch-all for miscellaneous stuff I'd like to get done
 * [Fill empty groupsets?](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Lock down API endpoints
 * Database backups
+* Server deployment script
+
+# 2-26-15
+
+## Webserver
+
+SSL is now the default mode of communication between clients and server. This was done by creating a self-signed certificate, linking it to port 443, telling uwsgi to serve from :443, and nginx to forward all traffic from :80 to :443. This was accomplished in these series of steps:
+
+Generate certificate:
+
+```
+$ openssl genrsa -out server.key 4096
+$ openssl req -new -key server.key -out server.csr
+$ openssl x509 -req -days 365 -in server.csr -signkey server.key -out server.crt
+```
+
+uwsgi.ini:
+
+```
+[uwsgi]
+
+socket=/tmp/uwsgi.sock
+chmod-socket=644
+uid = www-data
+gid = www-data
+ 
+chdir=/home/ubuntu/seads-git/ShR2/Web Stack
+module=seads.wsgi:application
+pidfile=/home/ubuntu/seads.pid
+vacuum = true
+```
+
+nginx.conf:
+
+```
+upstream django {
+    server unix:///tmp/uwsgi.sock;
+}
+ 
+server {
+    listen 80;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+
+    ssl_certificate	/home/ubuntu/server.crt;
+    ssl_certificate_key	/home/ubuntu/server.key;
+    error_log /home/ubuntu/nginxerror.log;
+    location / {
+        uwsgi_pass  django;
+        include /etc/nginx/uwsgi_params;
+        }
+    
+    location /static {
+        autoindex on;
+        alias "/home/ubuntu/seads/webapp/static/";
+        }
+}
+```
+
+By keeping the listen server at port 80, we can issue a 301 permanent redirect for web browsers connecting via HTTP to redirect to HTTPS.
 
 # 2-25-15
 
