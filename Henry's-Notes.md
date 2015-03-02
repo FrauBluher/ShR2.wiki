@@ -32,6 +32,10 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="2/27/15"/>
+# 2/27/15
+* Finished writing the nmea message packing protocol for uart communication to the ESP.
+
 <a name="2/26/15"/>
 # 2/26/15
 * Started writing the nmea message packaging protocol for uart communication to the ESP.
