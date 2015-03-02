@@ -56,6 +56,23 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Server deployment script
 * Override user registration form
 
+# 3-2-2015
+
+## Webserver
+
+Today, we reached the cusp of 75% utilization on our EBS volume. Some backstory: this volume is what I used to install the webserver back in November when things were just starting to spin up. At the time, I selected the default volume size of 8GB. Obviously, this would not be enough in the long run, but it would save us some cash for the first few months when our instance would not need all that space.
+
+Now that we have webpages and databases, we made our way up to 75% utilization. It was time to expand the volume. Thankfully we went with an EC2 instance through Amazon, which allows for the [expanding of a volume](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-expand-volume.html) in a simple manner. The steps are essentially as follows:
+
+1. Stop the instance
+2. Create a snapshot of the volume
+3. Apply snapshot to new volume of a larger size
+4. Detach old volume from instance
+5. Attach new volume to instance (/dev/sda1)
+6. Start instance
+
+There are a few ways to verify the volume was in fact expanded, and those are outlined in the Amazon article linked above.
+
 # 2-27-15
 
 ## Webserver
