@@ -56,6 +56,72 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Server deployment script
 * Override user registration form
 
+# 2-27-15
+
+## Webserver
+
+Continuing with the development of the settings form, I created three more dynamic fields: Utility Company, Rate Plan, and Territory. These three together form a group of dropdowns on the device settings page. The following methods were added to webapp/models.py:
+
+```python
+class UtilityCompany(models.Model):
+   description = models.CharField(max_length=300)
+   #TODO add model fields to describe actions
+
+   def __unicode__(self):
+      return self.description
+
+class RatePlan(models.Model):
+   description = models.CharField(max_length=300)
+   #TODO add model fields to describe actions
+
+   def __unicode__(self):
+      return self.description
+
+class Territory(models.Model):
+   description = models.CharField(max_length=300)
+   #TODO add model fields to describe actions
+
+   def __unicode__(self):
+      return self.description
+
+
+class DeviceSettings(models.Model):
+   device = models.OneToOneField(Device)
+   utility_companies = models.ManyToManyField(UtilityCompany)
+   rate_plans = models.ManyToManyField(RatePlan)
+   territories = models.ManyToManyField(Territory)
+```
+
+The three classes `UtilityCompany`, `RatePlan`, and `Territory` are essentially the same class with different names. These are linked to a `DeviceSettings` class through the use of a ManyToManyField in the same fashion as a `Notification` is linked to a `UserSettings`.
+
+From here, we populate the three generator classes with fields by giving the admin interface access in webapp/admin.py:
+
+```python
+from webapp.models import UtilityCompany, RatePlan, Territory
+
+admin.site.register(UtilityCompany)
+admin.site.register(RatePlan)
+admin.site.register(Territory)
+```
+
+The form itself is set up to initialize the value of the "Device Name" field with the name of the first device returned in the context of the page. Using the first device is how most of the form has functionality. I would like to get it to a place where the device selection dropdown actually as an effect on form functionality.
+
+Inputs of the form
+
+```html
+<input id="username" name="device-name" value="{{ devices.0 }}" type="text" class="form-control input-md">
+```
+
+Have been replaced with the template equivalent:
+
+```html
+{{ form.new_name }}
+```
+
+For all form items that can be submitted.
+
+On webapp/views.py, there lies the functions required to parse the form and apply the changes. Up until now, I was envisioning separate forms for separate functions, but I found it easier to just combine the forms into one massive form with all fields non required. In this way, the client can just send the whole form and they don't have to tell me what it's for (i.e. user account settings, device settings, dashboard settings).
+
 # 2-26-15
 
 ## Webserver
