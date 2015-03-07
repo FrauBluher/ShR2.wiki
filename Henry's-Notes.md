@@ -32,8 +32,27 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="3/6/15"/>
+# 3/6/15
+*
+* Looks like the ESP uses the SSL3 cipher. It is outdated, and it would be better to have no ssl encryption on data.
+
+<a name="3/5/15"/>
+# 3/5/15
+* Fixed compiler problems with the 0.9.5 SDK and our project.
+
+<a name="3/4/15"/>
+# 3/4/15
+* Encountered ssl problems with Bryan's API.
+* Successfully updated the SDK to version 0.9.5 to avoid crashing when trying to do the ssl handshake.
+
+<a name="3/3/15"/>
+# 3/3/15
+Modified acquire script to send config in the form of a struct over ftdio 
+
 <a name="3/2/15"/>
 # 3/2/15
+* Added options to the acquire script for configuration of the DAQ.
 
 <a name="2/27/15"/>
 # 2/27/15
