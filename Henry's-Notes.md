@@ -34,7 +34,6 @@
 
 <a name="3/6/15"/>
 # 3/6/15
-*
 * Looks like the ESP uses the SSL3 cipher. It is outdated, and it would be better to have no ssl encryption on data.
 
 <a name="3/5/15"/>
@@ -48,7 +47,7 @@
 
 <a name="3/3/15"/>
 # 3/3/15
-Modified acquire script to send config in the form of a struct over ftdio 
+* Modified acquire script to send config in the form of a struct over ftdio 
 
 <a name="3/2/15"/>
 # 3/2/15
