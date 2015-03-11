@@ -32,6 +32,24 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+
+<a name="3/11/15"/>
+# 3/11/15
+
+<a name="3/10/15"/>
+# 3/10/15
+* Added function call on a timer set to every single second to check to see if we have data to send.
+* Tested consistency overnight, module held up the whole time (for around 13 hours).
+
+<a name="3/9/15"/>
+# 3/9/15
+* Added featre that if it can't find a wifi network after 30 seconds, the ESP will reset into AP mode for wifi reconfiguration.
+
+
+<a name="3/9/15"/>
+# 3/9/15
+* ESP8266 stress testing. Found a few connection bugs, and network configuration logic bugs.
+
 <a name="3/6/15"/>
 # 3/6/15
 * Looks like the ESP uses the SSL3 cipher. It is outdated, and it would be better to have no ssl encryption on data.
