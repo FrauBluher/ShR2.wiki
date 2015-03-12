@@ -27,7 +27,19 @@
 | [2-11-15](#2-11-15) | PIC32 UART               |
 | [2-12-15](#2-12-15) | Replacing the Delfino    |
 | [2-17-15](#2-17-15) | PIC32 Processing         |
-| [2-25-15](#2-17-15) | PIC32 Processing         |
+| [2-25-15](#2-25-15) | PIC32 Processing         |
+| [3-12-15](#3-12-15) | DAQ Configuration        |
+
+##3-12-15
+##DAQ Configuration
+These past two weeks I've ran into a lot of issues while trying to get configuration of the DAQ working.
+I should not use my home machine to work with our PIC32 since MPLABX loves giving me errors to do with being unable to power the device.
+
+The configuration works but I'm now working on dealing with an issue with the Acquire code.
+
+Currently we do occasionally get corrupted data. This is due to latency issues on the host machine. It is unable to read the data fast enough. To deal with this I'll look into utilizing a [realtime kernel](https://help.ubuntu.com/community/UbuntuStudio/RealTimeKernel).
+
+Another issue I'm having is some form of overflow randomly happening after running the script for >3 minutes. Sometimes it doesn't happen at all. I'm pretty sure this is due to an unchecked read into a statically sized buffer with FT_Read. We should ensure that the actual read size is less than the size left in the buffer.
 
 ##2-25-15
 ##PIC32 Processing
