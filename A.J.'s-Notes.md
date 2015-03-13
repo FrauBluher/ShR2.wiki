@@ -41,6 +41,12 @@ Currently we do occasionally get corrupted data. This is due to latency issues o
 
 Another issue I'm having is some form of overflow randomly happening after running the script for >3 minutes. Sometimes it doesn't happen at all. I'm pretty sure this is due to an unchecked read into a statically sized buffer with FT_Read. We should ensure that the actual read size is less than the size left in the buffer.
 
+##Fixing the Beaglebone Aquire
+We started having a problem of the beaglebone not being able to utilize the d2xx driver.
+Here's the related error:
+`/usr/bin/ld: error: largeread uses VFP register arguments, /usr/lib/gcc/arm-linux-gnueabihf/4.6/../../../libftd2xx.a(ftd2xx.o) does not
+`
+
 ##2-25-15
 ##PIC32 Processing
 
