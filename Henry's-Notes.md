@@ -59,6 +59,15 @@
 * Develop pic32 firmware for SEAD lite (RMS wattage, and RMS current. We have current right now only).
 * Use the RTC on the pic32, and send that as a timestamp for the ESP to handle offset.
 
+###ESP8266-03 Flashing
+To start into flashing mode
+* CH_PD to VCC
+* GPIO02 to VCC
+* GPIO00 to GND
+* GPIO15 to GND
+To start regularly
+* CH_PD to VCC
+* GPIO15 to GND
 
 <a name="3/11/15"/>
 # 3/11/15
