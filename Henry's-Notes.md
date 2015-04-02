@@ -65,6 +65,7 @@ To start into flashing mode
 * GPIO02 to VCC
 * GPIO00 to GND
 * GPIO15 to GND
+
 To start regularly
 * CH_PD to VCC
 * GPIO15 to GND
