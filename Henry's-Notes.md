@@ -47,6 +47,17 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="4/2/15"/>
+# 4/2/15
+##Things to consider for the Spring 2015 quarter:
+###High Priority
+* Change the ESP firmware to package and send multiple messages at the same time, conforming to Bryan's new API. This should lower the overhead of http messaging. We were having problems sending messages at a high frequency, with relatively no data. This would make the ESP reset, and lose connectivity.
+* Create a standardized way to flash the new ESP chips (we need it to be better than SHEMP).
+###Low Priority
+* Develop pic32 firmware for SEAD lite (RMS wattage, and RMS current. We have current right now only).
+* Use the RTC on the pic32, and send that as a timestamp for the ESP to handle offset.
+
+
 <a name="3/11/15"/>
 # 3/11/15
 * Added function call on a timer set to every single second to check to see if we have data to send.
