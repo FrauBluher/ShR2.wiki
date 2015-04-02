@@ -62,7 +62,6 @@
 ###ESP8266-03 Flashing
 To start into flashing mode
 * CH_PD to VCC
-* GPIO02 to VCC
 * GPIO00 to GND
 * GPIO15 to GND
 
