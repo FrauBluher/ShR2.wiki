@@ -56,10 +56,86 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Server deployment script
 * Override user registration form
 
+# 3-4-2015 through 4-4-2015
+
+
 # 3-3-2015
 
 ## Webserver
 
+### Google Maps API
+
+I added a map to the main dashboard display that shows all devices that a user owns. It is based on the [Markers](https://developers.google.com/maps/documentation/javascript/markers) API within Google Maps. Each marker is assigned the location of a device based on the coordinates provided by the device itself:
+
+```javascript
+{% for device in my_devices %}
+
+var marker{{ device.serial }};
+
+{% endfor %}
+
+
+{% for device in my_devices %}
+
+    var pos = new google.maps.LatLng({{ device.position }});
+    LatLngList.push(pos);
+
+    marker{{ device.serial }} = new google.maps.Marker({
+        map: map,
+        position: pos,
+        title: '{{ device.name }}',
+    });
+
+{% endfor %}
+```
+
+The markers are instantiated before assignment to allow the ability to be referenced later by another function, for example we need to define an action when the user selects a marker from the map:
+
+```javascript
+google.maps.event.addListener(marker{{ device.serial }}, 'click', function() {
+    {% for device2 in my_devices %}
+        infowindow{{ device2.serial }}.close();
+    {% endfor %}
+    infowindow{{ device.serial }}.open(map, marker{{ device.serial }});
+    $.get('/charts/device/{{ device.serial }}/chart/',
+        {
+            'stack': true
+        },
+        function(data) {
+            $('#ajax-container').html(data);
+            render_chart();
+            $('#chart-title').html("{{ device.name }} at a glance");
+            $('#chart-title').val("{{ device.serial }}");
+        }
+    );
+});
+```
+
+This custom behavior for a marker not only displays an info window, it also loads a new graph based on which device was selected. This is in line with the thought of keeping the dashboard fully interactive, where a user input has real consequences on the experience of the dashboard.
+
+
+### InfoWindow Loaded via AJAX
+
+The following calculations are done to populate an InfoWindow with data:
+
+* Average usage: Sum of average series for all appliances divided by number of appliances:
+
+```python
+for appliance in appliances:
+    averages += db.query('select mean(wattage) from device.'+str(device.serial)+'.'+appliance)
+averages /= len(appliances)
+```
+
+* Current usage: Sum of all appliance series given the latest timestamp:
+
+```python
+for appliance in appliances:
+           this_wattage = db.query('select * from 1m.device.'+str(device.serial)+'.'+appliance)
+           if this_wattage[0] > time.time() - 1000:
+              current_wattage += this_wattage
+```
+
+The average wattage calculation is especially time consuming because it needs to calculate a mean value for all appliances the device is measuring. Because of this, the call to populate the data of in InfoWindow is done asynchronously and begins as soon as the InfoWindow is bound to a marker. This allows us to go get other pieces of the dashboard loaded while this computes. However, this means that an InfoWindow is not available straight away, since it needs time to calculate.
 
 
 # 3-2-2015
