@@ -56,6 +56,65 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Server deployment script
 * Override user registration form
 
+
+# 4-5-2015
+
+## Webserver
+
+I focused my energy on the notification system today since up to this point it was all but nonexistent. When I started, the settings page was able to keep track of the user's notification preferences and save it in the User model for later. The following components needed to be worked out in order to get automated email delivery:
+
+* Email Service
+* Python API for Email Service
+* Email Templating
+
+The Email Service is being handled by [Amazon SES](http://aws.amazon.com/ses/) and was chosen since it was a product offered in the same suite and style as the Amazon EC2 Instance the web server is running on. This gives us the ability to pay as needed. With the SES console, I can view statistics on the email activity and set notifications as well.
+
+The Python API suggested by Amazon is [boto](http://boto.readthedocs.org/en/latest/ref/ses.html), which exposes a very easy to work with API for the Amazon SES layer:
+
+```python
+import boto3
+
+ses = boto3.client('ses')
+
+ses.send_email(Source=Source, Destination=Destination, Message=Message)
+```
+
+And it's as simple as that. The one limitation with SES is the default email mode is Sandbox, meaning emails must be sent and delivered via "verified" email addresses, or ones that I own. This can be changed with a request however, and will be done before too long.
+
+The email templates work in much the same way as an html template works for the rest of the website. A text file exists in the static directory that defines a template with context keywords (`{{ keyword }}`) built in. When this file is loaded, it can be converted into a template and populated with context:
+
+```python
+from django.template import Context, Template
+
+text = ""
+with open('email_template.txt', 'r') as f:
+    text = f.read()
+template = Template(text)
+context = Context({'username': 'admin', 'first_name': 'Bryan'})
+
+template.render(context)
+```
+
+This will render the text as a template with the given context.
+
+Putting this all together and I came up with a custom django command that can be run via manage.py by creating the following directory structure within the webapp:
+
+```
+webapp/
+    __init__.py
+    models.py
+    management/
+        __init__.py
+        commands/
+            __init__.py
+            email_interval.py
+    tests.py
+    views.py
+```
+
+Within email_interval.py, we simply need to define a Command class that extends [BaseCommand](https://docs.djangoproject.com/en/1.8/howto/custom-management-commands/#django.core.management.BaseCommand). You can find the documentation [Here](https://docs.djangoproject.com/en/1.8/howto/custom-management-commands/).
+
+
 # 3-4-2015 through 4-4-2015
 
 
