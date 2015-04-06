@@ -114,6 +114,14 @@ webapp/
 
 Within email_interval.py, we simply need to define a Command class that extends [BaseCommand](https://docs.djangoproject.com/en/1.8/howto/custom-management-commands/#django.core.management.BaseCommand). You can find the documentation [Here](https://docs.djangoproject.com/en/1.8/howto/custom-management-commands/).
 
+With the custom command in place, it can be executed as follows:
+
+```
+python manage.py email_interval <weekly, monthly>
+```
+
+This should be added to a cron job that runs on the specified interval. Running the command via manage.py will send an email to all users that are opted in to the specified interval.
+
 
 # 3-4-2015 through 4-4-2015
 
