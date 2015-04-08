@@ -48,6 +48,10 @@
 * Weekly Reports
 * Pic32 real-time computations in incoming data samples. Format, and send to esp in ~1Hz interval.
 
+<a name="4/7/15"/>
+# 4/7/15
+* Tried debugging Bryan's new API, but things aren't connecting properly.
+
 <a name="4/6/15"/>
 # 4/6/15
 * Fixing http post message for python dictionary 
