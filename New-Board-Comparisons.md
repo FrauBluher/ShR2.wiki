@@ -1,3 +1,24 @@
+New Comparison Based Off Owning Boards:
+
+Hardware:
+
+RPi2:
+Seems very nice, slightly heavier due to more USB Ports. Requires power from microUSB.
+
+ODROID:
+MicroSD slot is questionable, it does dangle sithout being very supported. An eMMC module would fit better but is harder to work with (dedicated module reader) and more costly. The power must come from its on board connection (standard circular connector).
+
+Install/Configure:
+RPi2:
+Very easy took less than 5 minutes to have it nearly ready to go other than installing the packages required and pulling the code from git.
+
+ODROID:
+I installed a very minimal version which caused HDMI output to not work.
+SSHing in wasn't too difficult and everything was just as easy as the RPi 2.
+
+
+
+
 Boards to consider:
 * Beaglebone Black
 * Raspberry Pi 2
