@@ -29,6 +29,19 @@
 | [2-17-15](#2-17-15) | PIC32 Processing         |
 | [2-25-15](#2-25-15) | PIC32 Processing         |
 | [3-12-15](#3-12-15) | DAQ Configuration        |
+| [5-2-15](#5-2-15)   | DAQ Deployment Notes     |
+
+##5-2-15
+##DAQ Deployment Notes
+
+Currently the receive script assumes everything is aligned. If this is not the case, which it often isn't we run into weird potential data loss issues where "END" can be counted as data and data is counted as "END". We in the future should validate this and look for alignment, maybe read into a buffer until we see END?
+
+CRC: we probably should move to CRC32 since we're using 32 bits for it anyway.
+I'm still super confused what's wrong but can't easily test fixing this without pants because of above. The same data (say all A's) will give different CRCs different times. Won't be easy to fix until we get pants because of above.
+
+Timer:
+
+I decided to use pthread instead of using timer_create so that the file operations are done entirely on a different thread.
 
 ##3-12-15
 ##DAQ Configuration
