@@ -56,6 +56,11 @@ Catch-all for miscellaneous stuff I'd like to get done
 * Server deployment script
 * Override user registration form
 
+# 5-7-2015
+
+PG&E's Rate Plans: here's a library of rate plans that have exact information regarding prices and such. Will be useful for implementing Rate Plans per device.
+
+http://www.pge.com/tariffs/ERS.SHTML#ERS
 
 # 4-5-2015
 
