@@ -42,6 +42,8 @@ Table of Contents
 
 Catch-all for miscellaneous stuff I'd like to get done
 
+* Serve requests for 'M' to chart_data
+
 * Webserver user system
  * Overhaul user authentication - Email verification
 * Prelim charting:
