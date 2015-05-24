@@ -16,7 +16,7 @@ With these specifications, I narrowed down the remaining services to come up wit
 
 ![Imgur](http://i.imgur.com/INGJZa5.png?1)
 
-This stack relies heavily upon the tutorial by [Scott Rogowski](http://webcache.googleusercontent.com/search?q=cache:FJW4F-pvODwJ:scottrogowski.com/basic-nginx-django-server-setup/+&cd=1&hl=en&ct=clnk&gl=us).
+This stack relies heavily upon the tutorial by [Scott Rogowski]https://web.archive.org/web/20150219061607/http://scottrogowski.com/basic-nginx-django-server-setup/).
 
 ## nginx
 
