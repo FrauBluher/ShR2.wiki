@@ -42,7 +42,7 @@ Table of Contents
 
 Catch-all for miscellaneous stuff I'd like to get done
 
-* Serve requests for 'M' to chart_data
+* Make webapp and microdata independent applications
 
 * Webserver user system
  * Overhaul user authentication - Email verification
