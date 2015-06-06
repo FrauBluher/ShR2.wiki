@@ -12,19 +12,11 @@ Catch-all for miscellaneous stuff I'd like to get done
 
 * Make webapp and microdata independent applications
 
-* Webserver user system
- * Overhaul user authentication - Email verification
-* Prelim charting:
- * Weather overlay
- * kWh
- * This is a nginx static config issue. Changing the path breaks it for now.
 * Change db password (remove password from source too)
-* Change HyperlinkedModelField for Appliance to reference serial over pk
 * [Fill empty groupsets?](http://influxdb.com/docs/v0.8/api/query_language.html#filling-intervals-with-no-data)
 * Lock down API endpoints
 * Database backups
 * Server deployment script
-* Override user registration form
 
 ```
 {
